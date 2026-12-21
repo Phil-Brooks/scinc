@@ -51,7 +51,6 @@ Source: "lib\*"; DestDir: "{app}\lib";  CopyMode: normal; Flags: recursesubdirs
 Source: "COPYING.txt"; DestDir: "{app}";  CopyMode: normal; Flags: recursesubdirs
 Source: "README.txt"; DestDir: "{app}";  CopyMode: normal; Flags: recursesubdirs
 Source: "README.html"; DestDir: "{app}";  CopyMode: normal; Flags: recursesubdirs
-Source: "images\*"; DestDir: "{app}\images";  CopyMode: normal; Flags: recursesubdirs
 
 [Icons]
 Name: "{group}\{# AppName}"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\bin\run-scinc.vbs"""; IconFilename: "{app}\bin\scid.exe"; Comment: "{# AppName}!"; WorkingDir: "{app}"
