@@ -586,6 +586,8 @@ $(TMP_DIR)\probe.obj: src\probe.cpp src\egtb\tbindex.cpp src\egtb\tbdecode.c
 {src\zlib}.c{$(TMP_DIR)}.obj:
 	$(CC) $(CFLAGS) -Fo$(TMP_DIR)\ $<
 
+$(TMP_DIR)\scid.res: scid.rc icons\scinc.ico
+
 .rc{$(TMP_DIR)}.res:
 	$(RC) -r -Fo$(TMP_DIR)\$(@B).res $<
 

@@ -316,7 +316,7 @@ $(BIN_DIR)/scql.exe: $(CQLOBJS_S) $(CHARSETCONVOBJS) $(ZLIBOBJS) | $(BIN_DIR)
 $(BIN_DIR)/eco2epd.exe: src/eco2epd.o src/pbook.o $(OBJS) $(CHARSETCONVOBJS) | $(BIN_DIR)
 	$(LINK) $(LDFLAGS) -o $@ src/eco2epd.o src/pbook.o $(OBJS) $(CHARSETCONVOBJS) -L$(TCL_DIR)/lib -ltcl$(TCL_VERSION_NODOT)
 
-$(BIN_DIR)/scid.res: scid.rc | $(BIN_DIR)
+$(BIN_DIR)/scid.res: scid.rc icons/scinc.ico | $(BIN_DIR)
 	$(RC) $(RCFLAGS) -o $@ scid.rc
 
 clean:

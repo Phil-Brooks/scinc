@@ -31,7 +31,7 @@ export TK_LIBRARY=/mingw64/lib/tk8.6
 ./bin/scid.exe
 ```
 
-To start it from File Explorer, double-click [`bin/run-scinc.cmd`](bin/run-scinc.cmd). The launcher uses the default MSYS2 location (`C:\msys64`); set `MSYS2_ROOT` first if MSYS2 is installed elsewhere.
+To start it from File Explorer, double-click [`bin/run-scinc.vbs`](bin/run-scinc.vbs). It sets the Tcl/Tk and MinGW environment and launches SCINC without opening a command window. It uses the default MSYS2 location (`C:\msys64`); set `MSYS2_ROOT` first if MSYS2 is installed elsewhere.
 
 On Windows, engine definitions are read from `config/engines.dat`. Set `Cmd` to the engine executable and `Dir` to its folder. This machine-specific runtime configuration is ignored by Git.
 

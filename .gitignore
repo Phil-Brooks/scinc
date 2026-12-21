@@ -13,7 +13,7 @@
 /Debug/
 /Release/
 /bin/*
-!/bin/run-scinc.cmd
+!/bin/run-scinc.vbs
 /*.exe
 /*.gui
 /*.res

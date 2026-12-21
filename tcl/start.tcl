@@ -1465,7 +1465,8 @@ w0BWccl0wkAVBCnvSVmpAU7I1yAAFohkJ4tCG8SCIKdA3WTje2CQECIEGsiw
 BiLwWAinQMMZ/m+Fc+II4/LBD601CCnYYGI2OOLBIx5IQAAAOw==
 }
 
-wm iconphoto . -default icon
+image create photo scincIcon -file [file join $scidShareDir icons scinc.gif]
+wm iconphoto . -default scincIcon
 
 # Opening files by double clicks/open-with on Mac
 set mac_args 0
