@@ -12,6 +12,8 @@
 # Build outputs
 /Debug/
 /Release/
+/bin/*
+!/bin/run-scinc.cmd
 /*.exe
 /*.gui
 /*.res

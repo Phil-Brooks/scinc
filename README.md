@@ -23,15 +23,15 @@ cd /d/github/scinc
 mingw32-make -f Makefile.mingw -j2 WINMODE=0 TCL_DIR=/mingw64 RC=windres
 ```
 
-The build produces `scid.exe` and supporting command-line tools in the repository directory. From the MinGW 64-bit terminal, set Tcl/Tk's script paths and run the app:
+The build produces `bin/scid.exe`, `bin/scid.gui`, and supporting command-line tools in `bin`. Runtime assets remain in the repository root, so `bin` is not a standalone release bundle. From the MinGW 64-bit terminal, set Tcl/Tk's script paths and run the app:
 
 ```sh
 export TCL_LIBRARY=/mingw64/lib/tcl8.6
 export TK_LIBRARY=/mingw64/lib/tk8.6
-./scid.exe
+./bin/scid.exe
 ```
 
-To start it from File Explorer, double-click [`run-scinc.cmd`](run-scinc.cmd). The launcher uses the default MSYS2 location (`C:\msys64`); set `MSYS2_ROOT` first if MSYS2 is installed elsewhere.
+To start it from File Explorer, double-click [`bin/run-scinc.cmd`](bin/run-scinc.cmd). The launcher uses the default MSYS2 location (`C:\msys64`); set `MSYS2_ROOT` first if MSYS2 is installed elsewhere.
 
 On Windows, engine definitions are read from `config/engines.dat`. Set `Cmd` to the engine executable and `Dir` to its folder. This machine-specific runtime configuration is ignored by Git.
 

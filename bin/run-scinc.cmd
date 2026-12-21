@@ -21,5 +21,5 @@ if not exist "%TK_LIBRARY%\tk.tcl" (
 )
 
 set "PATH=%MINGW64_ROOT%\bin;%PATH%"
-cd /d "%~dp0"
+cd /d "%~dp0.."
 "%~dp0scid.exe" %*

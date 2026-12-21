@@ -74,7 +74,7 @@ RC		= @rc
 
 ##	Set Output and Intermediate directory
 
-OUT_DIR		= .\Release
+OUT_DIR		= .\bin
 TMP_DIR		= $(OUT_DIR)\Temp
 
 ##	TCL_VERSION: Tcl/Tk version

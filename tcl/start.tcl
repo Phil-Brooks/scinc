@@ -305,15 +305,18 @@ if {$scidExecutable == {}} {
 }
 
 # scidUserDir: location of user-specific Scid files.
-# This is "~/.scid" on Unix, and the Scid exectuable dir on Windows.
+# This is "~/.scid" on Unix and the executable directory on Windows, unless
+# the executable is in this source tree's bin directory.
 
 if {$windowsOS} {
   set scidUserDir $scidExeDir
+  set sourceRoot [file normalize [file join $scidExeDir ..]]
+  if {[file isdirectory [file join $sourceRoot tcl]]} {
+    set scidUserDir $sourceRoot
+  }
 
-  # Need to cd here to open eco and spellfiles
-  #   Probably only has any effect when opening a pgn/si4 file by double clicking on it,
-  #   whence the CWD is not "."
-  cd $scidExeDir
+  # Need to cd here to open eco and spellfiles.
+  cd $scidUserDir
   # Windows has problems with "cmd.exe /c start" and spaces in file names "Documents and Settings"
   # so choose something dumb
   set scidLogDir {C:\log}
@@ -332,6 +335,9 @@ set scidPhotosDir [file nativename [file join $scidUserDir "photos"]]
 
 if {$windowsOS} {
   set scidShareDir $scidExeDir
+  if {[info exists sourceRoot] && [file isdirectory [file join $sourceRoot tcl]]} {
+    set scidShareDir $sourceRoot
+  }
 } elseif {$macOS} {
   set scidShareDir [file normalize [file join $scidExeDir "../Resources"]]
 } else {
