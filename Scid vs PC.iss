@@ -48,7 +48,6 @@ Root: "HKCU"; Subkey: "Software\Classes\scid\shell\open\command"; ValueType: str
 Source: "bin\*";  DestDir: "{app}\bin"; CopyMode: normal; Flags: recursesubdirs createallsubdirs
 Source: "icons\scinc.gif"; DestDir: "{app}\bin\icons"; CopyMode: normal; Flags: createallsubdirs
 Source: "lib\*"; DestDir: "{app}\lib";  CopyMode: normal; Flags: recursesubdirs
-Source: "doc\*"; DestDir: "{app}\doc";  CopyMode: normal; Flags: recursesubdirs
 Source: "COPYING.txt"; DestDir: "{app}";  CopyMode: normal; Flags: recursesubdirs
 Source: "README.txt"; DestDir: "{app}";  CopyMode: normal; Flags: recursesubdirs
 Source: "README.html"; DestDir: "{app}";  CopyMode: normal; Flags: recursesubdirs
