@@ -1,0 +1,151 @@
+--- new2.ssp.orig	2026-12-07 11:50:29.875032516 +1000
++++ new2.ssp	2026-12-07 11:55:04.882186338 +1000
+@@ -6,6 +6,8 @@
+ # Modified for Scid vs. PC by Stevenaaus, 11/05/2024 from Uwe's ratings.ssp
+ # egrep -v 'Bio VIAF|Bio PND|Bio DSB|Bio BornCity|Bio Title|Bio ch-NED' spelling.ssp
+ #
++# Modified for Scid vs. PC by Stevenaaus, 03/06/2021
++#
+ # Copyright (C) 2001-2015.
+ # Franz Nagl
+ # Heinz van Saanen
+@@ -108,6 +110,15 @@
+ @PLAYER "., -_*"
+ 
+ ### START OF PLAYER SECTION
++# Remove common Titles from prefixes
++%Prefix "GM " ""
++%Prefix "IM " ""
++%Prefix "FM " ""
++%Prefix "CM " ""
++%Prefix "WGM " ""
++
++%Prefix " " ""
++%Suffix " " ""
+ 
+ A, Abishek #- IND [1530] 1999 
+   %Bio FIDEID 577002253
+@@ -49395,6 +49406,7 @@
+   %Bio FIDE World Champion 2000-2002
+   %Bio World Champion 2007-2013
+   %Bio FIDEID 5000017
++  = Anand, V
+ Anand, Zogsoo #- MGL [1707] 2018 
+   %Bio FIDEID 4927478
+ Anand-ochir, Khurelbaatar #- MGL [1586] 2015 i
+@@ -116667,6 +116679,7 @@
+ Bellin, Jana M #WGM ENG [1872] 1947 w
+   %Bio FIDEID 402168
+   = Hartston-Miles-Bellin, Jana M
++  = Hartston, Jana
+   = Miles2, Jana
+   = Bellin, Jana
+   = Malypetrova, Jana
+@@ -382036,6 +382049,7 @@
+   %Bio FIDEID 2800713
+ Gluzman, Mikhail #IM AUS [2403] 1967 i
+   %Bio FIDEID 3201783
++  = Gluzman, Michael
+ Gluzman, Sam #- AUS [1851] 1998 i
+   %Bio FIDEID 3215210
+ Glyakin, Andrei #- RUS [1736] 2003 i
+@@ -460265,6 +460279,7 @@
+ Hughes, Steve #- USA [2116] 1961 i
+   %Bio FIDEID 2017130
+   = Hughes, Stephen
++Hughes, Steven #-   AUS [1490]
+ Hughes, Tyler B #FM USA [2252] 1990 i
+   %Bio FIDEID 2026775
+ Hughes-Dupuy, Henry #- CAN [1720] 2001 
+@@ -498663,6 +498678,7 @@
+ Jordan, William #FM AUS [2069] 1957 
+   %Bio FIDEID 3200876
+   = Jordan, William J
++  = Jordan, Bill
+ Jordan, Wolfgang #- GER [2147] 1955 i
+   %Bio FIDEID 4650956
+ Jordan-Mazzoleni, Artemidorio #- FRA [1435] 2001 i
+@@ -596558,6 +596574,7 @@
+   %Bio FIDEID 3211800
+ Lane, Gary W #IM AUS [2198] 1964 
+   %Bio FIDEID 3203301
++  = Lane, Gary
+   = Lane, Gary William
+   = Lane, G W
+ Lane, Hakan #- DEN [2020] 1975 
+@@ -752069,6 +752086,7 @@
+   %Bio FIDEID 2610981
+ Murray, Bruce D #CM AUS [1902] 1959 
+   %Bio FIDEID 3205177
++  = Murray, Bruce
+ Murray, Burn #- USA [2078] 1930 i
+   %Bio FIDEID 2017296
+ Murray, Chloe #- RSA [1401] 2013 w
+@@ -1238998,6 +1239016,9 @@
+ #   AUT  Austria
+ #   AZE  Azerbaijan
+ 
++%Prefix " " ""
++%Suffix " " ""
++
+ Curacao AHO
+ Willemstad AHO
+ 
+@@ -1240476,28 +1240497,14 @@
+ %Prefix "08. " "8. "
+ %Prefix "09. " "9. "
+ 
+-%Prefix "II "   "2. "
+-%Prefix "III "  "3. "
+-%Prefix "IV "   "4. "
+-%Prefix "V "    "5. "
+-%Prefix "VI "   "6. "
+-%Prefix "VII "  "7. "
+-%Prefix "VIII " "8. "
+-%Prefix "IX "   "9. "
+-
+-%Infix "1st " "1. "
+-%Infix "2nd " "2. "
+-%Infix "3rd " "3. "
+-%Infix "4th " "4. "
+-%Infix "5th " "5. "
+-%Infix "6th " "6. "
+-%Infix "7th " "7. "
+-%Infix "8th " "8. "
+-%Infix "9th " "9. "
+-%Infix "0th " "0. "
+-%Infix "11th " "11. "
+-%Infix "12th " "12. "
+-%Infix "13th " "13. "
++%Prefix "II "   "2nd "
++%Prefix "III "  "3rd "
++%Prefix "IV "   "4th "
++%Prefix "V "    "5th "
++%Prefix "VI "   "6th "
++%Prefix "VII "  "7th "
++%Prefix "VIII " "8th "
++%Prefix "IX "   "9th "
+ 
+ # Standardize playoff/women/team/etc suffixes:
+ 
+@@ -1240534,6 +1240541,9 @@
+ %Suffix " jr"   " junior"
+ %Suffix " Jr"   " junior"
+ 
++%Prefix " " ""
++%Suffix " " ""
++
+ Corr
+    = corr
+    = cr
+@@ -1240736,6 +1240746,10 @@
+ @ROUND ""
+ 
+ ### START OF ROUND SECTION
++
++%Prefix " " ""
++%Suffix " " ""
++
+ 1
+    = 01
+    = (01)
