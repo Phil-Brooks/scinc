@@ -72,8 +72,6 @@ proc addLanguage {letter name underline {encodingSystem ""}} {
   return
 }
 
-# Also change tcl/lang/langList.tcl
-
 # lang filename menuname underline encoding sc_info_lang
 array set langTable {
   Z {chinese  Chinese    0 utf-8     ch}
@@ -189,27 +187,39 @@ proc setLanguage {{lang ""}} {
     set ::language $lang
   }
 
-  if {$lang == "E"} {
-      sc_info language en
-  } else {
-    ### Source language if necessary
-    ### (langEncoding doubles as a way to know if we have inited language yet)
-    if {![info exists langEncoding($lang)]} {
-      set langEncoding($lang) [lindex $langTable($lang) 3]
-      set filename [file nativename [file join $::scidShareDir "lang/[lindex $langTable($lang) 0].tcl"]]
-      source -encoding $langEncoding($lang) $filename
-    }
+  if {$lang != "E"} {
+	if {![info exists langTable($lang)]} {
+	  set lang E
+	  set ::language E
+	} else {
+	  set filename [file nativename [file join $::scidShareDir "lang/[lindex $langTable($lang) 0].tcl"]]
+	  if {![file exists $filename]} {
+		set lang E
+		set ::language E
+	  }
+	}
+  }
 
-    if { $::translatePieces } {
-      set info [lindex $langTable($lang) 4]
-      if {$info == {}} {
+  if {$lang == "E"} {
 	sc_info language en
-      } else {
-	sc_info language $info
-      }
-    } else {
-      sc_info language en
-    }
+  } else {
+	### Source language if necessary
+	### (langEncoding doubles as a way to know if we have inited language yet)
+	if {![info exists langEncoding($lang)]} {
+	  set langEncoding($lang) [lindex $langTable($lang) 3]
+	  source -encoding $langEncoding($lang) $filename
+	}
+
+	if { $::translatePieces } {
+	  set info [lindex $langTable($lang) 4]
+	  if {$info == {}} {
+		sc_info language en
+	  } else {
+		sc_info language $info
+	  }
+	} else {
+	  sc_info language en
+	}
   }
   if {[catch {setLanguage_$lang} err]} {
     puts "setLanguage_$lang error: $err"

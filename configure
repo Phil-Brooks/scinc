@@ -19,25 +19,7 @@ set var(WARNINGS) -Wall
 set var(SCIDFLAGS) {}
 set var(BASH_ENV) {}
 
-set var(LANGUAGES) [list \
-  tcl/lang/czech.tcl \
-  tcl/lang/chinese.tcl \
-  tcl/lang/deutsch.tcl \
-  tcl/lang/finnish.tcl \
-  tcl/lang/francais.tcl \
-  tcl/lang/greek.tcl \
-  tcl/lang/hungary.tcl \
-  tcl/lang/italian.tcl \
-  tcl/lang/norsk.tcl \
-  tcl/lang/polish.tcl \
-  tcl/lang/portbr.tcl \
-  tcl/lang/port.tcl \
-  tcl/lang/russian.tcl \
-  tcl/lang/nederlan.tcl \
-  tcl/lang/spanish.tcl \
-  tcl/lang/serbian.tcl \
-  tcl/lang/swedish.tcl \
-  tcl/lang/turkish.tcl ]
+set var(LANGUAGES) {}
 set var(OBJS) {$(SCIDOBJS)}
 set var(BINDIR) /usr/local/bin
 set var(SHAREDIR) /usr/local/share/scid
@@ -571,7 +553,7 @@ proc usage {} {
     puts {  SCIDFLAGS    Scid customizations Default: ""}
     puts {  BINDIR       Location to install executables}
     puts {  SHAREDIR     Location to install extra files (ECO, Spelling.ssp, etc)}
-    puts {  LANGUAGES    Eg: LANGUAGES="" for English only, LANGUAGES=tcl/lang/deutsch.tcl to include German}
+    puts {  LANGUAGES    Additional translation files (default: none; English only)}
     puts {  TB           Tablebase support.  Use TB="" to exclude Tablebase code.}
     puts {  TCL_VERSION  Tcl/Tk version. Eg: TCL_VERSION="8.5"}
     puts {  TCL_INCLUDE  Location of Tcl headers  (TCL/TK values should be detected}
@@ -581,8 +563,8 @@ proc usage {} {
     puts {Examples:}
     puts {Install in /usr}
     puts {  ./configure BINDIR=/usr/bin/ SHAREDIR=/usr/share/scid/}
-    puts {Debug, without languages}
-    puts {  ./configure LANGUAGES="" DEBUG="-DASSERTIONS -g"}
+    puts {English-only debug build}
+    puts {  ./configure DEBUG="-DASSERTIONS -g"}
     puts {Optimize for Core2}
     puts {  ./configure "CFLAGS=-O2 -march=core2" "LDFLAGS=-march=core2"}
     puts {Make a universal binary for OSX (i386 and PPC)}

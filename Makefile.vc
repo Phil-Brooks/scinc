@@ -145,7 +145,6 @@ SCID_TB		= -DSCID_USE_TB -DT41_INCLUDE -Zm101
 SCID_EXECS = \
 	pgnscid.exe \
 	scid.exe \
-	scidlet.exe \
 	scidt.exe \
 	scmerge.exe \
 	tcscid.exe
@@ -513,12 +512,6 @@ scidt.exe: $(TMP_DIR)\scidt.obj $(SCID_OBJS) $(CHARSETCONVOBJS)
 	@echo *** scidt.exe
 	$(LD) $(LDFLAGS) $(TMP_DIR)\scidt.obj $(SCID_OBJS) $(CHARSETCONVOBJS) $(TCL_LIB) \
 		/out:$(OUT_DIR)\scidt.exe
-
-scidlet.exe: $(TMP_DIR)\scidlet.obj $(SCID_OBJS)
-	@echo *** scidlet.exe
-	$(LD) $(LDFLAGS) $(TMP_DIR)\scidlet.obj $(TMP_DIR)\engine.obj $(TMP_DIR)\recog.obj $(TMP_DIR)\misc.obj \
-		$(TMP_DIR)\position.obj $(TMP_DIR)\movelist.obj $(TMP_DIR)\dstring.obj $(TMP_DIR)\myassert.obj \
-		$(TCL_LIB) /out:$(OUT_DIR)\scidlet.exe
 
 scid.exe: setup $(TMP_DIR)\scid.obj $(SCID_XOBJS) $(CHARSETCONVOBJS) $(SCID_TK_OBJS) $(SCID_RES)
 	@echo *** scid.exe

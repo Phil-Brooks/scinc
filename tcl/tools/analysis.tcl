@@ -240,7 +240,7 @@ catch { ::enginelist::read }
 
 if {[llength $engines(list)] == 0} {
 
-  ### No engines, so set up a default engine list with Scidlet, Toga and Phalanx
+  ### No engines, so set up a default engine list with Toga and Phalanx
   # Engine directory names need updating properly
 
   if {$::windowsOS} {
@@ -266,9 +266,6 @@ if {[llength $engines(list)] == 0} {
     engine "Name Phalanx
             Cmd  $scidShareDir/engines/phalanx/phalanx
             Dir  $scidUserDir"
-    engine "Name Scidlet
-	    Cmd  $scidExeDir/scidlet
-	    Dir  $scidUserDir"
   } else {
     engine "Name Toga
             Cmd  fruit
@@ -278,9 +275,6 @@ if {[llength $engines(list)] == 0} {
     engine "Name Phalanx
             Cmd  phalanx
             Dir  $scidUserDir"
-    engine "Name Scidlet
-	    Cmd  scidlet
-	    Dir  ."
   }
 
 }
@@ -3420,7 +3414,7 @@ proc processAnalysisInput {n} {
 
   }
 
-  # We should acknowledge 'My Moves' lines, as engines (eg scidlet) do not always/have-to send infos.
+  # We should acknowledge 'My Moves' lines, as engines do not always/have-to send infos.
 
   set temp_moves {}
   if {[string match {[Mm]y move is*} $line]} {

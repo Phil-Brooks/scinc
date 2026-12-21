@@ -48,12 +48,9 @@ CONTENTS
 
  1.2: Programs in the Scid package.
 
-    There are three main programs that make up Scid:
+    There are two main programs that make up Scid:
 
       - scid is the main application, with a graphical user interface.
-
-      - scidlet is a WinBoard-compatible chess engine which can be used
-          in Scid to analyze chess positions.
 
       - pgnscid is a command-line (console) program that does one task: it
           converts PGN files into scid format. Since you can open PGN files

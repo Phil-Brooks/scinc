@@ -269,7 +269,6 @@ public:
 
     errorT      ReadCoordMove (simpleMoveT * m, const char * s, bool reverse);
     errorT      ReadMove (simpleMoveT * m, const char * s, tokenT t);
-    errorT      ParseMove (simpleMoveT * sm, const char * s);
     errorT      ReadLine (const char * s);
 
     // Board I/O

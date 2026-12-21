@@ -65,13 +65,8 @@ CXXFLAGS =  $(CFLAGS) $(SCIDFLAGS) -std=c++11
 
 LDFLAGS = -arch i386
 
-### LANGUAGES: List of additional Tcl files to include in Scid for
-#       multi-language menu support.
-#       By default, it is all the contributed languages, but you
-#       can reduce the size of the Scid program by only specifying
-#       the languages you want supported.
-
-LANGUAGES = tcl/lang/czech.tcl tcl/lang/chinese.tcl tcl/lang/deutsch.tcl tcl/lang/finnish.tcl tcl/lang/francais.tcl tcl/lang/greek.tcl tcl/lang/hungary.tcl tcl/lang/italian.tcl tcl/lang/norsk.tcl tcl/lang/polish.tcl tcl/lang/portbr.tcl tcl/lang/port.tcl tcl/lang/russian.tcl tcl/lang/nederlan.tcl tcl/lang/spanish.tcl tcl/lang/serbian.tcl tcl/lang/swedish.tcl tcl/lang/turkish.tcl
+### LANGUAGES: English only; no additional Tcl language files are included.
+LANGUAGES =
 
 
 ############################################################
@@ -83,9 +78,9 @@ LANGUAGES = tcl/lang/czech.tcl tcl/lang/chinese.tcl tcl/lang/deutsch.tcl tcl/lan
 ### EXECS: executable programs compiled from C++ files.
 # Note: scidt and eco2epd are obsolete and not compiled by default.
 
-EXECS= pgnscid tkscid tcscid scmerge scidlet
+EXECS= pgnscid tkscid tcscid scmerge
 
-### SCIDOBJS: not all the .o files that make up Scid, just the standard ones 
+### SCIDOBJS: not all the .o files that make up Scid, just the standard ones
 #     that most of the programs include.
 
 SCIDOBJS= src/misc.o src/index.o src/date.o src/namebase.o src/position.o \
@@ -325,7 +320,7 @@ uninstall:
 	rm -f $(BINDIR)/sc_remote $(BINDIR)/sc_tree $(BINDIR)/scidpgn
 	rm -f $(BINDIR)/pgnfix $(BINDIR)/spliteco
 	rm -f $(BINDIR)/pgnscid $(BINDIR)/tkscid $(BINDIR)/tcscid
-	rm -f $(BINDIR)/scmerge $(BINDIR)/scidlet
+	rm -f $(BINDIR)/scmerge
 	rm -f $(BINDIR)/phalanx $(BINDIR)/fruit
 	rm -rf $(SHAREDIR)/html
 	rm -rf $(SHAREDIR)/lang
@@ -495,10 +490,6 @@ scmerge: src/scmerge.o src/misc.o src/index.o src/date.o src/namebase.o \
 
 pgnscid: src/pgnscid.o $(OBJS) $(CHARSETCONVOBJS)
 	$(LINK) $(LDFLAGS) -o pgnscid src/pgnscid.o $(OBJS) $(CHARSETCONVOBJS) $(ZLIB) $(TCL_LIBRARY)
-
-scidlet: src/scidlet.o src/engine.o src/recog.o src/misc.o src/position.o \
-          src/dstring.o src/movelist.o src/myassert.o
-	$(LINK) $(LDFLAGS) -o scidlet src/scidlet.o src/engine.o src/recog.o src/misc.o src/position.o src/movelist.o src/dstring.o src/myassert.o $(TCL_LIBRARY)
 
 scidt: src/scidt.o $(OBJS) $(CHARSETCONVOBJS)
 	$(LINK) $(LDFLAGS) -o scidt src/scidt.o $(OBJS) $(CHARSETCONVOBJS) $(ZLIB) $(TCL_LIBRARY)

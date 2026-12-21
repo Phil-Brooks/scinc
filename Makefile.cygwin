@@ -87,16 +87,8 @@ CPP_FLAGS = $(PROFILE) $(OPTIMIZE) $(WARNINGS) $(DEBUG) $(SCIDFLAGS)
 #
 CFLAGS = -O2 -Wall $(PROFILE)
 
-### LANGUAGES: List of additional Tcl files to include in Scid for
-#       multi-language menu support.
-#       By default, it is all the contributed languages, but you
-#       can reduce the size of the Scid program by only specifying
-#       the languages you want supported.
-#
-LANGUAGES = tcl/lang/deutsch.tcl tcl/lang/francais.tcl tcl/lang/italian.tcl \
-	tcl/lang/nederlan.tcl tcl/lang/spanish.tcl tcl/lang/portbr.tcl tcl/lang/port.tcl \
-	tcl/lang/swedish.tcl tcl/lang/norsk.tcl tcl/lang/polish.tcl \
-	tcl/lang/czech.tcl tcl/lang/serbian.tcl
+### LANGUAGES: English only; no additional Tcl language files are included.
+LANGUAGES =
 
 
 ############################################################
@@ -108,9 +100,9 @@ LANGUAGES = tcl/lang/deutsch.tcl tcl/lang/francais.tcl tcl/lang/italian.tcl \
 ### EXECS: executable programs compiled from C++ files.
 #     Note: scidt and eco2epd are obsolete and not compiled by default.
 #
-EXECS= pgnscid.exe tkscid.exe tcscid.exe scmerge.exe scidlet.exe
+EXECS= pgnscid.exe tkscid.exe tcscid.exe scmerge.exe
 
-### SCIDOBJS: not all the .o files that make up Scid, just the standard ones 
+### SCIDOBJS: not all the .o files that make up Scid, just the standard ones
 #     that most of the programs include.
 #
 SCIDOBJS= src/misc.o src/index.o src/date.o src/namebase.o src/position.o \
@@ -288,11 +280,6 @@ scmerge.exe: src/scmerge.o src/misc.o src/index.o src/date.o src/namebase.o \
 
 pgnscid.exe: src/pgnscid.o $(OBJS)
 	$(LINK) $(PROFILE) -o $@ src/pgnscid.o $(OBJS) $(ZLIB)
-
-scidlet.exe: src/scidlet.o src/engine.o src/recog.o src/misc.o src/position.o \
-          src/dstring.o src/movelist.o src/myassert.o
-	$(LINK) -o $@ src/scidlet.o src/engine.o src/recog.o src/misc.o src/position.o src/movelist.o src/dstring.o src/myassert.o
-
 
 scidt.exe: src/scidt.o $(OBJS)
 	$(LINK) -o $@ src/scidt.o $(OBJS) $(ZLIB)

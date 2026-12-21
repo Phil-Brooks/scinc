@@ -2509,68 +2509,6 @@ Position::ReadMove (simpleMoveT * m, const char * str, tokenT token)
 }
 
 
-//  Parse a single move from SAN-style notation.
-//  Only used by scidlet - S.A
-
-errorT
-Position::ParseMove (simpleMoveT * sm, const char * line)
-{
-    const char * s;
-    char * s2;
-    char mStr [255];
-    uint length = 0;
-    tokenT token = TOKEN_Invalid;
-    errorT err = OK;
-
-    s = line;
-    ASSERT (line != NULL);
-
-    // First, strip the move string down to its raw form with no
-    // 'x' (capture symbols), etc:
-
-    while (*s != 0  &&  !isalpha(*s)) { s++; }
-    if (*s == '\0') { return ERROR_InvalidMove; }
-    s2 = mStr; length = 0;
-    while (!isspace(*s)  &&  *s != '\0') {
-        if ((isalpha(*s)  && (*s != 'x'))  ||  isdigit(*s)  ||  *s == '=') {
-            *s2 = *s;  s2++;  length++;
-            if (length >= 10) { return ERROR_InvalidMove; }
-        }
-        s++;
-    }
-    if (length == 0 ||  length > 10) { return ERROR_InvalidMove; }
-    *s2 = '\0';
-    if (mStr[0] == 'O') {
-        if (mStr[1] == 'O'  &&  mStr[2] == 'O' && mStr[3] == 0) {
-            token = TOKEN_Move_Castle_Queen;
-        } else if (mStr[1] == 'O'  &&  mStr[2] == 0) {
-            token = TOKEN_Move_Castle_King;
-        } else { return ERROR_InvalidMove; }
-    } else if (mStr[0] == 'K'  ||  mStr[0] == 'Q'  ||  mStr[0] == 'R'  ||
-               mStr[0] == 'B'  ||  mStr[0] == 'N'  ||  mStr[0] == 'r'  ||
-               mStr[0] == 'k'  ||  mStr[0] == 'q'  ||  mStr[0] == 'n') {
-        mStr[0] = toupper(mStr[0]);
-        token = TOKEN_Move_Piece;
-    } else if (mStr[0] >= 'a'  &&  mStr[0] <= 'h') {
-        token = TOKEN_Move_Pawn;
-        if (!isdigit (mStr[length - 1])) {
-            token = TOKEN_Move_Promote;
-        }
-    } else { return ERROR_InvalidMove; }
-    err = ReadMove (sm, mStr, token);
-    // If not successful, and the move started with a lower case letter,
-    // try treating it as a piece move instead. This only affects Bishop
-    // moves where a lower-case 'b' is used instead of 'B'.
-    if (err != OK  &&  token == TOKEN_Move_Pawn) {
-        mStr[0] = toupper(mStr[0]);
-        token = TOKEN_Move_Piece;
-         err = ReadMove (sm, mStr, token);
-    }
-    if (err != OK) { return ERROR_InvalidMove; }
-    return err;
-}
-
-
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 // Position::ReadLine():
 //      Parse a sequence of moves separated by whitespace and
