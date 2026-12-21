@@ -87,37 +87,11 @@ CONTENTS
     Email me <sgh@users.sourceforge.net> for my postal address if you
     want to pay a small token fee for Scid.
 
- 1.4: Installing Scid (Unix).
+ 1.4: Building SCINC from source.
 
-    On Unix-ish operating systems (such as Linux, Solaris, BSD, etc) you
-    should just be able to type "./configure" then "make" to compile the
-    programs. The configure script tries to determine the appropriate
-    Makefile settings for your computer. If it is not successful, you
-    may need to edit the file "Makefile" before typing "make".
-
-    The configure script can take optional parameters specifying settings.
-    For example, you you want the install directory to be "/usr/local/bin"
-    and the C++ compiler optimzations to be "-O2 -funroll-loops" on your
-    system, just type:
-        ./configure BINDIR=/usr/local/bin OPTIMIZE="-O2 -funroll-loops"
-    If you want to compile Scid without multi-language support, type:
-        ./configure LANGUAGES=""
-
-    You need Tcl/Tk (version 8.0 or higher) installed to run Scid.
-    If you do not have Tcl/Tk, you can download it from the website:
-
-         http://tcl.activestate.com/software/tcltk/
-
-    You will probably want to put all the executable programs in a
-    directory in your PATH (such as ~/bin), so they can be run from any
-    directory. To do this, putting the files in "/usr/local/bin" for
-    example, just type:
-
-        ./configure BINDIR=/usr/local/bin
-        make install
-
-    I have only tried compiling with "g++", the GNU C++ compiler. Others
-    should work fine, I imagine.
+    This repository currently supports Windows source builds only. Use
+    Makefile.mingw as documented in README.md. Makefile.vc is retained as
+    an alternative but is not currently validated.
 
  1.5: Installing Scid (Windows).
 

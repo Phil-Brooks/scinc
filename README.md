@@ -8,7 +8,7 @@ This repository currently starts from the Scid vs. PC source code. The simplific
 
 ## Build on Windows
 
-The project's supported Windows build uses MinGW. Visual Studio can be used to browse and edit the source; build from an **MSYS2 MinGW 64-bit** terminal.
+The project's supported Windows build uses MinGW. Visual Studio can be used to browse and edit the source; build from an **MSYS2 MinGW 64-bit** terminal. `Makefile.vc` is retained as an alternative but is not currently validated.
 
 Install MSYS2, open its MinGW 64-bit terminal, and install the required packages:
 
