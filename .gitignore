@@ -15,5 +15,11 @@
 /*.exe
 /*.gui
 /*.res
+/*.dll
 *.o
 *.obj
+
+# Runtime user configuration and data
+/config/
+/data/
+/log/
