@@ -1174,28 +1174,22 @@ namespace eval tactics {
   # in case of an error, return 0, or 1 if the engine is ok
   ################################################################################
   proc launchengine {} {
-    global ::tactics::analysisEngine
+	global ::tactics::analysisEngine
 
-    set analysisEngine(analyzeMode) 0
+	set analysisEngine(analyzeMode) 0
 
-    # Use Toga
-    set index 0
-    foreach e $::engines(list) {
-      if { [string equal -nocase -length 4 [lindex $e 0] "toga" ] } {
-	# Start engine in analysis mode
-        set ::tactics::engineSlot $index
-	::uci::startSilentEngine $index
-	return 1
-      }
-      incr index
-    }
+	set index 0
+	foreach e $::engines(list) {
+	  if {[lindex $e 7] == 1} {
+		set ::tactics::engineSlot $index
+		return [::uci::startSilentEngine $index]
+	  }
+	  incr index
+	}
 
-    # failsafe only ???
-    set ::tactics::engineSlot 0
-
-    tk_messageBox -type ok -icon warning -parent . -title Scid \
-      -message "Unable to find engine.\nPlease configure engine with Toga as name"
-    return 0
+	tk_messageBox -type ok -icon warning -parent . -title Scid \
+	  -message "No UCI engine is configured. Please add one in the Engine List."
+	return 0
 
   }
 

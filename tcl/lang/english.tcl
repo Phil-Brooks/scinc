@@ -168,7 +168,6 @@ menuText E ToolsOpReport "Opening Report" 0 {Generate an opening report for the 
 menuText E ToolsTracker "Piece Tracker"  6 {Open the Piece Tracker window}
 menuText E ToolsTraining "Training"  7 {Training tools (tactics, openings,...) }
 menuText E ToolsComp "Computer Tournament" 0 {Chess engine tournament}
-menuText E ToolsTacticalGame "Computer - Phalanx"  0 {Play a game with tactics}
 menuText E ToolsSeriousGame "Computer - UCI Engine"  11 {Play against an UCI engine}
 menuText E ToolsTrainTactics "Puzzles"  0 {Solve tactics puzzles (Lichess and mate puzzles)}
 menuText E ToolsTrainOpening "Opening Trainer" 0 {Rep training}
@@ -1589,28 +1588,12 @@ Enter preferred player names below, one name per line.
 Every time a game with a player in the list is loaded, the main chessboard will be flipped if necessary.
 }
 
-#Coach
-translate E showblunderexists {show phalanx blunder}
-translate E showblundervalue {show blunder value}
-translate E showscore {show score}
-translate E coachgame {coach game}
-translate E configurecoachgame {Configure Tactical game}
 translate E configuregame {Configure UCI game}
-translate E Phalanxengine {Phalanx engine}
-translate E Coachengine {Coach engine}
-translate E difficulty {difficulty}
-translate E hard {hard}
-translate E easy {easy}
-translate E Playwith {Play with}
 translate E white {white}
 translate E black {black}
 translate E both {both}
 translate E Play {Play}
-translate E Noblunder {No blunder}
-translate E blunder {blunder}
-translate E Noinfo {-- No info --}
-translate E moveblunderthreshold {move is a blunder if loss is greater than}
-translate E limitanalysis {Coach's analysis time}
+translate E limitanalysis {Analysis time limit}
 translate E seconds {seconds}
 translate E Abort {Abort}
 translate E Quit {Quit}
@@ -1735,7 +1718,7 @@ translate E AddLine {Add Line}
 translate E RemLine {Remove Line}
 translate E Calvar {Calculation of variations}
 translate E ConfigureCalvar {Configuration}
-# Opening names used in tacgame.tcl
+# Opening names used in sergame.tcl
 translate E Reti {Reti}
 translate E English {English}
 translate E d4Nf6Miscellaneous {1.d4 Nf6 Miscellaneous}
@@ -2280,10 +2263,6 @@ translate E CloudTokenNeeded {The Lichess opening explorer needs a free personal
 translate E CloudTokenHelp {The Lichess opening explorer only answers with a personal token.\n\n"Create token" opens the Lichess page for it (log in first). Do not tick any of the boxes there, just click the button at the bottom, then copy the token (it starts with lip_) into this field.\n\nWithout ticked boxes, the token can only read public data. The token also makes "Download Lichess Games" faster: 30 instead of 20 games a second, 60 for your own games.}
 translate E CloudTokenCreate {Create token...}
 translate E WhiteDrawsBlackLoses { White draws, Black loses: }
-# tcl/tools/tacgame.tcl
-translate E FischerChess {Fischer Chess}
-translate E RandomPawns {Random Pawns}
-translate E PhalanxRandomPawns {Phalanx (Random Pawns %s)}
 # tcl/tools/uci.tcl
 translate E UCIConfigure {UCI Configure %s}
 # tcl/utils/date.tcl

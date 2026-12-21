@@ -61,7 +61,7 @@ namespace eval uci {
 
   ### if gui = 0 -> engine mode,   pipe used is $uciInfo(pipe$n)
   ### if gui = 1 -> normal mode, pipe used is $analysis(pipe$n)
-  # This distinction allows tacGame::Toga and F2 to run at the same time
+  # This distinction allows game engines and F2 analysis to run independently
 
   # todo: sort out the analyze var with computer tournament feature &&&
 
@@ -956,7 +956,7 @@ namespace eval uci {
   }
 
   ### Start an engine silently (for playing, not analysis)
-  ### Called by calvar.tcl sergame.tcl tactics.tcl and tacgame.tcl
+  ### Called by calvar.tcl, sergame.tcl, and tactics.tcl
   ### Logging not currently used.
 
   proc startSilentEngine {n} {
@@ -1014,7 +1014,7 @@ namespace eval uci {
   }
 
   ### ::uci::sendToEngine
-  ### Called by calvar.tcl sergame.tcl tactics.tcl and tacgame.tcl
+  ### Called by calvar.tcl, sergame.tcl, and tactics.tcl
   ### ::sendToEngine is used by all windowed engines.
 
   proc sendToEngine {n text} {

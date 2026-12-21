@@ -2683,7 +2683,7 @@ proc ::board::waitForAnimation {{delay 500} {w .main.board}} {
   after $delay
 }
 
-# Used by tacgame and sergame
+# Used by engine game features.
 
 proc ::board::opponentColor {} {
   # Engine always plays for the upper side

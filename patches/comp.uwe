@@ -810,11 +810,11 @@ proc compNM {n m k} {
 
 	if {$comp(startpos) == "startpos"} {
 	  if {$current_engine == $m} {
-            # "new" command means "play black"
-            sendToEngine $current_engine "new"
-          }
-        } else {
-	  ## Don't test for setboard as Phalanx doest report this working feature
+			# "new" command means "play black"
+			sendToEngine $current_engine "new"
+		  }
+		} else {
+	  ## Keep setboard handling unconditional for this engine mode.
 	  # if {$analysis(has_setboard$current_engine)}
 	  sendToEngine $current_engine "setboard $comp(startfen)"
           # Without force, some engines try to play both side !?

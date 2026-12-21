@@ -2245,16 +2245,10 @@ proc setTrialMode {mode {updateBoard 1}} {
   }
 }
 
-### These few procs are used by tacgame/etc/analysis
-
-### Pause UCI and Phalanx games when an out of order move is made
+### Pause UCI games when an out of order move is made
 
 proc pauseGame {args} {
   set ::pause 1
-  if {[winfo exists .coachWin]} {
-    .coachWin.fbuttons.resume configure -state normal
-    after cancel ::tacgame::phalanxGo
-  }
   if {[winfo exists .serGameWin]} {
     .serGameWin.fbuttons.resume configure -state normal
     after cancel ::sergame::engineGo

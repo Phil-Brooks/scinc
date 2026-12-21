@@ -678,7 +678,7 @@ namespace eval gameclock {
     return $movetime
   }
 
-  # Used in tacgame, sergame
+  # Used by serious-game play.
   proc pauseGameClock {} {
        ::gameclock::stop 1
        ::gameclock::stop 2

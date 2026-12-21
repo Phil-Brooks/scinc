@@ -80,7 +80,8 @@ if {[string compare [sc_info version] $scidVersion]} {
 #
 # The main Tcl/Tk namespaces used in the Scid application are
 # initialized here, so that default values can be set up and
-# altered when the user options file is loaded.
+# altered when the user options file is loaded. Keep ::tacgame
+# available so options saved by older versions can still be sourced.
 #
 foreach ns {
   ::splash
@@ -111,7 +112,7 @@ foreach ns {
   namespace eval $ns {}
 }
 
-### ::pause is used as a semaphore by the trace command in tacgame (and fics)
+### ::pause is used as a semaphore by the trace command in fics
 
 set ::MAX_GAMES [sc_info limit games]
 set ::pause 0
@@ -122,20 +123,6 @@ set ::bwidgetBackgrounds {#ffffff #ffffff #ffffff #ffffff #ffffff #ffffff #fffff
 set ::defaultGraphBackground white
 set ::enableBackground 0
 set ::enableForeground 0
-set ::tacgame::threshold 0.9
-set ::tacgame::levelMin 1200
-set ::tacgame::levelMax 2200
-set ::tacgame::levelFixed 1500
-set ::tacgame::randomLevel 0
-set ::tacgame::showblunder 1
-set ::tacgame::showblundervalue 1
-set ::tacgame::showblunderfound 1
-set ::tacgame::showmovevalue 1
-set ::tacgame::showevaluation 1
-set ::tacgame::isLimitedAnalysisTime 1
-set ::tacgame::analysisTime 10
-set ::tacgame::openingType new
-set ::tacgame::chosenOpening 0
 set ::sergame::bookToUse {}
 set ::sergame::useBook 1
 set ::sergame::startFromCurrent 0

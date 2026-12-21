@@ -397,9 +397,6 @@ set helpMessage($m,[incr menuindex]) ToolsTrainFics
 $m add command -label ToolsComp -command {compInit}
 set helpMessage($m,[incr menuindex]) ToolsComp
 
-$m add command -label ToolsTacticalGame -command ::tacgame::config
-set helpMessage($m,[incr menuindex]) ToolsTacticalGame
-
 $m add command -label ToolsSeriousGame -command ::sergame::config
 set helpMessage($m,[incr menuindex]) ToolsSeriousGame
 
@@ -1026,10 +1023,6 @@ $m add command -label OptionsSave -command {
     ::utils::sound::soundFolder ::utils::sound::announceNew ::utils::sound::announceTock
     ::utils::sound::announceForward ::utils::sound::announceBack ::utils::sound::device
     ::utils::sound::useCmd ::utils::sound::soundCommand
-    ::tacgame::threshold ::tacgame::levelMin  ::tacgame::levelMax  ::tacgame::levelFixed ::tacgame::randomLevel
-    ::tacgame::showblunder ::tacgame::showblundervalue
-    ::tacgame::showblunderfound ::tacgame::showmovevalue ::tacgame::showevaluation
-    ::tacgame::isLimitedAnalysisTime ::tacgame::analysisTime ::tacgame::openingType ::tacgame::chosenOpening
     ::sergame::bookToUse ::sergame::useBook ::sergame::startFromCurrent
     ::sergame::winc ::sergame::wtime ::sergame::binc ::sergame::btime
     ::sergame::timeMode ::sergame::movetime ::sergame::current ::sergame::chosenOpening ::sergame::isOpening
@@ -1875,7 +1868,7 @@ proc setLanguageMenus {{lang ""}} {
 
   if {$lang == ""} {set lang $::language}
 
-  foreach tag {CorrespondenceChess ToolsTraining ToolsTacticalGame ToolsSeriousGame ToolsTrainFics ToolsComp ToolsTrainTactics} {
+  foreach tag {CorrespondenceChess ToolsTraining ToolsSeriousGame ToolsTrainFics ToolsComp ToolsTrainTactics} {
     configMenuText .menu.play [tr $tag $oldLang] $tag $lang
   }
 

@@ -232,18 +232,6 @@ proc detectWBEngine {n engineOutput} {
     return
   }
 
-
-  # Phalanx supports "analyze"
-  # Older versions did not support "protover" or "setboard", but it now does S.A.
-  # (feature myname="Phalanx XXIII" analyze=1 setboard=1 sigint=1 time=1 draw=0)
-  if {[string match "*Phalanx*" $engineOutput] } {
-    logEngineNote $n {Seen "Phalanx"; assuming analyze command.}
-    set analysis(has_analyze$n) 1
-    set analysis(wbEngineDetected$n) 1
-    set analysis(has_setboard$n) 1
-    return
-  }
-
   # Scorpio supports "analyze" and "setboard".
   # some engines report feature 'egt="scorpio"'
   if {[string match "*Scorpio*" $engineOutput] } {

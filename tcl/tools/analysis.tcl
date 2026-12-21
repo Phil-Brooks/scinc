@@ -239,44 +239,26 @@ proc ::enginelist::write {} {
 catch { ::enginelist::read }
 
 if {[llength $engines(list)] == 0} {
-
-  ### No engines, so set up a default engine list with Toga and Phalanx
-  # Engine directory names need updating properly
-
   if {$::windowsOS} {
-    ### Windows comes with it's own custom engines.dat, so shoul dnever reach here.
-    tk_messageBox -type ok -icon info -title Scid \
-		  -message "No engines.dat found. Please reinstall or add engines manually."
-    return
+	tk_messageBox -type ok -icon info -title Scid \
+		-message "No engines.dat found. Please reinstall or add engines manually."
+	return
   }
 
   if {$macOS} {
-    engine "Name Critter
-            Cmd  $scidShareDir/engines/critter-16a
-            Dir  $scidUserDir
-            UCI  1"
-    engine "Name Stockfish
-            Cmd  $scidShareDir/engines/stockfish
-            Dir  $scidUserDir
-            UCI  1"
-    engine "Name Toga
-            Cmd  $scidShareDir/engines/toga/fruit
-            Dir  $scidUserDir
-            UCI  1"
-    engine "Name Phalanx
-            Cmd  $scidShareDir/engines/phalanx/phalanx
-            Dir  $scidUserDir"
+	engine "Name Critter
+			Cmd  $scidShareDir/engines/critter-16a
+			Dir  $scidUserDir
+			UCI  1"
+	engine "Name Stockfish
+			Cmd  $scidShareDir/engines/stockfish
+			Dir  $scidUserDir
+			UCI  1"
   } else {
-    engine "Name Toga
-            Cmd  fruit
-            Dir  $scidUserDir
-            UCI  1"
-    # use "Cmd phalanx -g /tmp/phalanx_logfile" for debugging
-    engine "Name Phalanx
-            Cmd  phalanx
-            Dir  $scidUserDir"
+	tk_messageBox -type ok -icon info -title Scid \
+		-message "No engines configured. Please add an engine in the Engine List."
+	return
   }
-
 }
 
 ### Given a time in seconds since 1970, returns a formatted date string.
@@ -830,8 +812,7 @@ proc checkAllEnginesClosed {parent} {
     .comp         "Computer Tournament"
     .uciConfigWin "UCI Config window"
     .engineEdit   "Configure Engine window"
-    .serGameWin   "UCI Game"
-    .coachWin "Phalanx Game"} {
+    .serGameWin   "UCI Game"} {
     if {[winfo exists $win]} {
       set flag $title
       break
@@ -3353,13 +3334,12 @@ proc processAnalysisInput {n} {
 		 set analysis(moves$n) [lrange $line 3 end]
 		 set analysis(waitForBestMove$n) 0
                }
-      {move *} {
+	  {move *} {
 		 set analysis(moves$n) [lrange $line 1 end]
 		 set analysis(waitForBestMove$n) 0
-	       }
-      {*. ... *} {
-                 # old xboard move format ? used by phalanx, Comet
-                 # phalanx also uses "my move is", but doesnt seem to break tourney !?
+		   }
+	  {*. ... *} {
+				 # Old XBoard move format used by Comet.
 		 set analysis(moves$n) [lrange $line 2 end]
 		 set analysis(waitForBestMove$n) 0
                }

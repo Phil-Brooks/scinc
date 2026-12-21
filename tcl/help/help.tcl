@@ -3054,7 +3054,7 @@ The <a ComputerGame>Playing against the Computer</a> features are much better su
   <h3>Details</h3>
 <p> Many engines require an
   initialization or opening book file in their start directory to run
-  properly.  Other engines, like Crafty and Phalanx, write log files to the
+  properly.  Some engines, like Crafty, write log files to the
   directory they start in, so write access will be required.
   If the directory setting for an engine
   is ".", Scid will just start the engine in the current directory.
@@ -3184,7 +3184,6 @@ The author has tested quite a few engines under Linux, and a lesser number with 
 </p><p>
 Komodo performs well, but some versions have broken time-per-move time control.
 Some versions of Stockfish aggressively grab the Cpu and may need 'Number of Threads' reduced.
-Pervious versions of Phalanx had no time control, but it now works well.
 Gnuchess may need the "-x" parameter to work in XBoard mode (but recent versions also support UCI),
 and only versions > 5.07 will properly handle time-per-game time control.
 Faile seems not to work well with time-per-move.
@@ -4624,48 +4623,23 @@ See the polyglot documentation for more options.
 <p><footer>Updated: Scid vs. PC 4.19 June, 2018</footer></p>
 }
 
-# Tactical game window help
+# UCI game window help
 set helpTitle(ComputerGame) "Playing the Computer"
-set helpText(ComputerGame) {<h1><name PhalanxGame>Playing the Computer</name></h1>
+set helpText(ComputerGame) {<h1><name UCIGame>Playing the Computer</name></h1>
 
-<p> Scid offers two ways to play a Computer Opponent. They are against <a ComputerGame PhalanxGame>Phalanx</a>,
-or any installed <a ComputerGame UCIGame>UCI Engine</a>.
-</p>
-<p>
-<i>Other computer opponents can be found in the
-training features of <a Analysis>Engine Analysis</a>, <a TB>Tablebases</a> and <a Tree>Tree</a></i>.
-</p>
-<p>To play as Black, simply flip the board before starting a game.
-The clocks may be hidden by pressing the 'x' on the White clock.</p>
-
-<h2>Playing Phalanx</h2>
-<p>
-<run ::tacgame::config><green>Phalanx</green></run> is an old XBoard engine written by Dusan Dobes.
-With it one may play a game of Normal, Fischer (castling not supported), or Random Pawns Chess.
-</p><p>
-Recently, Dusan has updated Phalanx to be a stronger engine, with more sophisticated code for playing at different ELO.
-It's level can be adjusted roughly between 1400 (a novice club member), to 2400.
-There is also a computer coach (Toga II) watching, which will indicate when Phalanx has made a blunder.
-</p>
-<p><b>Coach's analysis time</b> <i>is the allowable time for the
-coach to check the players moves for errors. If this time is not
-limited the coach is allowed to think in the background.</i></p>
-</ul>
+<p>Play against any UCI chess engine configured in the <a Analysis List>Engine List</a> using the
+<run ::sergame::config><green>Serious Game</green></run> feature.
+To play as Black, flip the board before starting. The clocks may be hidden by pressing the 'x' on the White clock.</p>
 
 <h2><name UCIGame>Playing an UCI Engine</name></h2>
 
   <p>
-  Stronger opponents can be found against any installed
-  <run ::sergame::config><green>UCI Engine</green></run>.
-  By default, this only includes Toga - but users may wish to <a Analysis List>install others</a>.
-  Stockfish is a good alternative, as it has an adjustable "Skill Level" feature.
-  </p>
-  <p>
-  Engine parameters may be configured - to tune performance or utilize engine features.
+  Engine parameters may be configured to tune performance or use engine features.
   <b>Opening Books</b> and <b>Specific Openings</b> to follow can also be selected.
+  Stockfish, for example, has an adjustable "Skill Level" feature.
   </p>
   <p><i>
-  It is now possible to play (or train with) any opening found in the <a ECO Browser>ECO Window</a>. With this window open at the desired line, select the "Import ECO" button.
+  It is possible to play (or train with) any opening found in the <a ECO Browser>ECO Window</a>. With this window open at the desired line, select the "Import ECO" button.
   </i></p>
   <p>
   Other configuration items are straight forward except:
@@ -5656,7 +5630,7 @@ set helpText(TacticsTrainer) {<h1>Puzzles</h1>
 
   <h3>Configuration</h3>
   <p>
-  The <b>Engine analysis time</b> slider limits Toga's time to solve the puzzle (which are generated on-the-fly).
+  The <b>Engine analysis time</b> slider limits the configured UCI engine's time to solve the puzzle (which are generated on-the-fly).
   Five seconds should generally be enough as most puzzles contain forced continuations.
   ... It does not describe how long one has to solve any puzzle.
   </p>
@@ -6750,7 +6724,7 @@ Bug Fixes
 Tweaks
 <br>
 <ul>
-<li>Finalize board animations before proceeding to checkmate/game-over dialogs (in Fics, Tacgame etc)</li>
+<li>Finalize board animations before proceeding to checkmate/game-over dialogs (in FICS and serious games)</li>
 <li>Compact Names/Games together feature</li>
 <li>Enable more clickable tablebase moves</li>
 <li>Opening Table option to process only Filter games</li>
@@ -7101,7 +7075,7 @@ Game move/reorder feature:
 <li>  * Compilers must now support c++0x / c++11</li>
 <br>
 <li>Custom player photos (Place correctly named gifs in $HOME/.scidvspc/photos or bin/photos)</li>
-<li>Resign button for playing UCI engines and Phalanx, analog clocks can now be hidden ('x' button in the white clock), and add the 'Skill Level' to the pgn header (eg - as used by Stockfish)</li>
+<li>Resign button for playing UCI engines, analog clocks can now be hidden ('x' button in the white clock), and add the 'Skill Level' to the pgn header (eg - as used by Stockfish)</li>
 <li>A patch to include Gregor's tk::text improvements</li>
 <li>New Chess 960 patch! Thanks to Britton Farrar, who now has a project at https://github.com/brittonf/scid-vs-variants</li>
 <li>New 'Under Promotion' search item in General Search</li>
@@ -7143,7 +7117,6 @@ Game move/reorder feature:
 <li>Tree info button (short display) was broke</li>
 <li>Bugfixes for compiling on some linux platforms (including Raspberry Pi 2)</li>
 <li>Some clock fixes. Digital clock was busted (counting up). CompTournament clocks are now digital only</li>
-<li>Stop tacgame/phalanx from failing to restart</li>
 </ul>
 
 <h4>4.16 (January 24, 2016)</h4>
@@ -7161,7 +7134,7 @@ Game move/reorder feature:
 <li>Player Info: Add an extra 'Filter Games' hyperlink</li>
 <li>Tournament finder: Change behaviour re showing tournament crosstable</li>
 <li>Portugese update from G. Silva. Spanish update from Benigno</li>
-<li>Add 50 move draw detection to Phalanx and UCI computer games</li>
+<li>Add 50 move draw detection to UCI computer games</li>
 <li>And new fics 'smoves+' command stores move-time (%emt fields)</li>
 <br>
 <br>
@@ -7362,7 +7335,6 @@ Game move/reorder feature:
 <b>Other</b>
 <ul>
 <li>New Portuguese translation from R. Silva (martinus at FICS)</li>
-<li>Update to Phalanx XXIV. The Tactical Game feature is a proper challenge now</li>
 <li>Place Best Games window beside Tree window (in docking mode)</li>
 <li>Playerinfo: still show Bio info (if available) when there are no games in database</li>
 <li>Automatically add the final move if adding a var at game end with the AddVar button</li>
@@ -7425,7 +7397,7 @@ Game move/reorder feature:
 <li>Analysis add move as 'New Mainline' was broke</li>
 <li>Always get confirmation for sorting via gamelist</li>
 <li>Enforce illegalilty of saving Event Date without Game Date</li>
-<li>Phalanx updates and minor tacgame, sergame fixes</li>
+<li>Minor serious-game fixes</li>
 <li>Make a few windows have small font buttons</li>
 <li>Shift+Wheel(/ left-right wheel) scrolls a few widgets horizontally</li>
 <li>Break up the long Book Tuning button menus</li>
