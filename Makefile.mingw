@@ -3,8 +3,8 @@
 # make W64=0 to build for WIN32 (x86)
 # [not] setting it properly will result in bad CFLAGS / failure
 #
-# Change TCL_DIR to meet your setup. E.g.:
-#   make -f Makefile.mingw TCL_DIR=d:\Tcl
+# TCL_DIR points to the Tcl/Tk development installation used for headers and linking.
+# Runtime DLLs and script libraries are staged from runtime/tcl.
 #
 # If this is a cross-compile, e.g. you are on Linux,
 # then specify CROSS to meet your setup. E.g.:
@@ -91,7 +91,8 @@ endif
 CQL_INCLUDE = -Isrc/cql -Isrc -I$(TCL_DIR)/include
 
 BIN_DIR=bin
-TCL_DLLS=$(BIN_DIR)/tcl86.dll $(BIN_DIR)/tk86.dll
+TCL_RUNTIME_DIR=runtime/tcl
+TCL_DLLS=$(BIN_DIR)/tcl86.dll $(BIN_DIR)/tk86.dll $(BIN_DIR)/zlib1.dll $(BIN_DIR)/libwinpthread-1.dll
 
 ifeq ($(WINMODE),1)
 COPY_FILE=copy /Y
@@ -301,16 +302,22 @@ scid.gui: $(BIN_DIR)/scid.gui
 $(BIN_DIR):
 	-mkdir $(BIN_DIR)
 
-$(BIN_DIR)/tcl86.dll: $(TCL_DIR)/bin/tcl86.dll | $(BIN_DIR)
+$(BIN_DIR)/tcl86.dll: $(TCL_RUNTIME_DIR)/bin/tcl86.dll | $(BIN_DIR)
 	$(COPY_FILE) "$(call COPY_PATH,$<)" "$(call COPY_PATH,$@)"
 
-$(BIN_DIR)/tk86.dll: $(TCL_DIR)/bin/tk86.dll | $(BIN_DIR)
+$(BIN_DIR)/tk86.dll: $(TCL_RUNTIME_DIR)/bin/tk86.dll | $(BIN_DIR)
+	$(COPY_FILE) "$(call COPY_PATH,$<)" "$(call COPY_PATH,$@)"
+
+$(BIN_DIR)/zlib1.dll: $(TCL_RUNTIME_DIR)/bin/zlib1.dll | $(BIN_DIR)
+	$(COPY_FILE) "$(call COPY_PATH,$<)" "$(call COPY_PATH,$@)"
+
+$(BIN_DIR)/libwinpthread-1.dll: $(TCL_RUNTIME_DIR)/bin/libwinpthread-1.dll | $(BIN_DIR)
 	$(COPY_FILE) "$(call COPY_PATH,$<)" "$(call COPY_PATH,$@)"
 
 tcl-libraries: | $(BIN_DIR)
-	$(call COPY_DIR,$(call COPY_PATH,$(TCL_DIR)/lib/tcl8.6),$(call COPY_PATH,$(BIN_DIR)/lib/tcl8.6))
-	$(call COPY_DIR,$(call COPY_PATH,$(TCL_DIR)/lib/tk8.6),$(call COPY_PATH,$(BIN_DIR)/lib/tk8.6))
-	$(call COPY_DIR,$(call COPY_PATH,$(TCL_DIR)/lib/tcl8),$(call COPY_PATH,$(BIN_DIR)/lib/tcl8))
+	$(call COPY_DIR,$(call COPY_PATH,$(TCL_RUNTIME_DIR)/lib/tcl8.6),$(call COPY_PATH,$(BIN_DIR)/lib/tcl8.6))
+	$(call COPY_DIR,$(call COPY_PATH,$(TCL_RUNTIME_DIR)/lib/tk8.6),$(call COPY_PATH,$(BIN_DIR)/lib/tk8.6))
+	$(call COPY_DIR,$(call COPY_PATH,$(TCL_RUNTIME_DIR)/lib/tcl8),$(call COPY_PATH,$(BIN_DIR)/lib/tcl8))
 
 $(BIN_DIR)/scid.gui: $(TCLS) | $(BIN_DIR)
 	-$(call UNLINK,$@)

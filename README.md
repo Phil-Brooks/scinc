@@ -23,7 +23,7 @@ cd /d/github/scinc
 mingw32-make -f Makefile.mingw -j2 WINMODE=0 TCL_DIR=/mingw64 RC=windres
 ```
 
-The build produces `bin/scid.exe`, `bin/scid.gui`, and supporting command-line tools in `bin`. Runtime assets remain in the repository root, so `bin` is not a standalone release bundle. The Windows executable locates its bundled Tcl/Tk scripts under `bin/lib` relative to itself. Run it directly from the repository root:
+The build produces `bin/scid.exe`, `bin/scid.gui`, and stages the Tcl/Tk runtime from `runtime/tcl` into `bin`. `TCL_DIR` is still needed for Tcl/Tk development headers and link libraries. Other runtime assets remain in the repository root, so `bin` is not a standalone release bundle. The Windows executable locates Tcl/Tk scripts under `bin/lib` relative to itself. Run it directly from the repository root:
 
 ```sh
 ./bin/scid.exe
