@@ -1,56 +1,21 @@
-### Windows Makefile for Scid vs. PC -- using MinGW environment
-#
-# make W64=0 to build for WIN32 (x86)
-# [not] setting it properly will result in bad CFLAGS / failure
+### Native Windows x64 Makefile for Scid vs. PC using MinGW-w64.
 #
 # TCL_DIR points to the Tcl/Tk development installation used for headers and linking.
 # Runtime DLLs and script libraries are staged from runtime/tcl.
 #
-# If this is a cross-compile, e.g. you are on Linux,
-# then specify CROSS to meet your setup. E.g.:
-#   make -f Makefile.mingw CROSS=x86_64-w64-mingw32-
-#  (do not omit the trailing '-' :  it _is_ necessary)
-#
-W64=1
-# default cross-toolchain prefixes :
-ifeq ($(W64),1)
-DEF_CROSS=x86_64-w64-mingw32-
-else
-#DEF_CROSS=i686-pc-mingw32-
-DEF_CROSS=i686-w64-mingw32-
-endif
-
-# detect if running under unix by finding 'rm' in $PATH :
-ifeq ($(wildcard $(addsuffix /rm,$(subst :, ,$(PATH)))),)
-WINMODE=1
-else
-WINMODE=0
-endif
-
-ifeq ($(WINMODE),1)
-# native windows setup :
+TCL_DIR ?= C:/msys64/mingw64
 UNLINK = del $(subst /,\,$(1))
 CAT = type $(subst /,\,$(1))
-TCL_DIR=c:\Tcl
-else
-# cross-compile setup :
-UNLINK = $(RM) $(1)
-CAT = cat $(1)
-TCL_DIR=/opt/cross_tcl
-ifeq ($(CROSS),)
-CROSS=$(DEF_CROSS)
-endif
-endif
 
-# Tcl/Tk version: 8.5 / 8.6 / ...
+# Tcl/Tk version bundled with this Windows x64 build.
 TCL_VERSION=8.6
 TCL_VERSION_NODOT=$(subst .,,$(TCL_VERSION))
 
 ### Compiler and linker
-CXX=$(CROSS)g++
-CC=$(CROSS)gcc
-RC=$(CROSS)windres
-STRIP=$(CROSS)strip
+CXX=g++
+CC=gcc
+RC=windres
+STRIP=strip
 LINK=$(CXX)
 
 
@@ -70,23 +35,11 @@ SCIDFLAGS = -DZLIB
 
 WARNINGS = -Wall
 
-CFLAGS = -O2 $(WARNINGS) $(DEBUG)
+CFLAGS = -O2 $(WARNINGS) $(DEBUG) -m64
 CXXFLAGS = $(CFLAGS) $(SCIDFLAGS) -std=c++11
-RCFLAGS = --output-format=coff
+RCFLAGS = --output-format=coff --target=pe-x86-64
 
-LDFLAGS = -static-libgcc -static-libstdc++
-
-ifeq ($(W64),1)
-CFLAGS += -m64
-#CXXFLAGS+= -m64
-LDFLAGS+= -m64
-RCFLAGS+= --target=pe-x86-64
-else
-CFLAGS += -m32
-#CXXFLAGS+= -m32
-LDFLAGS+= -m32
-RCFLAGS+= --target=pe-i386
-endif
+LDFLAGS = -static-libgcc -static-libstdc++ -m64
 
 CQL_INCLUDE = -Isrc/cql -Isrc -I$(TCL_DIR)/include
 
@@ -94,20 +47,13 @@ BIN_DIR=bin
 TCL_RUNTIME_DIR=runtime/tcl
 TCL_DLLS=$(BIN_DIR)/tcl86.dll $(BIN_DIR)/tk86.dll $(BIN_DIR)/zlib1.dll $(BIN_DIR)/libwinpthread-1.dll
 
-ifeq ($(WINMODE),1)
 COPY_FILE=copy /Y
 COPY_DIR=xcopy /E /I /Y /Q "$(1)\*" "$(2)"
 COPY_PATH=$(subst /,\,$(1))
 REMOVE_DIR=rmdir /S /Q "$(1)"
-else
-COPY_FILE=cp
-COPY_DIR=mkdir -p "$(2)" && cp -R "$(1)/." "$(2)/"
-COPY_PATH=$(1)
-REMOVE_DIR=rm -rf "$(1)"
-endif
 
-### EXECS: all the evecutable programs compiled from C++ files.
-EXECS= $(BIN_DIR)/scid.exe
+### EXECS: all the executable programs compiled from C++ files.
+EXECS= $(BIN_DIR)/scinc.exe
 
 ### SCIDOBJS: not all the .o files that make up scid, just the standard
 ###   files that most of the scid programs use.
@@ -292,12 +238,12 @@ TCLS= \
 
 ########################################
 
-.PHONY: all scid.exe scid.gui tcl-libraries
-all: $(EXECS) $(BIN_DIR)/scid.gui $(TCL_DLLS) tcl-libraries
+.PHONY: all scinc.exe scinc.gui tcl-libraries
+all: $(EXECS) $(BIN_DIR)/scinc.gui $(TCL_DLLS) tcl-libraries
 
-scid.exe: $(BIN_DIR)/scid.exe $(BIN_DIR)/scid.gui $(TCL_DLLS) tcl-libraries
+scinc.exe: $(BIN_DIR)/scinc.exe $(BIN_DIR)/scinc.gui $(TCL_DLLS) tcl-libraries
 
-scid.gui: $(BIN_DIR)/scid.gui
+scinc.gui: $(BIN_DIR)/scinc.gui
 
 $(BIN_DIR):
 	-mkdir $(BIN_DIR)
@@ -319,18 +265,18 @@ tcl-libraries: | $(BIN_DIR)
 	$(call COPY_DIR,$(call COPY_PATH,$(TCL_RUNTIME_DIR)/lib/tk8.6),$(call COPY_PATH,$(BIN_DIR)/lib/tk8.6))
 	$(call COPY_DIR,$(call COPY_PATH,$(TCL_RUNTIME_DIR)/lib/tcl8),$(call COPY_PATH,$(BIN_DIR)/lib/tcl8))
 
-$(BIN_DIR)/scid.gui: $(TCLS) | $(BIN_DIR)
+$(BIN_DIR)/scinc.gui: $(TCLS) | $(BIN_DIR)
 	-$(call UNLINK,$@)
 	$(call CAT,$(TCLS)) > $@
 
-$(BIN_DIR)/scid.exe: src/scid.o $(OBJS) $(CQLOBJS_I) $(CHARSETCONVOBJS) $(SCID_XOBJS) $(SCID_TK_OBJS) $(BIN_DIR)/scid.res | $(BIN_DIR)
-	$(LINK) $(LDFLAGS) -o $@ src/scid.o $(OBJS) $(CQLOBJS_I) $(CHARSETCONVOBJS) $(SCID_XOBJS) $(SCID_TK_OBJS) $(BIN_DIR)/scid.res \
+$(BIN_DIR)/scinc.exe: src/scid.o $(OBJS) $(CQLOBJS_I) $(CHARSETCONVOBJS) $(SCID_XOBJS) $(SCID_TK_OBJS) $(BIN_DIR)/scinc.res | $(BIN_DIR)
+	$(LINK) $(LDFLAGS) -o $@ src/scid.o $(OBJS) $(CQLOBJS_I) $(CHARSETCONVOBJS) $(SCID_XOBJS) $(SCID_TK_OBJS) $(BIN_DIR)/scinc.res \
 		-mwindows -lole32 -luuid -L$(TCL_DIR)/lib -ltk$(TCL_VERSION_NODOT) -ltcl$(TCL_VERSION_NODOT)
 
 $(BIN_DIR)/scql.exe: $(CQLOBJS_S) $(CHARSETCONVOBJS) $(ZLIBOBJS) | $(BIN_DIR)
 	$(LINK) $(LDFLAGS) -o $@ $(CQLOBJS_S) $(CHARSETCONVOBJS) $(ZLIBOBJS) -L$(TCL_DIR)/lib -ltcl$(TCL_VERSION_NODOT)
 
-$(BIN_DIR)/scid.res: scid.rc icons/scinc.ico | $(BIN_DIR)
+$(BIN_DIR)/scinc.res: scid.rc icons/scinc.ico | $(BIN_DIR)
 	$(RC) $(RCFLAGS) -o $@ scid.rc
 
 clean:
@@ -339,6 +285,8 @@ clean:
 	-$(call UNLINK,src/polyglot/*.o)
 	-$(call UNLINK,src/universalchardet/*.o)
 	-$(call UNLINK,src/cql/*.o)
+	-$(call UNLINK,$(BIN_DIR)/scinc.res)
+	-$(call UNLINK,$(BIN_DIR)/scinc.gui)
 	-$(call UNLINK,$(BIN_DIR)/scid.res)
 	-$(call UNLINK,$(BIN_DIR)/scid.gui)
 	-$(call UNLINK,$(TCL_DLLS))
@@ -347,6 +295,9 @@ clean:
 	-$(call REMOVE_DIR,$(call COPY_PATH,$(BIN_DIR)/lib/tcl8))
 	-$(call UNLINK,$(EXECS))
 	-$(call UNLINK,$(notdir $(EXECS)))
+	-$(call UNLINK,$(BIN_DIR)/scid.exe)
+	-$(call UNLINK,scinc.res)
+	-$(call UNLINK,scinc.gui)
 	-$(call UNLINK,scid.res)
 	-$(call UNLINK,scid.gui)
 
@@ -359,7 +310,7 @@ src/tkscid.o: src/tkscid.cpp
 	  -o src/tkscid.o
 
 src/scid.o: src/tkscid.cpp
-	$(CXX) $(CXXFLAGS) -I$(TCL_DIR)/include -DSOURCE_TCL_FILE="\"scid.gui\"" \
+	$(CXX) $(CXXFLAGS) -I$(TCL_DIR)/include -DSOURCE_TCL_FILE="\"scinc.gui\"" \
 	  -c src/tkscid.cpp -o src/scid.o
 
 src/probe.o: src/probe.cpp src/egtb/tbindex.cpp src/egtb/tbdecode.c

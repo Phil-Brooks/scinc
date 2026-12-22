@@ -58,12 +58,12 @@ if {![catch {tk windowingsystem} wsystem] && $wsystem == "aqua"} {
 }
 
 # Check that on Unix, the version of tkscid matches the version of this
-# script or on Windows, that the scid.exe and scid.gui versions are identical.
+# script or on Windows, that the scinc.exe and scinc.gui versions are identical.
 
 if {[string compare [sc_info version] $scidVersion]} {
   wm withdraw .
   if {$windowsOS} {
-    set msg "This is $::scidName version [sc_info version], but the scid.gui data\n"
+    set msg "This is $::scidName version [sc_info version], but the scinc.gui data\n"
     append msg "file has the version number $scidVersion.\n"
   } else {
     set msg "This is $::scidName version $scidVersion,\nbut the "

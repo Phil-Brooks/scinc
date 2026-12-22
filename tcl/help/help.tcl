@@ -4063,7 +4063,7 @@ set helpText(Options) {<h1>Options and Preferences</h1>
 </p>
 
   <h3>High DPI Displays</h3>
-  <p>Unfortunately, Tcl/Tk's support for high resolution displays is poor. If Microsoft Windows users see the text in the application and menus appearing washed out, try editing "Properties-<gt>Compatibility-<gt>Change high DPI settings" for the file C:\Scid vs PC-4.xx\bin\scid.exe
+  <p>Unfortunately, Tcl/Tk's support for high resolution displays is poor. If Microsoft Windows users see the text in the application and menus appearing washed out, try editing "Properties-<gt>Compatibility-<gt>Change high DPI settings" for the file C:\Scid vs PC-4.xx\bin\scinc.exe
 and change "Override high DPI scaling behaviour" to "Scaling Performed by Application".
   </p>
 

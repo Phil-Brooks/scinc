@@ -12,9 +12,9 @@
 #	Usage:
 #
 #	1) Targets are:
-#		release	-- Builds scid.exe and scid.gui (default).
+#		release	-- Builds scinc.exe and scinc.gui (default).
 #		all	-- Builds everything.
-#		scid.gui-- Gui only
+#		scinc.gui-- Gui only
 #		clean	-- removes the contents of $(TMP_DIR).
 #		hose	-- removes the contents of $(TMP_DIR) and $(OUT_DIR).
 #		rebuild	-- first cleans then builds release.
@@ -140,10 +140,10 @@ SCID_FLAGS	= -DZLIB
 SCID_TB		= -DSCID_USE_TB -DT41_INCLUDE -Zm101
 
 ##	SCID_EXECS: all the executable programs compiled from C++ files.
-#	Note: only "scid.exe" is compiled by default.
+#	Note: only "scinc.exe" is compiled by default.
 
 SCID_EXECS = \
-	scid.exe
+	scinc.exe
 #	tkscid.exe (unused)
 
 ##	ZLIB_OBJS: obj. files in the zlib compression library.
@@ -376,7 +376,7 @@ SCID_TK_OBJS = \
 ## And the resource file
 
 SCID_RES = \
-	$(TMP_DIR)\scid.res
+	$(TMP_DIR)\scinc.res
 
 ## LANGUAGES are now source from scidShareDir/lang
 
@@ -478,8 +478,8 @@ LDFLAGS		= $(LDFLAGS) -nologo -libpath:"$(VS_DIR)\VC\lib" -libpath:"$(VS_SDK_DIR
 # Project specific targets
 #--------------------------------------------------------------------
 
-release:	scid.exe scid.gui
-all:		scid.gui $(SCID_EXECS)
+release:	scinc.exe scinc.gui
+all:		scinc.gui $(SCID_EXECS)
 
 setup:
 	@if not exist $(OUT_DIR)\nul @echo Makefile.vc: Creating directory '$(OUT_DIR)'...
@@ -491,14 +491,14 @@ setup:
 	@if not exist $(TMP_DIR)\tkdnd mkdir $(TMP_DIR)\tkdnd
 	@if not exist $(TMP_DIR)\universalchardet mkdir $(TMP_DIR)\universalchardet
 
-scid.gui: setup $(SCID_TCLS)
-	@type $(SCID_TCLS) > $(OUT_DIR)\scid.gui
+scinc.gui: setup $(SCID_TCLS)
+	@type $(SCID_TCLS) > $(OUT_DIR)\scinc.gui
 
-scid.exe: setup $(TMP_DIR)\scid.obj $(SCID_XOBJS) $(CHARSETCONVOBJS) $(SCID_TK_OBJS) $(SCID_RES)
-	@echo *** scid.exe
+scinc.exe: setup $(TMP_DIR)\scid.obj $(SCID_XOBJS) $(CHARSETCONVOBJS) $(SCID_TK_OBJS) $(SCID_RES)
+	@echo *** scinc.exe
 	$(LD) $(LDFLAGS) $(TMP_DIR)\scid.obj $(SCID_XOBJS) $(CHARSETCONVOBJS) $(SCID_TK_OBJS) $(SCID_RES) \
 		$(TK_LIB) $(DND_LIBS) \
-		/out:$(OUT_DIR)\scid.exe \
+		/out:$(OUT_DIR)\scinc.exe \
 		/subsystem:windows /entry:mainCRTStartup
 
 ## Currently unused ? (surely not! - S.A.)
@@ -516,7 +516,7 @@ $(TMP_DIR)\tkscid.obj: src\tkscid.cpp
 	$(CC) $(CFLAGS) /Fo$@ $?
 
 $(TMP_DIR)\scid.obj: src\tkscid.cpp
-	$(CC) $(CFLAGS) -DSOURCE_TCL_FILE=\"scid.gui\" /Fo$@ $?
+	$(CC) $(CFLAGS) -DSOURCE_TCL_FILE=\"scinc.gui\" /Fo$@ $?
 
 $(TMP_DIR)\probe.obj: src\probe.cpp src\egtb\tbindex.cpp src\egtb\tbdecode.c
 	$(CC) $(CFLAGS) $(SCID_TB) src\probe.cpp /Fo$@
@@ -554,7 +554,7 @@ $(TMP_DIR)\probe.obj: src\probe.cpp src\egtb\tbindex.cpp src\egtb\tbdecode.c
 {src\zlib}.c{$(TMP_DIR)}.obj:
 	$(CC) $(CFLAGS) -Fo$(TMP_DIR)\ $<
 
-$(TMP_DIR)\scid.res: scid.rc icons\scinc.ico
+$(TMP_DIR)\scinc.res: scid.rc icons\scinc.ico
 
 .rc{$(TMP_DIR)}.res:
 	$(RC) -r -Fo$(TMP_DIR)\$(@B).res $<

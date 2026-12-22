@@ -428,7 +428,7 @@ main (int argc, char * argv[])
 #ifdef _WIN32
 #  ifdef SOURCE_TCL_FILE
 
-    // Load scid.gui (SOURCE_TCL_FILE) by inserting it into argv[1]
+    // Load the bundled Tcl file (SOURCE_TCL_FILE) by inserting it into argv[1]
     // - but i can't get is to play nice with Windows "open with" feature S.A
 
     newArgc++;
@@ -436,7 +436,7 @@ main (int argc, char * argv[])
     newArgv[0] = argv[0];
     for (int i = 1; i < argc; i++) { newArgv[i+1] = argv[i]; }
 
-    // insert into newArgv[1] "PATH_TO_TKSCID.EXE\scid.gui"
+    // insert into newArgv[1] "PATH_TO_SCINC.EXE\scinc.gui"
     char sourceFileName [MAX_PATH];
     sourceFileName[0] = 0;
     HMODULE hModule = GetModuleHandle (NULL);

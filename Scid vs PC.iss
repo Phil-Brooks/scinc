@@ -37,12 +37,12 @@ Name: associate_si4; Description: "&Associate SI4 files"; GroupDescription: "Oth
 Root: "HKCU"; Subkey: "Software\Classes\.pgn"; Flags: uninsdeletevalue; Tasks: associate_pgn
 Root: "HKCU"; Subkey: "Software\Classes\.pgn"; ValueType: string; ValueData: "scid"; Flags: uninsdeletevalue; Tasks: associate_pgn
 Root: "HKCU"; Subkey: "Software\Classes\scid"; Flags: uninsdeletevalue; Tasks: associate_pgn
-Root: "HKCU"; Subkey: "Software\Classes\scid\shell\open\command"; ValueType: string; ValueData: """{app}\bin\scid.exe"" ""%1"""; Flags: uninsdeletevalue; Tasks: associate_pgn
+Root: "HKCU"; Subkey: "Software\Classes\scid\shell\open\command"; ValueType: string; ValueData: """{app}\bin\scinc.exe"" ""%1"""; Flags: uninsdeletevalue; Tasks: associate_pgn
 
 Root: "HKCU"; Subkey: "Software\Classes\.si4"; Flags: uninsdeletevalue; Tasks: associate_si4
 Root: "HKCU"; Subkey: "Software\Classes\.si4"; ValueType: string; ValueData: "scid"; Flags: uninsdeletevalue; Tasks: associate_si4
 Root: "HKCU"; Subkey: "Software\Classes\scid"; Flags: uninsdeletevalue; Tasks: associate_si4
-Root: "HKCU"; Subkey: "Software\Classes\scid\shell\open\command"; ValueType: string; ValueData: """{app}\bin\scid.exe"" ""%1"""; Flags: uninsdeletevalue; Tasks: associate_si4
+Root: "HKCU"; Subkey: "Software\Classes\scid\shell\open\command"; ValueType: string; ValueData: """{app}\bin\scinc.exe"" ""%1"""; Flags: uninsdeletevalue; Tasks: associate_si4
 
 [Files]
 Source: "bin\*";  DestDir: "{app}\bin"; CopyMode: normal; Flags: recursesubdirs createallsubdirs
@@ -53,12 +53,12 @@ Source: "README.txt"; DestDir: "{app}";  CopyMode: normal; Flags: recursesubdirs
 Source: "README.html"; DestDir: "{app}";  CopyMode: normal; Flags: recursesubdirs
 
 [Icons]
-Name: "{group}\{# AppName}"; Filename: "{app}\bin\scid.exe"; IconFilename: "{app}\bin\scid.exe"; Comment: "{# AppName}!"; WorkingDir: "{app}"
+Name: "{group}\{# AppName}"; Filename: "{app}\bin\scinc.exe"; IconFilename: "{app}\bin\scinc.exe"; Comment: "{# AppName}!"; WorkingDir: "{app}"
 Name: "{group}\Uninstall {# AppName}"; Filename: "{uninstallexe}";
-Name: "{userdesktop}\{# AppName}"; Filename: "{app}\bin\scid.exe"; IconFilename: "{app}\bin\scid.exe"; Tasks: desktopicon; Comment: "Desktop {# AppName}!"; WorkingDir: "{app}"
+Name: "{userdesktop}\{# AppName}"; Filename: "{app}\bin\scinc.exe"; IconFilename: "{app}\bin\scinc.exe"; Tasks: desktopicon; Comment: "Desktop {# AppName}!"; WorkingDir: "{app}"
 
 [Run]
-Filename: "{app}\bin\scid.exe"; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\bin\scinc.exe"; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
 
 [Code]

@@ -2053,7 +2053,7 @@ translate E MateInS {Mate in %s}
 translate E MateInS2 {Mate in %s...}
 translate E EngineThinkingTime {Engine thinking time}
 translate E Mainboard {Mainboard}
-translate E ScidExeDir {scid.exe dir}
+translate E ScidExeDir {scinc.exe dir}
 translate E MiddleClickSeeMoves {\n\n\n     Middle click to see moves\n}
 translate E LoadS {Load: %s }
 translate E TBHits {TB hits: %s }
