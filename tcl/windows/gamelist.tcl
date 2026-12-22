@@ -1460,6 +1460,7 @@ proc ::windows::gamelist::ReorderGameN {} {
 proc browseGames {{tree .glistWin.tree} {base {}}} {
   global tr browse myPlayerNames
   array set browse {}
+  if {![info exists ::browseGamesSize]} {set ::browseGamesSize 2}
 
   if {$base == {}} {
     set base [sc_base current]
@@ -1475,7 +1476,7 @@ proc browseGames {{tree .glistWin.tree} {base {}}} {
   bind $w <F1> {helpWindow GameList Browsing}
 
   if {$tree == ".glistWin.tree"} {
-    wm title $w "$tr(Browse) $tr(FICSGames): [file tail [sc_base filename]]"
+    wm title $w "$tr(Browse) $tr(Games): [file tail [sc_base filename]]"
   } else {
     wm title $w "$tr(Browse) $tr(TreeBestGames): [file tail [sc_base filename]]"
   }
@@ -1538,7 +1539,7 @@ proc browseGames {{tree .glistWin.tree} {base {}}} {
       incr x
     }
 
-    ::board::new $g.bd [expr {$::fics::size * 5 + 20}] 1
+    ::board::new $g.bd [expr {$::browseGamesSize * 5 + 20}] 1
 
     set header [sc_game summary -base $base -game $game header]
     set offset [string first { -- } $header]
@@ -1687,9 +1688,9 @@ proc browseGamesResize {x} {
       ::board::resize .preview.game$g.bd $x
     }
   }
-  incr ::fics::size $x
-  if {$::fics::size < 1} {set ::fics::size 1}
-  if {$::fics::size > 5} {set ::fics::size 5}
+  incr ::browseGamesSize $x
+  if {$::browseGamesSize < 1} {set ::browseGamesSize 1}
+  if {$::browseGamesSize > 5} {set ::browseGamesSize 5}
 }
 
 proc browseGamesMove {game x} {

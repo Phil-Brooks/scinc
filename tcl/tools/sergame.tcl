@@ -250,7 +250,7 @@ namespace eval sergame {
     pack $w.fconfig.cbPonder  -side top -anchor w
 
     # Store clock
-    checkbutton $w.fconfig.cbClock -text [tr OptionsFicsClk] -variable ::sergame::storeClock
+    checkbutton $w.fconfig.cbClock -text [tr OptionsStoreClockTimes] -variable ::sergame::storeClock
     pack $w.fconfig.cbClock  -side top -anchor w
 
     # Coach is watching (warn if the user makes weak/bad moves)

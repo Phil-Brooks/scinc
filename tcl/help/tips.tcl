@@ -232,11 +232,6 @@ set tips(E) {
     <a Filter>filter</a> game.
   }
   {
-    Scid vs. PC makes <a Tourney>Computer Tournaments</a> between numerous opponents possible.
-    To select extra opponents, change the "Number of Engines", then press "Update".
-    Short games can be played by entering (for example) .5 minutes , for 30 second games.
-  }
-  {
     The cut-off menu (dotted line) in the <green>File-<gt>Switch to Database</green> menu makes it a great little database switcher.
   }
   {

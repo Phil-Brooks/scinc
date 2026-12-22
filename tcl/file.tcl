@@ -34,10 +34,7 @@ proc ::file::Exit {}  {
   # Switch back to original database:
   sc_base switch $savedBase
 
-  if {$unsavedCount > 0 || [winfo exists .comp]} {
-    if {$unsavedCount == 0} {
-      set msg {A Computer Tournament is running.}
-    }
+  if {$unsavedCount > 0} {
     append msg "\n$::tr(ExitDialog)"
 
     set answer [tk_dialog .unsaved "Scid: Confirm Quit" $msg question {} "   [tr FileExit]   " [tr Cancel]]

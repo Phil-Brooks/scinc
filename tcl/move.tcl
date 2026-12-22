@@ -65,10 +65,6 @@ proc ::move::showVarArrows {} {
 }
 
 proc ::move::Start {{var 0}} {
-  if {$::fics::playing == 2} {
-      ::fics::writechan {backward 256} noecho
-      return
-  }
   set ::pause 1
   if {$var && ![sc_pos isAt vstart]} {
     sc_move startVar
@@ -85,10 +81,6 @@ proc ::move::Start {{var 0}} {
 }
 
 proc ::move::End {{var 0}} {
-  if {$::fics::playing == 2} {
-      ::fics::writechan {forward 256} noecho
-      return
-  }
   set ::pause 1
   if {$var && ![sc_pos isAt vend]} {
     sc_move endVar
@@ -106,13 +98,8 @@ proc ::move::ExitVar {} {
   if {[::move::checkVarArrows]} {::move::showVarArrows}
 }
 
-set ::fics::playing 0 ; # predefine
-
 proc ::move::Back {{count 1}} {
   if {[sc_pos isAt start]} {
-    if {$::fics::playing == 2} {
-      ::fics::writechan backward noecho
-    }
     return
   }
   if {[sc_pos isAt vstart]} {
@@ -141,9 +128,6 @@ proc ::move::Forward {{count 1}} {
   global autoplayMode
 
   if {[sc_pos isAt end]  ||  [sc_pos isAt vend]} {
-    if {$::fics::playing == 2} {
-      ::fics::writechan forward noecho
-    }
     return
   }
   set ::pause 1

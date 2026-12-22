@@ -599,8 +599,7 @@ proc ::docking::add_tab {path args} {
       set h [winfo height $tb]
 
       ### Some windows the largest (widest) pane
-      if {($path == ".fdockfics" && $notMainBoard) ||
-           $path == ".fdocktbWin" ||
+      if {$path == ".fdocktbWin" ||
            $path == ".fdockcrosstabWin" ||
            $path == ".fdockglistWin"} {
         set rel {$w > $_w}
@@ -615,8 +614,6 @@ proc ::docking::add_tab {path args} {
         set _y $y
         set _w $w
         set _tabcount $tabcount
-        # hack to give fics another tab
-        # if {$tb == ".nb"} {set _w 0}
       } elseif { [expr $rel] } {
         set dsttab $tb
         set _x $x
@@ -682,13 +679,8 @@ array set ::docking::layout_tabs {}
 set ::docking::layout_dest_notebook ""
 
 ################################################################################
-# saves layout (bail out if some windows cannot be restored like FICS)
+# saves layout
 proc ::docking::layout_save { slot } {
-  if {[winfo exists .fics]} {
-    tk_messageBox -title Scid -icon question -type ok -message "Cannot save layout with FICS opened"
-    return 0
-  }
-
   # on Windows the geometry is false if the window was maximized (x and y offsets are the ones before the maximization)
   set geometry [wm geometry .]
   if {$::windowsOS && [wm state .] == "zoomed"} {

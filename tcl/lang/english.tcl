@@ -154,13 +154,11 @@ menuText E ToolsAbsFilterGraph "Abs. Filter Graph" 7 {Open/close the filter grap
 menuText E ToolsOpReport "Opening Report" 0 {Generate an opening report for the current position}
 menuText E ToolsTracker "Piece Tracker"  6 {Open the Piece Tracker window}
 menuText E ToolsTraining "Training"  7 {Training tools (tactics, openings,...) }
-menuText E ToolsComp "Computer Tournament" 0 {Chess engine tournament}
 menuText E ToolsSeriousGame "Computer - UCI Engine"  11 {Play against an UCI engine}
 menuText E ToolsTrainTactics "Puzzles"  0 {Solve tactics puzzles (Lichess and mate puzzles)}
 menuText E ToolsTrainOpening "Opening Trainer" 0 {Rep training}
 menuText E ToolsTrainCalvar "Calculation of Variations"  0 {Stoyko Exercise}
 menuText E ToolsTrainFindBestMove "Find Best Move"  0 {Find best move}
-menuText E ToolsTrainFics "Internet (FICS)"  0 {Play on freechess.org}
 menuText E ToolsBookTuning "Book tuning" 0 {Book tuning}
 
 menuText E ToolsMaint "Maintenance" 0 {Scid database maintenance tools}
@@ -275,20 +273,12 @@ menuText E OptionsFontsSmall "Small" 0 {Change the small font}
 menuText E OptionsFontsFixed "Fixed" 0 {Change the fixed-width font}
 menuText E OptionsEvalbar "Score Bar" 0 {Score bar options}
 menuText E OptionsGInfo "Game Information" 0 {Game information options}
-menuText E OptionsFics "FICS" 0 {Free Chess Internet Server}
-menuText E OptionsFicsAuto "Autopromote Queen" 0
-menuText E OptionsFicsClk "Store Clock times" 0
-menuText E OptionsFicsColour "Text Color" 0
-menuText E OptionsFicsSize "Board Size" 0
-menuText E OptionsFicsButtons "User Buttons" 0
-menuText E OptionsFicsCommands "Init Commands" 0
-menuText E OptionsFicsNoRes "No Results" 0
-menuText E OptionsFicsNoReq "No Requests" 0
-menuText E OptionsFicsPremove "Allow Premove" 0
+menuText E OptionsBoardSize "Board Size" 0
+menuText E OptionsTextColour "Text Color" 0
+menuText E OptionsStoreClockTimes "Store Clock times" 0
 
 menuText E OptionsEvalMain "Main Board" 0
 menuText E OptionsEvalBrowser "Game Browsers" 0
-menuText E OptionsEvalFics "Fics boards" 0
 menuText E OptionsEvalTime "Evaluation time" 0 {Time for quick analysis probe}
 menuText E OptionsEvalScale "Scale" 0 {Scorebar scale}
 menuText E OptionsEvalTicks "Show ticks" 0
@@ -1731,63 +1721,11 @@ translate E KingsIndian {King's Indian}
 translate E KingsIndianSamisch {King's Indian Sämisch}
 translate E KingsIndianMainLine {King's Indian Main Line}
 
-# FICS
-translate E ConfigureFics {Configure FICS}
-translate E FICSLogin {Login}
-translate E FICSGuest {Login as Guest}
-translate E FICSServerPort {Server port}
-translate E FICSServerAddress {IP Address}
-translate E FICSRefresh {Refresh}
-translate E FICSTimeseal {Timeseal}
-translate E FICSTimesealPort {Timeseal port}
-translate E FICSSilence {Console filter}
-translate E FICSOffers {Offers}
-translate E FICSMakeOffer {Make Offer}
-translate E FICSGames {Games}
-translate E FICSFindOpponent {Find Opponent}
-translate E FICSTakeback {Takeback}
-translate E FICSTakeback2 {Takeback 2}
-translate E FICSInitTime {Time (min)}
-translate E FICSIncrement {Increment (sec)}
-translate E FICSRatedGame {Rated Game}
-translate E FICSAutoColour {Automatic}
-translate E FICSManualConfirm {Confirm manually}
-translate E FICSFilterFormula {Filter with formula}
-translate E FICSIssueSeek {Issue seek}
-translate E FICSAccept {Accept}
-translate E FICSDecline {Decline}
-translate E FICSColour {Color}
-translate E FICSSend {Send}
-translate E FICSConnect {Connect}
-translate E FICSShouts {Shouts}
-translate E FICSTells {Tells}
-translate E FICSOpponent {Opponent Info}
-translate E FICSInfo {Info}
-translate E FICSDraw {Offer Draw}
-translate E FICSRematch {Rematch}
-translate E FICSQuit {Quit FICS}
-translate E FICSCensor {Censor}
-
-translate E Tournament Tournament
-translate E TourConfigure {Configure Tournament}
-translate E TourEngineNum {Number of Engines}
-translate E TourName {Tournament Name}
-translate E TourRounds {Number of Rounds}
-translate E TourControl {Time Control is per}
-translate E TourPer {Time per Move}
-translate E TourPer2 {Time per game (seconds)}
-translate E TourClocks {Show Clocks}
-translate E TourAnimate {Animate Moves}
-translate E TourComments {Engine Scores as Comments}
-translate E TourShed {Game Scheduling}
-translate E TourPause {Pause}
-translate E TourEnd {End Comp}
-translate E TourWinner {Winner(s)}
-translate E TourGame {Game}
-translate E TourMove {Move}
-translate E TourBase {Base}
-translate E TourInc {Inc}
-translate E TourSecs {secs}
+translate E Games {Games}
+translate E Info {Info}
+translate E TreeAutoRefresh {Auto Refresh}
+translate E Connect {Connect}
+translate E Send {Send}
 
 # Correspondence Chess Dialogs:
 translate E CCDlgConfigureWindowTitle {Configure Correspondence Chess}
@@ -1977,7 +1915,6 @@ translate E GameAlreadyLoaded {  Game %s already loaded.}
 # tcl/main.tcl
 translate E Promotion {Promotion}
 translate E MoveDelay {Move Delay}
-translate E FicsWarningBoardDoesn {Fics: warning, board doesn't show current game position}
 # tcl/menus.tcl
 translate E SelectUpTablebaseDirectories {Select up to 4 tablebase directories:}
 translate E OptionsSaved {Options saved to %s}
@@ -2016,11 +1953,6 @@ translate E EngineLogTitle {%s log}
 # tcl/tools/calvar.tcl
 translate E InitialThinkingTime {Initial thinking time}
 translate E VariationThinkingTime {Variation thinking time}
-# tcl/tools/comp.tcl
-translate E STournament {%s Tournament}
-translate E SSGames {%s: %s games}
-translate E SGames {%s games}
-translate E VResult {%s v %s result: %s}
 # tcl/tools/correspondence.tcl
 translate E CorrespondenceChessOptionsWere {Correspondence chess options were saved to: %s}
 # tcl/tools/email.tcl
@@ -2050,21 +1982,6 @@ translate E GameNumbers {Game Numbers: }
 translate E Signature {Signature: }
 translate E ScidEmailTimes {Scid: Email Times}
 translate E SendEmail2 {Send email to %s}
-# tcl/tools/fics.tcl
-translate E ConfigureFics2 {Configure Fics}
-translate E ScidOffersGraphDisabled {Scid: Offers Graph disabled while playing a game}
-translate E ScidSmovesDisabledWhile {Scid: smoves disabled while playing a game}
-translate E ScidFollowDisabledWhile {Scid: follow+ disabled while playing a game}
-translate E ScidFollowNeedsPlayer {Scid: follow+ needs a player name}
-translate E OffersDraw {%s offers draw}
-translate E FicsOffers {Fics Offers}
-translate E SForS {%s for %s}
-translate E ExaminingGame {%s: %s - %s (examining game %s)}
-translate E NowExaminingGame {Now examining game %s}
-translate E SSSGame {%s: %s - %s (game %s: %s)}
-translate E AwaitingOffer {Awaiting offer}
-translate E SSSecs {%s (%s secs)}
-translate E NoOffers {No Offers}
 # tcl/tools/graphs.tcl
 translate E StartYear {Start Year}
 translate E SinceS {Since %s}

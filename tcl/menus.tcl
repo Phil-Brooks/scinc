@@ -377,12 +377,6 @@ set helpMessage($m,[incr menuindex]) SearchUsing
 set menuindex -1
 set m .menu.play
 
-$m add command -label ToolsTrainFics -command ::fics::config
-set helpMessage($m,[incr menuindex]) ToolsTrainFics
-
-$m add command -label ToolsComp -command {compInit}
-set helpMessage($m,[incr menuindex]) ToolsComp
-
 $m add command -label ToolsSeriousGame -command ::sergame::config
 set helpMessage($m,[incr menuindex]) ToolsSeriousGame
 
@@ -801,8 +795,8 @@ if {$windowsOS} {
 ### Options menu:
 
 set m .menu.options
-set optMenus {windows theme colour entry fonts arrows evalbar ginfo fics startup language numbers export}
-set optLabels {Windows Theme Colour Moves Fonts Arrows Evalbar GInfo Fics Startup Language Numbers Export}
+set optMenus {windows theme colour entry fonts arrows evalbar ginfo startup language numbers export}
+set optLabels {Windows Theme Colour Moves Fonts Arrows Evalbar GInfo Startup Language Numbers Export}
 set menuindex 0
 
 $m add command -label OptionsBoard -command chooseBoardColors
@@ -1015,8 +1009,6 @@ $m add command -label OptionsSave -command {
     ::commenteditor::showBoard ::commenteditor::State(markColor) ::commenteditor::State(markType) boardfile_lite boardfile_dark
     FilterMaxMoves FilterMinMoves FilterStepMoves FilterMaxElo FilterMinElo FilterStepElo
     FilterMaxYear FilterMinYear FilterStepYear FilterGuessELO lookTheme autoResizeBoard
-    comp(timecontrol) comp(seconds) comp(base) comp(incr) comp(timeout) comp(name) comp(usebook) comp(book)
-    comp(rounds) comp(showclock) comp(debug) comp(animate) comp(type) comp(ponder) comp(scoreType)
     ::tools::graphs::filter::type  ::tools::graphs::absfilter::type ::tools::graphs::showpoints ::tools::graphs::spelling
     ::tools::graphs::showbar ::tools::graphs::showline ::tools::graphs::type ::tools::graphs::rating::elo ::tools::graphs::rating::year
     maintFlag useGraphFigurine photosMinimized recentFiles(gamehistoryData) playerInfoHistory defaultDBs tbOnline
@@ -1080,14 +1072,6 @@ $m add command -label OptionsSave -command {
       puts $optionF "set informant($i) [list $informant($i)]"
     }
     puts $optionF ""
-
-    # save FICS config
-    foreach i { use_timeseal timeseal_exec use_zseal zseal_exec port_fics port_timeseal login password consolebg consolefg chanoff shouts server_ip consolebg consolefg autopromote storeclk autoraise size sound no_results no_requests server init_commands show_buttons allow_premove user_buttons user_commands showEval} {
-      puts $optionF "set ::fics::$i [list [set ::fics::$i]]"
-    }
-    foreach i [lsort [array names ::fics::findopponent]] {
-      puts $optionF "set ::fics::findopponent($i) [list $::fics::findopponent($i)]"
-    }
 
     # save Window Docking layouts
     foreach slot {1 2 3 4 5} {
@@ -1251,32 +1235,6 @@ foreach numeric {".,"   ". "   "."   ",."   ", "   ","} \
       -variable locale(numeric) -value $numeric -command updateLocale
     }
 
-
-set m .menu.options.fics
-menu $m -tearoff 1
-$m add checkbutton -label OptionsWindowsRaise -variable ::fics::autoraise
-$m add checkbutton -label OptionsFicsAuto     -variable ::fics::autopromote
-$m add checkbutton -label OptionsFicsClk      -variable ::fics::storeclk
-$m add checkbutton -label GInfoEvalBar        -variable ::fics::showEval
-$m add checkbutton -label OptionsSounds       -variable ::fics::sound
-$m add command     -label OptionsFicsColour   -command ::fics::setForeGround
-$m add command     -label OptionsColour       -command ::fics::setBackGround
-$m add command     -label OptionsFonts        -command {
-  set fontOptions(temp) [FontDialog Fixed]
-  if {$fontOptions(temp) != ""} { set fontOptions(Fixed) $fontOptions(temp) }
-}
-$m add command     -label OptionsFicsButtons  -command ::fics::editUserButtons
-$m add command     -label OptionsFicsCommands -command ::fics::editInitCommands
-$m add cascade     -label OptionsFicsSize     -menu $m.size
-$m add separator
-$m add checkbutton -label OptionsFicsNoReq    -variable ::fics::no_requests
-$m add checkbutton -label OptionsFicsPremove  -variable ::fics::allow_premove
-
-menu $m.size -tearoff 1
-if {$::fics::size > 5} {set ::fics::size 3} ; # ::fics::size used to be 25 to 50, but now is a radiobutton
-foreach i {1 2 3 4 5} {
-  $m.size add radiobutton -label $i -value $i -variable ::fics::size -command ::fics::changeScaleSize
-}
 
 set m .menu.options.export
 menu $m -tearoff 1
@@ -1470,10 +1428,10 @@ set helpMessage($m.back,3) Global
 
 # Text
 menu $m.fore
-$m add cascade -label OptionsFicsColour -menu $m.fore
-set helpMessage($m,1) OptionsFicsColour
+$m add cascade -label OptionsTextColour -menu $m.fore
+set helpMessage($m,1) OptionsTextColour
 $m.fore add command -label OptionsMovesHighlightLastMoveColor -command SetForegroundColour
-$m.fore add checkbutton -label OptionsFicsColour -variable enableForeground
+$m.fore add checkbutton -label OptionsTextColour -variable enableForeground
 
 $m add command -label OptionsHighlightColour -command SetHighlightColour
 set helpMessage($m,1) OptionsHighlightColour
@@ -1610,7 +1568,6 @@ set m .menu.options.evalbar
 menu $m -tearoff 1
 $m add checkbutton -label OptionsEvalMain -variable ::gameInfo(showEval) -command ::board::toggleeval
 $m add checkbutton -label OptionsEvalBrowser -variable ::gbrowser::showEval
-$m add checkbutton -label OptionsEvalFics  -variable ::fics::showEval
 $m add checkbutton -label OptionsEvalTicks -variable ::evalTicks -command ::board::update_evalbar
 $m add checkbutton -label OptionsEvalLog  -variable ::evalUseLog -command ::board::update_evalbar
 $m add cascade -label OptionsEvalScale -menu $m.evalscale
@@ -1634,7 +1591,6 @@ $m add checkbutton -label WindowsPGN -variable startup(pgn)
 $m add checkbutton -label WindowsStats -variable startup(stats)
 $m add checkbutton -label WindowsTree -variable startup(tree)
 $m add checkbutton -label WindowsBook -variable startup(book)
-$m add checkbutton -label FICS -variable startup(fics)
 
 
 ### Help menu:
@@ -1847,7 +1803,7 @@ proc setLanguageMenus {{lang ""}} {
 
   if {$lang == ""} {set lang $::language}
 
-  foreach tag {CorrespondenceChess ToolsTraining ToolsSeriousGame ToolsTrainFics ToolsComp ToolsTrainTactics} {
+  foreach tag {CorrespondenceChess ToolsTraining ToolsSeriousGame ToolsTrainTactics} {
     configMenuText .menu.play [tr $tag $oldLang] $tag $lang
   }
 
@@ -1921,11 +1877,11 @@ proc setLanguageMenus {{lang ""}} {
   }
   .menu.tools.exportfilter entryconfig 4 -label "[tr ToolsExpFilterLaTeX] ([tr OprepViewLaTeX])"
 
-  foreach tag {Board Colour Toolbar Names Recent Fonts Arrows Evalbar GInfo Fics Moves Startup Language
+  foreach tag {Board Colour Toolbar Names Recent Fonts Arrows Evalbar GInfo Moves Startup Language
     Numbers Windows Theme Export ECO Spell Table BooksDir TacticsBasesDir Informant Sounds SaveBases Save AutoSave} {
     configMenuText .menu.options [tr Options$tag $oldLang] Options$tag $lang
   }
-  foreach tag {Main Browser Fics Log Time Scale Ticks} {
+  foreach tag {Main Browser Log Time Scale Ticks} {
     configMenuText .menu.options.evalbar [tr OptionsEval$tag $oldLang] OptionsEval$tag $lang
   }
 
@@ -1942,14 +1898,14 @@ proc setLanguageMenus {{lang ""}} {
   foreach tag {EngineChange EngineThick EngineFixed EngineAbsolute EngineRelative EngineLabelsOff EngineLabelsPV EngineLabelsScore EngineLabelsDiff} {
     configMenuText .menu.options.arrows.engine [tr OptionsArrows$tag $oldLang] OptionsArrows$tag $lang
   }
-  configMenuText .menu.options.colour [tr OptionsFicsColour $oldLang] OptionsFicsColour $lang
+  configMenuText .menu.options.colour [tr OptionsTextColour $oldLang] OptionsTextColour $lang
   configMenuText .menu.options.colour.back [tr OptionsMovesHighlightLastMoveColor $oldLang] OptionsMovesHighlightLastMoveColor $lang
   .menu.options.colour.back entryconfigure 1 -label [tr None]
   configMenuText .menu.options.colour.back 2 OptionsBackColour $lang
   configMenuText .menu.options.colour.back 3 OptionsBackColourGlobal $lang
 
   configMenuText .menu.options.colour.fore [tr OptionsMovesHighlightLastMoveColor $oldLang] OptionsMovesHighlightLastMoveColor $lang
-  configMenuText .menu.options.colour.fore [tr OptionsFicsColour $oldLang] OptionsFicsColour $lang
+  configMenuText .menu.options.colour.fore [tr OptionsTextColour $oldLang] OptionsTextColour $lang
 
   configMenuText .menu.tools.hardware [tr Help $oldLang] Help $lang
   foreach tag { Configure NovagCitrineConnect InputEngineConnect  } {
@@ -1971,11 +1927,6 @@ proc setLanguageMenus {{lang ""}} {
         OptionsMoves$tag $lang
   }
 
-  foreach tag {OptionsWindowsRaise OptionsFicsAuto OptionsFicsClk OptionsSounds OptionsFicsColour OptionsColour OptionsFonts OptionsFicsButtons OptionsFicsCommands OptionsFicsSize OptionsFicsNoRes OptionsFicsNoReq OptionsFicsPremove} {
-    configMenuText .menu.options.fics [tr $tag $oldLang] $tag $lang
-  }
-  configMenuText .menu.options.fics [tr GInfoEvalBar $oldLang] GInfoEvalBar $lang
-
   foreach tag { Color Width Display } {
     configMenuText .menu.options.entry.highlightlastmove [tr OptionsMovesHighlightLastMove$tag $oldLang] OptionsMovesHighlightLastMove$tag $lang
   }
@@ -1983,7 +1934,6 @@ proc setLanguageMenus {{lang ""}} {
         WindowsCross WindowsGList WindowsStats WindowsBook} {
     configMenuText .menu.options.startup [tr $tag $oldLang] $tag $lang
   }
-  # unhandled FICS
 
   foreach tag {Iconify Raise Dock FullScreen} {
     configMenuText .menu.options.windows [tr OptionsWindows$tag $oldLang] \

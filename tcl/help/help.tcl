@@ -10,8 +10,6 @@ set helpText(Contents) "<h1>$::scidName</h1>
   <ht><a Analysis>Running Chess Engines</a></ht>
   <ht><a Scid>Databases and General Use</a></ht>
   <ht><a ComputerGame>Playing against the Computer</a></ht>
-  <ht><a FICS>Playing on the Internet (FICS)</a></ht>
-  <ht><a Tourney>Computer Tournaments</a></ht>
   <ht><a TacticsTrainer>Puzzles</a></ht>
   <ht><a Related>Links</a></ht>
   <ht><a Author>About</a></ht>
@@ -24,7 +22,7 @@ set helpText(Intro) {<h1>Introduction</h1>
 <p>
 <url http://scidvspc.sourceforge.net/>Scid vs. PC</url>
 is a usability and bug-fix fork of <b>Shane's Chess Information Database</b>. With
-it you can play chess online or against the computer, browse tournaments
+it you can play chess against the computer, browse tournaments
 downloaded in pgn format, create huge chess databases, and generate opening and player reports.
 </p>
 <p><i>
@@ -35,11 +33,10 @@ See <run ::tip::show 0><green>Tip of the Day</green></run> for some helpful hint
 <h3>Features</h3>
 <ul>
 <li>Overhauled and customizable interface</li>
-<li>Engine versus engine computer tournaments</li>
 <li>Extra search features, including move, end-of-game, and stalemate/checkmate searches</li>
 <li>Drag+Drop file opens for Windows and Linux</li>
 <li>Rewritten Gamelist widget with convenient context menus and buttons, and integrated Database Switcher</li>
-<li>Improved Computer Game and FICS features, including premove, and simultaneous observed games</li>
+<li>Improved Computer Game features</li>
 <li>Many chess engine improvements, including max-ply option, an unlimited number of engines running, and the function hot-keys can be explicitly set.
 <li>Tri-coloured Tree bar-graphs, and options for more or less statistics</li>
 <li>Ratings Graph can show multiple players, and Score graph is an attractive bar graph</li>
@@ -71,41 +68,6 @@ set helpText(GUI) {<h1>Scid's User Interface</h1>
   <ht><a Moves>Entering <b>Moves</b></a></ht>
   <br>
   <p><footer>Updated: Scid vs. PC 4.14 Dec 2014</footer></p>
-}
-
-set helpTitle(FICS) "FICS"
-set helpText(FICS) {<h1>FICS</h1>
-<ul>
-<p>The Free Internet Chess Server (FICS) is a web portal where people from
-all over the world play chess.  Features include a player rating system,
-international tournaments and the ability to follow and discuss other people's
-games.</p>
-
-<p>Though it is possible to play anonymously, to create a user account
-visit <url http://www.freechess.org>www.freechess.org</url>.
-Players may see their games at <url http://ficsgames.org>http://ficsgames.org</url>.
-</p>
-
-<p>To start FICS use <run ::fics::config><green>Play--<gt>Internet (FICS)</green></run>.
-</p>
-
-<li><a FICSlogin>Logging In</a>
-<br>
-<li><a FICSwidget>Using FICS</a></li>
-<br>
-<li><a FICSfindopp>Finding an Opponent</a></li>
-<br>
-<li><a FICSobserve>Observing/Examining Games, International Events</a> and other features</li>
-<br>
-<li><a FICScommands>FICS Commands and Variables</a></li>
-</ul>
-
-<p><i>Scid vs. PC currently does not support the commercial ICC Chess Server,
-but could do so by tweaking the string matches in "fics.tcl". FICS and ICC have 
-<url http://www.edcollins.com/chess/fics-icc.htm>a shared history</url></i>.
-</p>
-
-  <p><footer>Updated: Scid vs. PC 4.7 Febuary 2012</footer></p>
 }
 
 set helpTitle(Arrows) "Arrow Options"
@@ -282,7 +244,6 @@ append helpText(Index) {
   <li><a Comment>Comment Editor</a></li>
   <li><a Maintenance Twins>Comparing games</a> with the Twin Game Checker</li>
   <li><a ComputerGame>Computer Game</a></li>
-  <li><a Tourney>Computer Tournament</a></li>
   <li><a Compact>Compacting a database</a></li>
   <li>Scid vs PC's <a Console>Console</a></li>
   <li><a Correspondence>Correspondence Chess</a></li>
@@ -336,7 +297,6 @@ append helpText(Index) {
   <ul>
   <li><a Cmdline>Fast mode</a>
   <li>EPD and <a Export EPD>FEN</a> exports</li>
-  <li><a FICS>FICS</a> (Free Internet Chess Server)</li>
   <li><a Formats>File formats</a></li>
   <li><a Menus File>File menu</a></li>
   <li><a Filter>Filter</a></li>
@@ -370,7 +330,6 @@ append helpText(Index) {
   <li><a Moves Trial>Immediate Threat</a></li>
   <li><a Import>Import</a> window</li>
   <li><a Moves Informant>Informant Symbols</a></li>
-  <li><a FICS>Internet play</a></li>
   </ul>
 
   <h3><name J>J</name></h3>
@@ -437,12 +396,10 @@ append helpText(Index) {
   <li><a Pgnscid>Pgnscid</a></li>
   <li><a PInfo Photos>Photos</a></li>
   <li><a Board>Pieces</a></li>
-  <li><a FICS>Play on the Internet (FICS)</a></li>
   <li><a PTracker>Piece Tracker</a> window</li>
   <li><a PList>Player Finder</a> window</li>
   <li><a PInfo>Player Information</a> </li>
   <li><a PInfo Photos>Player Photos</a></li>
-  <li><a FICSwidget premove>Premove (FICS)</a></li>
   <li>Spell Checking <a Maintenance Spellcheck>Player Names</a></li>
   <li><a Reports Player>Player Reports</a></li>
   <li><a ComputerGame>Play against the Computer</a></li>
@@ -494,7 +451,6 @@ append helpText(Index) {
   <li><a Graphs Score>Time Graph</a></li>
   <li>The <a MainWindow Toolbar>Toolbar</a></li>
   <li><a Menus Tools>Tools menu</a></li>
-  <li><a Tourney>Tournament</a> of Chess Engines</li>
   <li><a Tmt>Tournament finder</a></li>
   <li><a FindBestMove>Training: Find best move</a></li>
   <li><a CalVar>Training: Calculation of Variations</a></li>
@@ -515,7 +471,6 @@ append helpText(Index) {
   <h3><name V>V</name></h3>
   <ul>
   <li><a Variations>Variations</a></li>
-  <li><a FICSobserve exam>Variants</a> on FICS</li>
   </ul>
 
   <h3><name W>W</name></h3>
@@ -602,16 +557,15 @@ set helpText(MainWindow) {<h1>Scid vs. PC's Main Window</h1>
 
   <h4><name ScoreBar>Score Bar and Material Values</name></h4>
   <p>
-  On the right hand side of the board the Material Balance is displayed by small chess pieces.</p><p>
-  Beside it is a <b>Score Bar</b> (if enabled - toggled via Control-Shift-S), which shows the first engine's evaluation (if one is running), or a Score found in the position's comment. Score Bars are also optional for Fics observed boards and Game Browser boards. They can be configured via Options-<gt>Score Bar menu. Evaluation time is given in milliseconds, and is the short time Scid's inbuilt engine will spend, analyzing the current board to obtain a score.
+  On the right hand side of the board the Material Balance is displayed by small chess pieces.</p>  <p>
+  Beside it is a <b>Score Bar</b> (if enabled - toggled via Control-Shift-S), which shows the first engine's evaluation (if one is running), or a Score found in the position's comment. Score Bars are also optional for Game Browser boards. They can be configured via Options-<gt>Score Bar menu. Evaluation time is given in milliseconds, and is the short time Scid's inbuilt engine will spend, analyzing the current board to obtain a score.
   </p>
 
   <h4><name Status>The Status Bar</name></h4>
   <p>
   The Status Bar shows information about the current database and game -
   including game number, game flags, and whether the game has been altered or the DB is read-only.
-  Occasionally other information is be shown - such as matching moves (when entering moves with the keyboard)
-  and occasional Fics notifications.
+  Occasionally other information is be shown - such as matching moves (when entering moves with the keyboard).
   </p>
 
   <h4><name Autoplay>Autoplay Mode</name></h4>
@@ -1680,8 +1634,7 @@ is done from the Maintenance window.</i></p>
   <p>
   Scid vs PC can also browse multiple games (in a grid format) via right-clicking a selection of games in the gamelist.
   Left/Right/Home/End keys will walk through a game. Double-click or Control+Enter will load the game.
-  'f' flips the board. Control+Wheel mouse resizes the boards (default board size is determined by
-  Options-<gt>FICS-<gt>BoardSize). Control+Delete toggles Delete (indicated by a greyed Game Number).
+  'f' flips the board. Control+Wheel mouse resizes the boards. Control+Delete toggles Delete (indicated by a greyed Game Number).
   </p>
   <p>
   Pressing Control-Left/Right will progress <b>all</b> boards forward or back, similarly Control+Home/End will show all start/end positions.
@@ -2765,8 +2718,7 @@ set helpTitle(Analysis) "Analysis Window"
 set helpText(Analysis) {<h1>Analysis Windows</h1>
 
   <p> Scid vs. PC has powerful chess analysis features. Multiple engines can
-run simultaneously; they can be matched against each other in a <a
-Tourney>Computer Tournament</a>, and log files can be browsed from within the app -
+run simultaneously, and log files can be browsed from within the app -
 making for easier <a Analysis Debugging>Debugging</a>.
 </p>
 
@@ -3045,93 +2997,6 @@ The <b>Log Size</b> is the max number of lines in the log. Setting it to zero di
 </p>
 
   <p><footer>Updated: Scid vs. PC 5.0, Oct 2026</footer></p>
-}
-
-set helpTitle(Tourney) "Computer Tournament"
-set helpText(Tourney) {<h1>Computer Tournament</h1>
-
-  <p>
-  Automated <run ::compInit><green>Computer Tournaments</green></run>
-  can be run with any XBoard or UCI engine installed via the
-  <a Analysis List>Analysis Engines</a> widget.
-  </p>
-  <p>
-  <i>Support for different engines is good, but some older XBoard engines don't work well.
-  For more information about engine compatibility, see below.
-  </i></p>
-
-  <h3>Getting Started</h3>
-
-  <p>
-  First, select the details of your tournament. Configurable items include:
-  the <b>Number of Engines</b>, <b>Tournament Name</b>, <b>Time-Control Method</b> and <b>Period</b>.
-  If using the per-game time control, <b>Show Clocks</b> will display the engine's remaining time.
-</p>
-<p>
-  <b>Time per Game</b> is the best time control method.
-  The first spinbox is the base time for the game, the second spinbox is the per-move increment
- (both times are in seconds). Rapid games can be played with 0 or 0.1 second increments (for example),
-but on slower systems (especially Mac OS X), engines may tend to lose on time.
-</p>
-<p>
-  <b>Time per Move</b> games allow a generous time slice, and only forfeits an engine if it takes over 175%
-  of its nominal move period.
-</p>
-<p>
-  <b>Permanent Thinking</b> allows engines to play at their strongest.
-  For UCI engines, it enables pondering, and sets Xboard engines to hard mode.
-<i>Permanent Thinking does not work with non-standard start positions.</i>
-</p>
-<p>
-  <b>Use book</b>  UCI engines access to polyglot opening books, enabling a greater variety
-  of play. Book moves are selected in frequency according to their weight.
-</p>
-<p>
-  <b>Game Scheduling</b> has three options. Normal is a simplistic engines play in-order, while Carousel is a well known round-robin scheduling system. First-plays-others is not round-robin, but for testing one engine only.
-</p>
-<p>
-  Scid's GUI does use more resources than other tournament managers, so, for short time controlled games,
-  it is good practice to disable engine logs, move animations, and to hide the clocks, gameinfo and pgn windows.
-<i>
-  Engine logging is enabled/disabled in <a Analysis List>Analysis Engines</a>. A zero log size disables logging.
-</i></p>
-  <p>
-  Games are <b>saved after each is completed</b>, so open an appropriate base, or just
-  use the Clipbase. When the tournament is over, press "Close".
-  </p>
-  <p>
-  If a game drags on for any reason, three buttons allow for <b>manual adjudication</b>.
-  The <b>Pause Game</b> button does not take effect instantaneously, but first waits for the current move to be made before pausing further progress.
-  </p>
-  <p><i>
-  Once the tournament is completed, be sure to have a look at the 
-  <run ::crosstab::Open><green>Crosstable</green></run> window
-  to see the results summary. Uwe Klimmek has written an alternative Computer Tournament feature, which can be found in the 'patches' directory of the Scid vs PC source code.
-  </i></p>
-
-  <h3>Notes</h3>
-<p>
-  Scid vs PC's Gui does take more CPU overhead than other Computer Tournament managers, but effort is made to not include this time in each engine's time-slice.
-  Additionally, the Clock Widgets take a small CPU slice - around .0005 seconds per move on my 2600MHz Core2Quad.
-</p><p>
-  For some general information about Computer Tournaments, try this 
-<url http://en.chessbase.com/post/fair-play-in-engine-match>Chessbase link</url>.
-</p>
-
-  <h3>Engines</h3>
-<p>
-The author has tested quite a few engines under Linux, and a lesser number with Windows and Macs. Generally, newer UCI engines will work better than older Xboard ones:
-</p><p>
-Komodo performs well, but some versions have broken time-per-move time control.
-Some versions of Stockfish aggressively grab the Cpu and may need 'Number of Threads' reduced.
-Gnuchess may need the "-x" parameter to work in XBoard mode (but recent versions also support UCI),
-and only versions > 5.07 will properly handle time-per-game time control.
-Faile seems not to work well with time-per-move.
-Arasanx UCI <lt>= 14.1 does not work with Permanent Thinking.
-</p>
-
-<p><footer>Updated: Scid vs. PC 4.20, Dec 2018</footer></p>
-
 }
 
 set helpTitle(CalVar) "Calculation of variation"
@@ -4384,8 +4249,6 @@ set helpText(Related) {<h1>Links</h1>
   <li>Patrick's libQT/si5 fork  <url https://sourceforge.net/projects/scid-vs-qt>https://sourceforge.net/projects/scid-vs-qt</url></li>
   <br>
   <li>Player Information resources  <url http://sourceforge.net/projects/scid/files/Player Data/>http://sourceforge.net/projects/scid/files/Player Data/</url></li>
-  <li>FICS <url http://www.freechess.org>www.freechess.org</url></li>
-  <li>FICS game archives <url http://ficsgames.org>http://ficsgames.org</url></li>
   <li>Mouselip's Youtube page <url https://www.youtube.com/@ChessWithMouselip>https://www.youtube.com/@ChessWithMouselip</url></li>
   <li>Chess Tech blog, with some ScidvsPC tutorials <url https://www.chesstech.info/>https://www.chesstech.info/</url> and <url https://www.chesstech.info/2019/02/scid-vs-pc-players-pictures-part-1.html">Part 1</url></li>
 
@@ -5557,402 +5420,6 @@ set helpText(FindBestMove) {<h1>Find Best Move</h1>
   <p><footer>Updated: Scid vs. PC 4.17 Feb 2016</footer></p>
 }
 
-# FICS Login
-set helpTitle(FICSlogin) "FICS Login"
-set helpText(FICSlogin) {<h1>FICS Login</h1>
-
-<p><i>FICS supports anonymous login, but you'll find more people to play if you visit
-<url http://www.freechess.org>www.freechess.org</url> first and create an account.
-If you're having problems logging in, try deselecting "timeseal".</i></p>
-
-<ul>
-<li><term>Login Name</term> This is your user name on the FICS
-server. To login anonymously, use the "Login as guest" button.
-<i> .... It is also possible to login anonymously with a particular name. Enter
-you favourite name into the login field and clear the password field. If this
-name is not registered it will become yours for this session; otherwise please
-close FICS and try logging in again.</i></li>
-
-<li><term>Password</term> The password is not displayed when you type,
-but is stored in plain text within Scid's configuration files. If you are
-using a publicly accessible computer, please make sure to 
-restrict readability to these files, or clear password after FICS end.
-</li>
-
-<li><term>Timeseal and Zseal</term> Optionally, the FICS server can be routed through either timeseal
-or (the open source) zseal programs. Their purpose is to cope with network lags and keep the clocks in
-correct order, which can otherwise create problems on slow network connections. 
-The author is not authoritive, but i think zseal uses timeseal protocol 2, and can also better handle special characters.
-
-Timeseal and Zseal are available from the
-<url http://sourceforge.net/projects/scidvspc>Scid vs. PC project page</url>.
-</li>
-
-<li><term>URL</term> This is normally "freechess.org", but during outages, it is
-also worth trying "fics2.freechess.org".
-</li>
-
-<li><term>IP Address</term> If you need to change the URL, press "Refresh" for Scid to search for a new IP Address,
-but normally you shouldnt have to worry about this field. After FICS has connected once, the IP Address shouldn't change again.
-</li>
-
-<li><term>Server port</term> specifies the port on the server.
-The default is 5000 and should be ok for almost all needs.</li>
-<li><term>Timeseal port</term> specifies the port where the
-timeseal program is listening. The default is 5001
-and should be ok for almost all needs.</li>
-</ul>
-
-<p><footer>Updated: Scid vs. PC 4.24 July 2022</footer></p>
-}
-
-# FICS Find Opponent
-set helpTitle(FICSfindopp) "Finding an Opponent"
-set helpText(FICSfindopp) {<h1>Finding an Opponent</h1>
-  <p>
-  There are several ways to start playing. The easiest are the <b>Find Opponent</b>
-  and <b>Offers Graph</b> widgets.
-  </p>
-
-  <h3>Find Opponent</h3>
-
-  <p>
-  Click on the <b>Find Opponent</b> button and you'll see a dialogue from
-  which you can challenge other players for a game.
-  Select how long you'd like to play for, and other options, then 
-  press the <b>Make Offer</b> button.
-
-Options:
-  <br>
-  <ul>
-
-      <li><term>Time</term> Base time for game in minutes.</li>
-      <li><term>Increment</term> Seconds added to your time with each move.</li>
-      <li><term>Rated game</term> The result of rated games affect your rating.
-      Unrated games make no adjustment.</li>
-      <li><term>Confirm manually</term> Allows you to confirm or deny a challenge.</li>
-      <li><term>Color</term> Select whether to play White or Black or Auto.</li>
-      <li><term>Limit rating between</term> Only play those with a given rating interval.</li>
-      <li><term>Filter with formula</term> On FICS every player can
-      set a formula that describes what challenges will be denied
-      automatically. This formula can be enabled by checking this box.
-      </li>
-   </ul>
-  </p>
-
-  <h3>Offers Graph</h3>
-
-    <p>The <b>Offers Graph</b> button shows all current game offers. Hovering
-your mouse over a node will show it's details, and clicking a node will
-request a new game. Sometimes you'll have to be quick though, as
-FICS can be quite busy. Middle clicking FICS will hide/display the Offers, 
-and 'Escape' dismisses thm.</p>
-
-<p> On the graph itself, The y-axis shows the ELO rating of the opponent -
-higher number means stronger player , while x-axis of the graph plots the time
-allowed for the game. The first grey line marks standard <term>Blitz</term>
-timing (5 min., no increment) while the second red line marks the standard
-<term>Rapid</term> timing (15 min., no increment).
-<p>
-Additionally, the offers use the following coding:
-    <ul>
-       <li><green>Green</green>: offers from computer opponents</li>
-       <li><blue>Blue</blue>: offers from human opponents</li>
-       <li><red>Red</red>: games with a total time of more than 1 hour</li>
-       <li><gray>Gray</gray>: anonymous offers, i.e. offers from guest logins</li>
-       <li>Boxes: unrated games</li>
-       <li>Circles: rated games</li>
-    </ul>
-  </p>
-
-<p>
-<i>
-Note FICS also offers a bunch of chess variants like bughouse or crazyhouse.
-Playing these games is not supported, but they can be <a FICSobserve exam>observed and examined</a>.
-</i></p>
-
-  <p><footer>Updated: Scid vs. PC 4.8 April 2012</footer></p>
-}
-# FICS Find Opponent
-set helpTitle(FICSobserve) "Other Features"
-set helpText(FICSobserve) {<h1>Other Features</h1>
-
-  <h3>Live International Events</h3>
-  <p>
-  From time to time FICS broadcasts major events in
-  international chess, whence one can observe the games live.
-  These events are handled by the special account, Relay.
-  To find out what games are currently relayed , use
-  <b>tell relay listgames</b>. Relay will reply with a table of current games.
-Use <b>tell relay notify</b> if you want to be told what tournaments are being relayed when you login.
-  </p>
-
-<h3>Observing Games</h3>
-  <p>
-The format for observing games is "<b>observe</b> game", where game may be
-<ul>
-<li>a specific game number</li>
-<li>a specific player's current game</li>
-</ul>
-or, highest rated games, such as
-<ul>
-<li>/l - lightning</li>
-<li>/b - blitz</li>
-<li>/s - standard</li>
-<li>/S - suicide</li>
-<li>/w - wild</li>
-<li>/z - crazyhouse</li>
-<li>/B - bughouse</li>
-<li>/L - losers</li>
-<li>/x - atomic</li>
-</ul>
-</p>
-  One may browse all current games using the <b>games</b> command, or <b>unobserve</b> to stop oberving games.
-  </p>
-  <br>
-  Observed games are shown as small boards (the size is configurable in Options--<gt>FICS)
-  and they have two buttons:
-  <ul>
-  <li><img arrow_up>  :  Load the game into Scid's main board, allowing analysis and saving of the game.
-  <i>Note: Doing this with blitz games on slow internet connections can be
-  troublesome, and it is disabled altogether for unsupported variants.</li>
-  <li><img arrow_close>  :  Close the game.</li>
-  </ul>
-
-  <p>
-  Discussing games with others is supported by the <b>whisper</b> and <b>kibitz</b> commands.
-  </p><p>
-  FICS also has a concept of <b>primary</b> game. When observing multiple games, double click any board to make it your primary game,
-  and the game number will be shown in bold.
-  </p>
-
-<h3>Following Players</h3>
-  <p>The FICS <b>follow</b> command allows one to follow a specific player's games.
-  Using <b>follow+</b> in Scid vs PC will allow one to follow, and automatically save the games.
-</p>
-
-  <h3><name exam>Examining and Loading Games</name></h3>
-
-  <p>
-  FICS and Scid vs. PC offer two ways to analyze games - "smoves" and "examine".
-  </p>
-  <p>
-  The <b>smoves</b> command loads a previously played or suspended game into the main board.
-  Using "smoves GMShort -1" (for eg) is better in that the whole game is loaded to Scid, and 
-  it can thus have variations added, and the game saved. The elapsed-move-times will be stored as comments if FICS-<gt>Options-<gt>StoreClockTimes is selected. Scid vs. PC will insert your playername if none is given (eg "smoves -1").
-  </p>
-  <p>
-  The FICS <b>examine</b> command is now well supported, and is a convenient way
-  for groups or friends to analyze games. After issuing  "examine GMShort -1" (for eg),
-  Scid's large move buttons are bound to the FICS <b>forward</b> and <b>back</b> commands.
-  </p>
-  <p>
-  One may upload a game to FICS using <b>upload</b>. This command sends the current game to FICS
-  as a scratch game in examine mode. Others can then examine your game. 
-  </p>
-  <p>
-  <i>Crazyhouse and Bughouse games can only be observed or examined. They cannot be loaded
-  into the main board with "smoves" because of limitations in Scid. Additionally, some 
-crazyhouse positions have illegal FEN (for eg - because of more than 8 pawns)
-and trying to run engines against such positions is not recommended.</i></p>
-
-  <h3>Downloading Games</h3>
-  <p>
-  To download more than a handful of games, 
-  <url http://www.ficsgames.org>www.ficsgames.org</url> is a great resource.
-  </p>
-
-  <h3>Lectures</h3>
-
-  <p>
-  FICS offers several options for chess training. One of the more
-  prominent once are the lecture bots <b>LectureBot</b> and
-  <b>WesBot</b>. They run all the time on FICS and offer various
-  training sessions that can be visited using Scid. The start of each
-  session is announced on <b>Channel 67</b> of FICS. Therefore,
-  to see these announcements one should first add this channel to the
-  personal observation list. This can be done by <b>+channel
-  67</b> (it can be removed again by <b>-channel 67</b>).
-  Once e.g. LectureBot announces a training session, one can take part
-  by issuing <b>observe lecturebot</b>. Please refer to the
-  online documentation of FICS for additional features of the Bots and
-  also other bots available.
-  </p>
-
-  <p><footer>Updated: Scid vs. PC 4.14 January 2015</footer></p>
-}
-
-set helpTitle(FICSwidget) "FICS: Play on the Internet"
-set helpText(FICSwidget) {<h1>Using FICS</h1>
-  <p>
-Once you have <a FICSlogin>logged in</a>, the main FICS widget shows a
-console window, command and find entry boxes, and some command buttons.</p>
-
-<h3>FICS Console</h3>
-<p>
-This is the main interface with the FICS server.
-</p>
-
-<p>
-Interaction is via commands entered in the entry box, or by 
-the Command Buttons. For an outline of popular commands see the
-<a FICScommands>Commands</a> section.</p>
-
-<h4>Console Colours</h4>
-<p>
-Normal messages are written in green; messages from other
-players appear in red.  It can be a little confusing, but
-toggling the <b>Tells</b> and <b>Shouts</b> boxes will make
-it quieter.
-</p>
-<p>
-One may also customize <b>the fore/background colours</b> from the main Options--<gt>FICS menu.
-By default they are LimeGreen and grey35.
-</p>
-<h4>FICS Options</h4>
-<p>
-Right-clicking posts a menu with several options. 'No Requests'
-denies Takebacks, Adjournment, Abort and Draw requests. 'No Results' prevents game results
-dialogs. 'Board Size' refers to the small Observed Game boards. Autoraise raises the main board
-when your opponent makes a move. StoreClockTimes will store move times as comments
-(viewable in the <a Graphs Score>Score Graph</a>)
-</p>
-<p>
-There are also options to configure initialisation commands and to customize the top three buttons.
-This latter option requires a smidgin of tcl programming ;<gt>, and fics commands should probably be enclosed in quotes.
-</p>
-
-  <h3>Buttons</h3>
-  <p>
-  The FICS buttons are fairly self explanatory, the most notable being the <a FICSfindopp>Find
-Opponent and Offers Graph</a> buttons. Other buttons include:
-  <br>
-  <ul>
-    <li><term>Tells</term> Show messages from channel tells</li>
-    <li><term>Shouts</term> Show messages from shouts and cshouts</li>
-    <li><term>Clear</term> Clear command entry box. <term>Control+Clear</term> clears all of previous messages</li>
-    <li><term>Next</term> Send "next" for next page of help info</li>
-    <li><term>Rematch</term> Request a rematch with previous opponent</li>
-    <li><term>Censor</term> Add Opponent to your censor list, or if not playing, display '+censor'. (Control-Button censors the person chatting to you).</li>
-  </ul>
-
-<h3><name premove>Premove</name></h3>
-<p>
-Premove allows one to decide your next move before your opponent has moved,
-allowing for very quick play - essential for Blitz games.
-</p><p>
-Premove is done like any other move, but pressing the From and To squares.
-A coloured line will be drawn, and - if legal -
-this move will be played immediately your opponent has.
-To cancel premove, press the <b>Escape</b> key.
-</p>
-
-<br>
-  <p><footer>Updated: Scid vs. PC 4.20 Jan 2015</footer></p>
-}
-
-set helpTitle(FICScommands) {FICS Commands and Variables}
-set helpText(FICScommands) {<h1>FICS Commands and Variables</h1>
-
-<p>
-FICS' command line interface is fairly confusing,
-but below you'll find an outline of popular commands and
-variables.
-</p>
-
-<p><i>
-As well as on-line, help can also be got from the command line.
-Use <term>help COMMAND</term>, or <term>help v_VARIABLE</term>
-for info about specific commands and variables.
-</i></p>
-
-<h3>Commands</h3>
-<ul>
-    <li><term>finger</term> PLAYER - Get info about a specific person</li>
-    <li><term>resume</term>   Issue challenges to users with whom you have a stored or interupted game</li>
-    <li><term>abort</term> Request game abort, with result set to "no result"</li>
-    <li><term>tell</term> CHANNEL MESSAGE - Send a message to chat channel</li>
-    <li><term>tell</term> PLAYER  MESSAGE - Send a message to a specific person</li>
-    <li><term>.</term> MESSAGE - Send a message to the same person</li>
-    <li><term>say</term> MESSAGE - Send a message to opponent</li>
-    <li><term>shout</term> MESSAGE - Shout message to everyone</li>
-    <li><term>flag</term>   Call time if your opponent has run out of time, and autoflag is disabled</li>
-    <li><term>=channel</term>   Show channels player is listening to</li>
-    <li><term>+channel</term> NUMBER - Listen to channel NUMBER</li>
-    <li><term>-channel</term> NUMBER - Stop listening to channel</li>
-    <li><term>news</term>   Show FICS news</li>
-    <li><term>observe</term> ID - Load a game into the main board in examine mode</li>
-    <li><term>smoves</term> ID - Load moves from a previously played game into Scid</li>
-    <li><term>=notify</term> - Display the player names of whom you are automatically notified.</li>
-    <li><term>+notify</term> PLAYER - Add player to your notify list</li>
-    <li><term>-notify</term> PLAYER - Remove player to your notify list</li>
-    <li><term>examine</term> GAME/PLAYER - Load a game into the main board in examine mode</li>
-    <li><term>play</term> GAMENUMBER - Respond to a game request from another player</li>
-    <li><term>match</term> PLAYER [rated|unrated] [TIME] [INC] - Issue game request to a specific person</li>
-    <li><term>seek</term>   Seek a new game</li>
-    <li><term>moretime</term> NUMBER - Give you opponent NUMBER more seconds</li>
-    <li><term>help</term> TOPIC - Get help about some topic</li>
-</ul>
-
-
-<h3>Variables</h3>
-<p><i>To change settings use <term>set</term> VARIABLE VALUE. Often VALUE is a boolean 1 or 0.</i></p>
-
-<ul>
-<li><term>silence</term>	Turn off shouts, cshouts and channel tells while you play, examine or observe a game</li>
-<li><term>gin</term>	Notify when games begin or end</li>
-<li><term>autoflag</term>	Automatically flag opponent as losing when his time runs out</li>
-<li><term>noescape</term>	If noescape is set and opponent disconnects, he forfeits game immediately</li>
-<li><term>availinfo</term>	Show all available information</li>
-
-<li><term>1</term>	Footnote 1 to player's personal information</li>
-<li><term>2</term>	Footnote 2 to player's personal information ....</li>
-</ul>
-
-<h3>Bots</h3>
-<p>
-Bots are special FICS accounts that gather statistics, give lectures puzzles and more.
-A nice page can be found at 
-<url http://antiseptic-freechess.blogspot.com.au/2012/04/favorite-fics-bots.html>www.antiseptic-freechess.blogspot.com.au</url>
-<ul>
-  <li>tell babaschess usageinfo Scid vs. PC (Show Scid vs. PC usage stats)</li>
-  <li>tell relay games (List upcoming games)</li>
-  <li>tell chlog show shout -t 20 (Show the last 20 minutes of shouts)</li>
-  <li>tell Sibylle how do i add time to my opponent(Ask program Sibylle a question)</li>
-</ul>
-</p>
-
-<h3>Channels</h3>
-<p>Popular channels are:</p>
-<ul>
-<li><term>1</term>	Server Help and Assistance</li>
-<li><term>2</term>	General discussions about FICS</li>
-<li><term>4</term>	Guests</li>
-<li><term>49</term>	Mamer tournament channel</li>
-<li><term>50</term>	The Chat channel</li>
-</ul>
-</p>
-
-<h3>Aliases</h3>
-<ul>
-<li><term>f</term>	finger</li>
-<li><term>n</term>	next</li>
-<li><term>t</term>	tell</li>
-<li><term>o</term>	observe</li>
-</ul>
-
-
-<h3>More Information</h3>
-
-<p>
-Visit Freechess.org for info about
-<url http://www.freechess.org/Help/HelpFiles/variables.html>Variables</url>
-or 
-<url http://www.freechess.org/Help/HelpFiles/commands.html>Commands</url>
-<br>
-  <p><footer>Updated: Scid vs. PC 3.4.1, September 2010</footer></p>
-}
-
 set helpTitle(Cloud) "Cloud Database"
 set helpText(Cloud) {<h1>Cloud Database</h1>
   <p>
@@ -6165,7 +5632,7 @@ set helpText(Eboards) {<h1>Electronic Chessboards</h1>
 A subset of these are also supported in <url https://goneill.co.nz/chess#linux>Linux</url>.
 </p>
 <p>
-Basically, one installs the UCI Engine version of the appropriate driver from Graham's site and, by starting the driver using the Analysis Engines option, your eboard can now be used to enter chess games, play online with FICS, or against an UCI Engine.
+Basically, one installs the UCI Engine version of the appropriate driver from Graham's site and, by starting the driver using the Analysis Engines option, your eboard can now be used to enter chess games or play against a UCI Engine.
 </p>
 <p>
 This is a new feature and hopefully it will mature as we go. A huge thanks to Graham for his great eboard support and documentation. :)
@@ -6184,7 +5651,7 @@ set helpText(Novag) {<h1>Novag Citrine Chess Board</h1>
    <p>
    The Novag Citrine is a wooden chess board that can connect to computers
    using a serial connection. It can be used with Scid
-   to enter games,  or to play against a computer opponent or on FICS;
+   to enter games or to play against a computer opponent,
    offering a "natural" chess interface.
    </p>
    <p>
@@ -6467,9 +5934,8 @@ set helpText(InputEngine) {<h1>DGT / Input Engine console</h1>
 set helpTitle(Sound) "Sound"
 set helpText(Sound) {<h1>Sound</h1>
    <p>
-   Scid vs PC has limited sound capabilities. It can announce moves in English,
-   or play a tock sound with every move. If enabled, <a FICS>FICS</a> can 
-   also play game-start/end/move sounds.
+   Scid vs PC has limited sound capabilities. It can announce moves in English
+   or play a tock sound with every move.
    </p>
    <p>
    The feature uses either the old Tcl package, <b>Snack</b>, or an external player such as Pulse Audio's "paplay", or Mac's "afplay".

@@ -63,10 +63,8 @@ namespace eval uci {
   ### if gui = 1 -> normal mode, pipe used is $analysis(pipe$n)
   # This distinction allows game engines and F2 analysis to run independently
 
-  # todo: sort out the analyze var with computer tournament feature &&&
-
   proc processAnalysisInput { {n 1} {gui 1} } {
-    global analysis annotate comp ::uci::uciInfo ::uci::optionToken
+    global analysis annotate ::uci::uciInfo ::uci::optionToken
 
     if {$gui} {
       set pipe $analysis(pipe$n)
@@ -108,32 +106,25 @@ namespace eval uci {
         return
       }
       if {$uciInfo(bestmove$n) == "stop"} {
-        # Ponder miss as set by comp.tcl. Discard this bestmove
         set uciInfo(bestmove$n) {}
         return
       }
       set data [split $line]
-      set bestmove [set uciInfo(bestmove$n) [lindex $data 1]]
+	  set bestmove [set uciInfo(bestmove$n) [lindex $data 1]]
 
-      # Sometimes Umko issues a bad bestmove, and then good ones, but not always a "pv" line
-      # We rely on "pv" lines (and uciInfo(pv$n)) for getting the best UCI move, so this hack addresses this
-      if {$comp(playing)} {
-        set analysis(moves$n) $bestmove
-      } else {
-	# Nasty hack to handle engine using internal book and not sending pv, only bestmove (when depth should be 0)
-	if {$analysis(go$n) && $analysis(depth$n) == 0} {
-	  updateAnalysisBoard $n $bestmove
-	  set h .analysisWin$n.hist.text
-	  set analysis(moves$n) $bestmove
-	  set analysis(score$n) 0
-	  $h configure -state normal
-	  $h delete 1.0 end
-	  $h insert 1.0 "(bestmove [::trans $bestmove])"
-	  $h configure -state disabled
-	}
-      }
+	  # Handle engines using an internal book that send only bestmove and no pv at depth zero.
+	  if {$analysis(go$n) && $analysis(depth$n) == 0} {
+		updateAnalysisBoard $n $bestmove
+		set h .analysisWin$n.hist.text
+		set analysis(moves$n) $bestmove
+		set analysis(score$n) 0
+		$h configure -state normal
+		$h delete 1.0 end
+		$h insert 1.0 "(bestmove [::trans $bestmove])"
+		$h configure -state disabled
+	  }
 
-      # get ponder move
+	  # get ponder move
       if {[lindex $data 2] == "ponder"} {
         set uciInfo(ponder$n) [lindex $data 3]
       } else {
@@ -152,13 +143,6 @@ namespace eval uci {
     ### Parse info line
 
     if {[string match "info*" $line]} {
-      # For a speed bump, ignore info lines if no display and playing a comp
-      # Note - the "Add move" button requires parsing of these info lines
-
-      if {$comp(playing) && ($comp(scoreType) == "No") && !$analysis(movesDisplay$n) } {
-         return
-      }
-
       # In annotation mode, ignore infos until ::pause is reset by a readyok
       if {$annotate(Engine) == $n && $annotate(Depth) && $::pause} {
         return
@@ -458,9 +442,7 @@ namespace eval uci {
       return
     }
 
-    # Hmmmm.... What happens if we're playing computer tournaments with the same engine against itself
-    # So if tourney, don't rename engine
-    if {!$comp(playing) && [string match "id name *" $line]} {
+    if {[string match "id name *" $line]} {
       set name [ regsub {id[ ]?name[ ]?} $line "" ]
       if {$gui} {
         set analysis(name$n) $name
@@ -487,7 +469,7 @@ namespace eval uci {
     }
   }
 
-  ### Called by comp.tcl and the AnalysisEngine toplevel
+  ### Called by the AnalysisEngine toplevel
 
   proc uciConfigN {n parent} {
     global engines
@@ -924,7 +906,7 @@ namespace eval uci {
 
       ::enginelist::write
       # restart a running engine with its new options (Configure Engine does it on OK)
-      if {[winfo exists .analysisWin$n] && ![winfo exists .engineEdit] && !$::comp(playing)} {
+      if {[winfo exists .analysisWin$n] && ![winfo exists .engineEdit]} {
         after idle "restartAnalysisEngine $n"
       }
     }

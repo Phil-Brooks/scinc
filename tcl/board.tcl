@@ -308,7 +308,7 @@ if { $::docking::USE_DOCKING && $::autoResizeBoard} {
   pack $w.sizes.label -side left
   frame $w.sizes.frame
   pack $w.sizes.frame -side right
-  label  $w.sizes.frame.label -text [tr OptionsFicsSize] -font font_Small
+  label  $w.sizes.frame.label -text [tr OptionsBoardSize] -font font_Small
   pack   $w.sizes.frame.label -side left -anchor center
 
   button $w.sizes.frame.smaller -text - -font font_Small -borderwidth 1 -command {::board::resize .main.board -1}
@@ -1471,7 +1471,6 @@ proc ::board::resize2 {w psize} {
   global boardSize boardSizes
 
   ### update main board to keep up with tk packer... can cause problems though
-  ### and it does cause flicker  for fics when  playing black
   # oops when board is flipped, this gets called, and is broke
   #  if {$w == ".main.board"} {::update}
 
@@ -2737,7 +2736,6 @@ proc ::board::flip {w {newstate -1}} {
   if {$::board::_showmat($w)} {
     ::board::togglematerial $w
   }
-  ::board::ficslabels $w
 
   if {$w == ".main.board"} {
     if {[winfo exists .commentWin.markFrame.insertBoard.board]} {
@@ -2760,8 +2758,6 @@ proc ::board::togglematerial {{w .main.board}} {
   } else {
     catch {grid remove $w.mat}
   }
-
-  # ::board::ficslabels $w
 }
 
 proc ::board::toggleeval {{w .main.board}} {
@@ -2781,20 +2777,6 @@ proc ::board::togglempvtls {w} {
     grid configure $w.mpvtls -row 1 -column 13 -rowspan 8
   } else {
     catch {grid remove $w.mpvtls}
-  }
-}
-
-proc ::board::ficslabels {{w .main.board}} {
-  # Update the board time labels for FICS
-  if {$w != ".main.board" || ![winfo exists .fics]} {
-    return
-  }
-  if {$::board::_flip(.main.board)} {
-    grid configure .main.board.clock1 -row 1 -column 0 -sticky ne
-    grid configure .main.board.clock2 -row 8 -column 0 -sticky se
-  } else {
-    grid configure .main.board.clock2 -row 1 -column 0 -sticky ne
-    grid configure .main.board.clock1 -row 8 -column 0 -sticky se
   }
 }
 

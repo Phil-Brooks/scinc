@@ -34,12 +34,11 @@ proc detectWBEngine {n engineOutput} {
 
     logEngineNote $n {Seen "Crafty"; assuming analyze and setboard commands.}
     if {[scan $engineOutput "Crafty v%d.%d" major minor] == 2} {
-      logEngineNote $n "Crafty version $major.$minor"
-      if { $major >= 18} {
+	  logEngineNote $n "Crafty version $major.$minor"
+	  if { $major >= 18} {
 	logEngineNote $n {which is >= 18.0; Assuming scores are from White perspective.}
-        # Note: if comp(playing) this single line is not getting set, but is is also not getting used S.A
 	set analysis(invertScore$n) 0
-      }
+	  }
     }
     sendToEngine $n {log off} ; # turn off crafty logging to reduce number of junk files:
     # Set a fairly low noise value so Crafty is responsive to board changes,

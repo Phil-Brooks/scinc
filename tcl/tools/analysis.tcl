@@ -428,9 +428,9 @@ proc ::enginelist::choose {} {
     makeAnalysisWin [lindex [.enginelist.list.list curselection] 0] settime
   }
 
-  checkbutton $w.buttons3.info      -textvar tr(FICSInfo) -variable analysis(showEngineInfo)
+  checkbutton $w.buttons3.info      -textvar tr(Info) -variable analysis(showEngineInfo)
   checkbutton $w.buttons3.showBoard -textvar tr(Board) -variable analysis(showBoard)
-  label       $w.buttons3.sizeLabel     -text [tr OptionsFicsSize]
+  label       $w.buttons3.sizeLabel     -text [tr OptionsBoardSize]
   spinbox     $w.buttons3.size -width 2 -textvar analysis(boardSize) -from 1 -to 9 -increment 1 -justify center
   ttk::combobox $w.buttons3.showVar -width 11 -state readonly \
       -values [list $::tr(BoardArrows) $::tr(BoardSequential) $::tr(BoardPosition)] \
@@ -731,7 +731,7 @@ proc ::enginelist::edit {index {copy {}}} {
       ::enginelist::listEngines $engines(newIndex)
       ::enginelist::write
       # restart a running engine with its new settings
-      if {[winfo exists .analysisWin$index] && !$::comp(playing)} {
+      if {[winfo exists .analysisWin$index]} {
         restartAnalysisEngine $index
       }
     }
@@ -808,7 +808,6 @@ proc checkAllEnginesClosed {parent} {
     }
   }
   foreach {win title} {
-    .comp         "Computer Tournament"
     .uciConfigWin "UCI Config window"
     .engineEdit   "Configure Engine window"
     .serGameWin   "UCI Game"} {
@@ -2101,7 +2100,7 @@ proc addAllVariations {{n 1} {rightclick 0}} {
 }
 
 proc makeAnalysisMove {n {someMove {}} {defaultAction {}}} {
-  global analysis comp
+  global analysis
 
 if {$someMove != {}} {
   # A discrete move from Graham's hardware driver or from clicking analysis window arrows
@@ -2130,7 +2129,7 @@ if {$someMove != {}} {
     return 1
   }
 
-  if {! [sc_pos isAt vend] && ! $comp(playing)} {
+  if {! [sc_pos isAt vend]} {
     if {$someMove == {}} {
       set action [confirmReplaceMove]
     } else {
@@ -2149,9 +2148,7 @@ if {$someMove != {}} {
     return 0
   }
 
-  if {!$comp(playing)} {
-    sc_game undoPoint
-  }
+  sc_game undoPoint
 
   if {$action == "mainline" || $action == "var"} {
     sc_var create
@@ -2165,8 +2162,6 @@ if {$someMove != {}} {
     sc_game undo
     return 0
   } else {
-    ::fics::checkAdd
-
     if {[winfo exists .serGameWin]} {
       set ::sergame::lastPlayerMoveUci $move
     } else {
@@ -2184,18 +2179,9 @@ if {$someMove != {}} {
     }
   }
 
-  update idletasks ; # fixes tournament issues ?
-
-  if {$comp(playing)} {
-    if {$comp(animate)} {
-      updateBoard -pgn -animate
-    } else {
-      updateBoard -pgn
-    }
-  } else {
-    updateBoard -pgn -animate
-    ::utils::sound::AnnounceNewMove
-  }
+  update idletasks
+  updateBoard -pgn -animate
+  ::utils::sound::AnnounceNewMove
   return 1
 }
 
@@ -2272,11 +2258,10 @@ proc destroyAnalysisWin {n} {
   set analysis(pipe$n) {}
   set ::analysisWin$n 0
 
-  # Erroneous if playing tournament, but ::comp(playing) is not always exact, so handled in cleanup
   ::docking::cleanup ".analysisWin$n"
 
 
-  # Large tournaments can get wrecked by undead processes, so kill it to be sure
+  # Stop an engine process that does not exit cleanly.
   if {(!$windowsOS)} {
     after 100 "catch {exec -- kill -s KILL $pid}"
   } else {
@@ -2285,7 +2270,7 @@ proc destroyAnalysisWin {n} {
 }
 
 ### Send a command to a running analysis engine
-### this is used by all uci and xboard engines when open with their own window (eg F2, tourney)
+### This is used by UCI and XBoard engines to send commands.
 
 proc sendToEngine {n text} {
 
@@ -2497,14 +2482,9 @@ proc makeAnalysisWin {{n 0} {options {}}} {
   # Configure pipe for line buffering and non-blocking mode
   fconfigure $analysis(pipe$n) -buffering line -blocking 0
 
-  # Set up the  analysis window:
+  # Set up the analysis window:
 
-  if {$::comp(playing)} {
-    toplevel $w
-    wm iconify $w
-  } else {
-    ::createToplevel $w
-  }
+  ::createToplevel $w
   ::setTitle $w "$analysisName"
 
   bind $w <F1> { helpWindow Analysis }
@@ -2529,7 +2509,7 @@ proc makeAnalysisWin {{n 0} {options {}}} {
   }
 
 
-  $m add cascade -label [tr OptionsFicsSize] -menu $m.boardSize
+  $m add cascade -label [tr OptionsBoardSize] -menu $m.boardSize
   $m add separator
   $m add command -label [tr Help] -command {helpWindow Analysis}
   $m add command -label [tr Close] -command "focus .main ; destroy $w"
@@ -2564,12 +2544,7 @@ proc makeAnalysisWin {{n 0} {options {}}} {
   button $w.b.startStop -command "startStopEngine $n" -relief $relief
   bind $w.b.startStop <Control-Button-1> "startStopEngine $n ; break"
 
-  if {$fics::playing == 1 || $fics::playing == -1} {
-    set analysis(autostart$n) 0
-    $w.b.startStop configure -state disabled
-  } else {
-    set analysis(autostart$n) [expr {$options != {nostart}}]
-  }
+  set analysis(autostart$n) [expr {$options != {nostart}}]
 
   if {$analysis(autostart$n)} {
     $w.b.startStop configure -image tb_pause
@@ -3241,12 +3216,7 @@ proc initialAnalysisStart {n} {
   # engine is ready : so wait for the end of initial output and take some margin
   # to issue an analyze command
 
-  global analysis comp
-
-  # hack to stop initialAnalysisStart when playing a comp
-  if {$comp(playing)} {
-    return
-  }
+  global analysis
 
   update
 
@@ -3269,7 +3239,7 @@ proc processAnalysisInput {n} {
   # Called from a fileevent whenever there is a line of input
   # from an analysis engine waiting to be processed.
 
-  global analysis comp
+  global analysis
 
   # Get one line from the engine:
   set line [gets $analysis(pipe$n)]
@@ -3290,14 +3260,12 @@ proc processAnalysisInput {n} {
 
   if {! $analysis(seen$n)} {
     set analysis(seen$n) 1
-    if {!$comp(playing)} {
-      # First line of output from the program, so send initial commands:
-      logEngineNote $n {First line from engine seen; sending it initial commands now.}
-      sendToEngine $n xboard
-      sendToEngine $n "protover 2"
-      sendToEngine $n "easy"
-      sendToEngine $n "post"
-    }
+    # First line of output from the program, so send initial commands:
+    logEngineNote $n {First line from engine seen; sending it initial commands now.}
+    sendToEngine $n xboard
+    sendToEngine $n "protover 2"
+    sendToEngine $n "easy"
+    sendToEngine $n "post"
   }
 
   # Check for "feature" commands so we can determine if the engine
@@ -3321,76 +3289,6 @@ proc processAnalysisInput {n} {
       }
     }
     return
-  }
-
-  if {$comp(playing)} {
-
-    ### Should be careful not to use $line as a list as it can contain funny chars
-
-    switch -glob $line {
-      {[Mm]y move is*} {
-		 # "my move is", "My move is:"
-		 set analysis(moves$n) [lrange $line 3 end]
-		 set analysis(waitForBestMove$n) 0
-               }
-	  {move *} {
-		 set analysis(moves$n) [lrange $line 1 end]
-		 set analysis(waitForBestMove$n) 0
-		   }
-	  {*. ... *} {
-				 # Old XBoard move format used by Comet.
-		 set analysis(moves$n) [lrange $line 2 end]
-		 set analysis(waitForBestMove$n) 0
-               }
-      {* mates*} {
-		 # 1-0 {White mates}
-		 # Ooops!
-               }
-      {1-0*} - {0-1*} - {resign*} {
-		if {$n == $comp(white)} {
-		  sc_game tags set -result 0
-		  sc_pos setComment "White resigns"
-		} else {
-		  sc_game tags set -result 1
-		  sc_pos setComment "Black resigns"
-		}
-		set comp(playing) 0
-
-		### We have to send signals to both engines
-		# This is to handle the case where engines move then resign/declare draw immediately,
-		# eg Engine: move g2g3
-		#    Engine: 1/2-1/2 {Insufficient material}
-		# as we set comp(playing) to 0, and the other engines final move is never processed
-
-		# set analysis(waitForBestMove$n) 0
-		set analysis(waitForBestMove$comp(move)) 0
-		set analysis(waitForBestMove$comp(nextmove)) 0
-	      }
-
-      {1/2-1/2*} {
-		sc_game tags set -result =
-		if {$n == $comp(white)} {
-		  sc_pos setComment "White declares draw"
-		} else {
-		  sc_pos setComment "Black declares draw"
-		}
-		set comp(playing) 0
-
-		# set analysis(waitForBestMove$n) 0
-		set analysis(waitForBestMove$comp(move)) 0
-		set analysis(waitForBestMove$comp(nextmove)) 0
-	      }
-    }
-
-    # (Other)
-    # Scid  : g2g3
-    # Scid  : go
-    # Engine: Error (command not legal now): g2g3
-
-    ### Quit processAnalysisInput when playing a computer tournament
-    ### Hmmm... stops proper detecting of winboard engines if they don't have protover 2
-    return
-
   }
 
   # We should acknowledge 'My Moves' lines, as engines do not always/have-to send infos.
@@ -3479,10 +3377,9 @@ proc processAnalysisInput {n} {
 }
 
 ### Returns 0 if engine died abruptly or 1 otherwise
-### this is used by all uci and xboard engines when open with their own window (eg F2, tourney)
 
 proc checkEngineIsAlive {n} {
-  global analysis comp errorCode
+  global analysis errorCode
 
   if {![eof $analysis(pipe$n)]} {
     return 1
@@ -3500,26 +3397,20 @@ proc checkEngineIsAlive {n} {
   set analysis(pipe$n) {}
   logEngineNote $n {Engine terminated without warning.}
 
-  if {[winfo exists .comp] && $comp(playing)} {
-    puts "Engine $n terminated without warning. Game over"
-    compGameEnd [expr {!($n == $comp(white))}] {Engine crashed}
+  catch {destroy .analysisWin$n}
+  if {[winfo exists .enginelist]} {
+	set parent .enginelist
   } else {
-    catch {destroy .analysisWin$n}
-    if {[winfo exists .enginelist]} {
-      set parent .enginelist
-    } else {
-      set parent .
-    }
-    if { $exit_status != 0 } {
+	set parent .
+  }
+  if { $exit_status != 0 } {
 	logEngineNote $n {Engine terminated with exit code $exit_status: "\"$standard_error\""}
 	tk_messageBox -type ok -icon info -parent $parent -title Scid \
-		      -message "The analysis engine terminated with exit code $exit_status: \"$standard_error\""
-    } else {
+			  -message "The analysis engine terminated with exit code $exit_status: \"$standard_error\""
+  } else {
 	logEngineNote $n {Engine terminated without exit code: "\"$standard_error\""}
 	tk_messageBox -type ok -icon info -parent $parent -title Scid \
-		      -message "The analysis engine terminated without exit code: \"$standard_error\""
-    }
-
+			  -message "The analysis engine terminated without exit code: \"$standard_error\""
   }
   return 0
 }
@@ -3583,7 +3474,7 @@ proc toggleEngineAnalysis {{n -1}} {
   global analysis annotate tr
 
   if {$n == -1} {
-    if {$fics::playing == 1 || $fics::playing == -1 || $::finishGameMode || $annotate(Engine) > -1 || $::comp(playing)} {
+    if {$::finishGameMode || $annotate(Engine) > -1} {
       return
     }
     set n [findEngine]
@@ -4717,8 +4608,7 @@ proc updateAnalysis {{n 0} {reset 1}} {
   }
   set analysis(side$n) [sc_pos side]
 
-  if {$::comp(playing) ||
-      $analysis(pipe$n) == {} ||
+  if {$analysis(pipe$n) == {} ||
       !$analysis(seen$n) ||
       !$analysis(analyzeMode$n) } {
     return inactive

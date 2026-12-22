@@ -59,7 +59,7 @@ namespace eval book {
     set ::book::isReadonly [sc_book load $bn $slot]
   }
 
-  ### ::book::getMove Only used by sergame and comp.tcl
+  ### ::book::getMove Only used by serious games
   # Args changed by S.A. 2020 - they were broken, and "no moves" returned without closing book. What a fucking mess.
   # Todo - remove "all" and the constant opening/closing (and use sc_book moves instead). Also sergame slot clashes with book tuning.
 
@@ -398,7 +398,6 @@ if {0} {
 
     if {$action == "replace"} {
       sc_move addSan $move
-      ::fics::checkAdd
     } elseif {$action == "var"} {
       sc_var create
       sc_move addSan $move

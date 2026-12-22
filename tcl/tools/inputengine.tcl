@@ -271,7 +271,7 @@ namespace eval ExtHardware {
     grid [frame $w.buttons]         -row 6 -column 0 -columnspan 2 -pady 10 
 
     # Connect 
-    dialogbutton $w.buttons.connect -textvar tr(FICSConnect) -command {
+    dialogbutton $w.buttons.connect -textvar tr(Connect) -command {
        ::ExtHardware::saveHardwareOptions
        destroy .exthardwareConfig
        $::ExtHardware::bindbutton

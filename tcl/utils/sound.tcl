@@ -81,7 +81,7 @@ proc ::utils::sound::Setup {} {
 # so announce the game's last move instead.
 
 proc ::utils::sound::AnnounceNewMove {} {
-  if {$::utils::sound::useCmd && $::utils::sound::announceNew || ($::fics::sound && ($::fics::playing == 1 || $::fics::playing == -1))} {
+  if {$::utils::sound::useCmd && $::utils::sound::announceNew} {
     AnnounceMove [sc_game info previousMove]
   }
 }
@@ -101,7 +101,7 @@ proc ::utils::sound::AnnounceMove {move} {
 
   if {$::utils::sound::useCmd == 0} {return}
 
-  if {$announceTock || ($::fics::sound && ($move == "tock" || $::fics::playing == 1 || $::fics::playing == -1))} {
+  if {$announceTock} {
     PlayMove sound_move
     return
   }

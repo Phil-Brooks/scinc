@@ -22,29 +22,17 @@ foreach key {a b c d e f g h i j k l m n o p q r s t u v w x y z} {
   bind . <Alt-$key> {}
 }
 
-set ::fics::premove {}
-
-proc moveEntry_Clear {{escape 0}} {
+proc moveEntry_Clear {} {
   global moveEntry
 
   set moveEntry(Text) {}
   set moveEntry(List) {}
   set ::startArrowSquare {}
-  if {$escape && $::fics::playing} {
-    set ::fics::premove {}
-    sc_pos setComment {}
-    updateBoard
-  }
   updateStatusBar
 }
 
 proc moveEntry_Complete {} {
   global moveEntry
-
-  if { [winfo exists .fics] && $::fics::playing == -1} { ;# not player's turn
-    moveEntry_Clear
-    return
-  }
 
   set len [llength $moveEntry(List)]
   if {$len > 0} {
@@ -80,9 +68,7 @@ proc moveEntry_Complete {} {
       sc_move forward 1
     }
 
-    # Send the move to FICS and NOVAG Citrine
-    ::fics::checkAdd
-
+    # Send the move to NOVAG Citrine
     if {$::novag::connected} {
       set moveUCI [sc_game info previousMoveUCI]
       ::novag::addMove $moveUCI
@@ -178,8 +164,7 @@ proc warnStatusBar {warning} {
 ### Update the main status bar, which is alternatively used to
 # 1. Display game info
 # 2. Show move keyboard completion info
-# 3. Show a warning for fics (not at correct position)
-# 4. Show mini game engine
+# 3. Show mini game engine
 
 proc updateStatusBar {} {
   global statusBar moveEntry
@@ -888,14 +873,6 @@ if  {$::gameInfo(showMarks)} {
     .main.button.addVar configure -state normal
   }
 
-  # FICS examine mode
-  if {$::fics::playing == 2} {
-    .main.button.back    configure -state normal
-    .main.button.forward configure -state normal
-    .main.button.start   configure -state normal
-    .main.button.end     configure -state normal
-  }
-
   updateVarMenus
   if {[sc_var level] == 0} {
     .main.button.exitVar configure -state disabled
@@ -943,16 +920,8 @@ proc updateBoard3 {pgnNeedsUpdate} {
   }
   # updateMenuStates
 
-  # Show a warning message in the statusbar if Fics is playing
-  # The statusbar is updated by moveEntry_Clear
-  if {[winfo exists .fics] && ![sc_pos isAt end] && ($::fics::playing==1 || $::fics::playing==-1)} {
-    moveEntry_Clear
-    set ::statusBar $::tr(FicsWarningBoardDoesn)
-    .main.statusbar configure -foreground red3
-  } else {
-    .main.statusbar configure -foreground black
-    moveEntry_Clear
-  }
+  .main.statusbar configure -foreground black
+  moveEntry_Clear
 
   if {[winfo exists .twinchecker]} { updateTwinChecker }
   # pgn text was already rebuilt by updateBoard, so only update the current move
@@ -1207,9 +1176,6 @@ proc getPromoPiece {} {
 
   set w .promoWin
   set ::result 2 ; # queen
-  if {$::fics::playing && $::fics::autopromote} {
-     return $::result
-  }
   set ::selectedSq -1
   toplevel $w
   ### wm transient doesnt work with non-docked mode and tkwait visibility
@@ -1299,16 +1265,9 @@ after 1 {
 proc addMove { sq1 sq2 {animate ""}} {
   global EMPTY
 
-  if {[winfo exists .fics] && $::fics::playing == -1 && ! $::fics::allow_premove} {
-    # not player's turn
-    return
-  }
-
   set nullmove [expr {$sq1 == "null"  &&  $sq2 == "null"}]
 
-  # dont check for illegal move if playing fics && opponents move
-  set allowPremove [expr {[winfo exists .fics] && $::fics::playing == -1}]
-  if {!$allowPremove && !$nullmove  &&  [sc_pos isLegal $sq1 $sq2] == 0} {
+  if {!$nullmove  &&  [sc_pos isLegal $sq1 $sq2] == 0} {
     # Illegal move, but if it is King takes king then treat it as
     # entering a null move:
     set board [sc_pos board]
@@ -1346,19 +1305,9 @@ proc addMove { sq1 sq2 {animate ""}} {
   set san1 [::board::san $sq1] ; # to square
   set moveUCI     $san2$san1$promoLetter
   set moveUCI_rev $san1$san2$promoLetter
-  ### moveUCI seems to be used by serGame, novag *and* fics below, so standardise them a little S.A.
+  ### moveUCI is used by serious games and NOVAG below, so standardise them a little.
 
   if {[sc_pos isAt vend]} {
-    if {$allowPremove} {
-      ### Premove
-      # we can't easily decide if isPromotion until the move is made,
-      # so add the squares to ::premove and check then.
-      set ::startArrowSquare $san2
-      set ::gameInfo(showMarks) 1
-      drawArrow $sq1 $::commenteditor::State(markColor)
-      set ::fics::premove [list ${san2}${san1} $sq1 $sq2]
-      return
-    }
     set action replace
   } else {
     ### If this move already exists, don't duplicate it
@@ -1409,8 +1358,6 @@ proc addMove { sq1 sq2 {animate ""}} {
 
     ### We need to do this incase moveUCI move was back to front because of reverse order square presses (eg e4e2)
     set moveUCI [sc_game info previousMoveUCI]
-
-    ::fics::checkAdd
 
     if {[winfo exists .serGameWin]} {
       set ::sergame::lastPlayerMoveUci $moveUCI
@@ -1471,7 +1418,6 @@ proc addSanMove {san {animate ""} {noTraining ""}} {
 
   # if {[winfo exists .commentWin]} { .commentWin.cf.text delete 0.0 end }
   sc_move addSan $san
-  ::fics::checkAdd
   if {$action == "mainline"} {
     sc_var exit
     sc_var promote [expr {[sc_var count] - 1}]
@@ -1522,8 +1468,6 @@ proc pressSquare {square confirm} {
   global selectedSq highcolor
 
   set ::addVariationWithoutAsking $confirm
-
-  if { [winfo exists .fics] && $::fics::playing == -1 && !$::fics::allow_premove} { return } ;# not player's turn
 
   # if training with calculations of var is on, just log the event
   if { [winfo exists .calvarWin] } {

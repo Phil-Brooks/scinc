@@ -376,7 +376,7 @@ proc emailMessageEditor {idx name addr subj gamelist sig} {
   entry $f.bcc 
   $f.bcc insert end $email(bcc)
 
-  button $f.send -textvar tr(FICSSend) -command "::tools::email::processMessage $w $idx"
+  button $f.send -textvar tr(Send) -command "::tools::email::processMessage $w $idx"
   button $f.cancel -textvar tr(Cancel) -command "destroy $w"
 
   grid $f.send -row 0 -column 3 -rowspan 2 -sticky nesw

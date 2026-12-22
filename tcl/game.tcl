@@ -228,21 +228,10 @@ proc ::game::Load { selection {update 1} {raise 1}} {
   if {$selection < 1 || $selection > [sc_base numGames]} {
     return
   }
-  if {[winfo exists .fics] && $::fics::mainGame > -1} {
-    ### Handle cases where fics playing and observing
-    if {($::fics::playing==1 || $::fics::playing==-1)} {
-      ::fics::updateConsole "Scid: game loads disabled while playing a game"
-      return
-    }
-    ::fics::demote_mainGame
-    set ::fics::mainGame -1
-    set ::fics::autoload {}
-  } else {
-    set confirm [::game::ConfirmDiscard]
-    if {$confirm == 2} { return -1 }
-    if {$confirm == 0} {
-      ::game::Save
-    }
+  set confirm [::game::ConfirmDiscard]
+  if {$confirm == 2} { return -1 }
+  if {$confirm == 0} {
+    ::game::Save
   }
 
   setTrialMode 0

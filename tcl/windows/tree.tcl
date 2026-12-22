@@ -280,7 +280,7 @@ proc ::tree::Open {{baseNumber 0}} {
   set helpMessage($w.buttons.training) TreeOptTraining
   set helpMessage($w.buttons.short) TreeOptTraining
 
-  checkbutton $w.buttons.refresh -text [tr FICSRefresh] -font font_Small \
+  checkbutton $w.buttons.refresh -text [tr TreeAutoRefresh] -font font_Small \
       -variable tree(autorefresh$baseNumber) -command "::tree::toggleRefresh $baseNumber"
   checkbutton $w.buttons.adjust -text [tr TreeAdjust] -font font_Small \
       -variable tree(adjustfilter$baseNumber) -command "::tree::toggleAdjust $baseNumber"
@@ -559,7 +559,7 @@ proc ::tree::dorefresh { baseNumber } {
   global tree glstart glistSize
   set w .treeWin$baseNumber
 
-  if {! $tree(autorefresh$baseNumber) || $::annotate(Engine) > -1 || $::comp(playing) || $::epdAnnotation || ![sc_base inUse $baseNumber]} {
+  if {! $tree(autorefresh$baseNumber) || $::annotate(Engine) > -1 || $::epdAnnotation || ![sc_base inUse $baseNumber]} {
     return
   }
 

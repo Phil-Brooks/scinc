@@ -1624,7 +1624,7 @@ bind .main <Escape> clearAllMoves
 
 # Clear all keyboard and mouse move events
 proc clearAllMoves {} {
-  moveEntry_Clear 1
+  moveEntry_Clear
   if {$::selectedSq > -1} {
     pressSquare $::selectedSq 0
   }
@@ -2184,7 +2184,7 @@ proc showHideAllWindows {type} {
 
   if {($type == "iconify")  && ([winfo ismapped .] == 1)} { return }
 
-  foreach w [getTopLevel $type] {
+  foreach w [getTopLevel] {
     if {[winfo exists $w] && $w != ".main"} { catch {wm $type $w} }
   }
 }
@@ -2192,7 +2192,7 @@ proc showHideAllWindows {type} {
 proc raiseAllWindows {{force 0}} {
   if {! $::autoRaise && !$force} { return }
 
-  foreach w [getTopLevel deiconify] {
+  foreach w [getTopLevel] {
     if {[winfo exists $w]} {
       catch {
 	wm deiconify $w
@@ -2213,23 +2213,20 @@ proc raiseAllWindows {{force 0}} {
 #   .ecograph .crosstabWin .treeWin .analysisWin1 .anslysisWin2 \
 #   .playerInfoWin .commentWin .repWin .statsWin .tbWin \
 #   .sb .sh .sm .noveltyWin .emailWin .oprepWin .plist \
-#   .rgraph .sgraph .importWin .helpWin .tipsWin .comp
+#   .rgraph .sgraph .importWin .helpWin .tipsWin
 
 ### Return a list of all toplevels, except some utilities
 
-proc getTopLevel {{type {}}} {
+proc getTopLevel {} {
 
   set topl {}
   set exclude {.splash .tooltip .glistExtra .menu . .pgnPopup .ctxtMenu}
   foreach c [winfo children .] {
     if { $c != [winfo toplevel $c] } { continue }
-    # Tk report .__tk_filedialog as toplevel window even if the window has been closed
-    if { [ lsearch $topl $c ] == -1 && [ lsearch $exclude $c ] == -1 && ![string match "\.__tk*" $c] } {
-      ### Dont deiconify analysis widgets if tournament is running, or engine1 is in docked mode
-      if {!($type == "deiconify" && [winfo exists .comp] && [string match .analysisWin* $c])} {
+	# Tk report .__tk_filedialog as toplevel window even if the window has been closed
+	if { [ lsearch $topl $c ] == -1 && [ lsearch $exclude $c ] == -1 && ![string match "\.__tk*" $c] } {
 	  lappend topl $c
-      }
-    }
+	}
   }
 
   ### Place .glistWin, .pgnWin last so raiseAllWindows places them on top. Side effects ?
@@ -2395,7 +2392,6 @@ if { $::docking::USE_DOCKING } {
     stats      ::windows::stats::Open
     crosstable ::crosstab::Open
     book       ::book::Open
-    fics       ::fics::config
     tip		::tip::show
   }
 } else {

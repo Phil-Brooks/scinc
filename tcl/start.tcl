@@ -104,14 +104,14 @@ foreach ns {
   ::tools::graphs::filter ::tools::graphs::absfilter ::tools::graphs::rating ::tools::graphs::score
   ::tb ::cloud ::optable
   ::board ::move
-  ::tacgame ::sergame ::opening ::tactics ::calvar ::uci ::fics
+  ::tacgame ::sergame ::opening ::tactics ::calvar ::uci
   ::config ::docking
   ::commenteditor
 } {
   namespace eval $ns {}
 }
 
-### ::pause is used as a semaphore by the trace command in fics
+### ::pause is used as a semaphore by the UCI trace command.
 
 set ::MAX_GAMES [sc_info limit games]
 set ::pause 0
@@ -171,22 +171,6 @@ set annotate(cutoff) 5.0
 set maintFlag W
 set ::gbrowser::size 35
 set ::gbrowser::showEval 0
-set comp(timecontrol) pergame
-set comp(seconds) 180
-set comp(base) 60
-set comp(incr) 1
-set comp(timeout) 0 ;# disabled by default
-set comp(name) $scidName
-set comp(rounds) 2
-set comp(showclock) 0
-set comp(debug) 1 ; # print info to console
-set comp(animate) 1
-set comp(type) Normal
-set comp(ponder) 0
-set comp(usebook) 0
-set comp(book) {}
-set comp(scoreType) No ; # add engine scores as comments
-set comp(start) Normal
 set photosMinimized 0
 set recentFiles(gamehistoryData) {}
 set playerInfoHistory {}
@@ -508,74 +492,6 @@ set pgnColor(Current) lightSteelBlue
 set pgnColor(NextMove) "\#fefe80"
 set pgnColor(Background) "\#ffffff"
 
-array set findopponent {}
-
-proc initFICSDefaults {} {
-  namespace eval fics {
-    set use_timeseal 0
-    set use_zseal 0
-    set zseal_exec ""
-    if {$::macOS} {
-      set timeseal_exec "$::scidExeDir/timeseal"
-    } else {
-      if {$::windowsOS} {
-	set timeseal_exec "$::scidExeDir/timeseal.exe"
-      } else {
-	set timeseal_exec "timeseal"
-      }
-    }
-    set server        freechess.org
-    set port_fics     5000
-    set port_timeseal 5001
-    set login         ""
-    set password      ""
-    # wtf is this necessary
-    set findopponent(initTime) 10
-    set findopponent(incTime)  0
-    set findopponent(rated)    unrated
-    set findopponent(color)    auto
-    set findopponent(limitrating) 0
-    set findopponent(rating1)  1000
-    set findopponent(rating2)  1500
-    set findopponent(manual)   auto
-    set findopponent(formula)  ""
-    set consolebg grey35
-    set consolefg LimeGreen
-    set chanoff 1
-    set shouts 1
-    set server_ip   0.0.0.0
-    set autopromote 0
-    set storeclk 1
-    set autoraise 1
-    set size 2
-    set sound 0
-    set no_results 0
-    set no_requests 0
-    set showEval 1
-
-    proc initUserButtons {} {
-      set ::fics::user_buttons {FICSInfo FICSOpponent Abort}
-      set ::fics::user_commands {
-	{::fics::writechan finger ; ::fics::writechan "inchannel $::fics::reallogin"}
-	{if {$::fics::opponent != {}} { ::fics::writechan "finger $::fics::opponent" }}
-	{::fics::writechan "abort"}
-      }
-    }
-
-    initUserButtons
-    # these are duplicated in fics::editInitCommands
-    set init_commands [list \
-      {set gin  0} \
-      {set echo 1} \
-      {set seek 0} \
-    ]
-    set show_buttons 1
-    set allow_premove 1
-  }
-}
-
-initFICSDefaults
-
 # Defaults for initial directories:
 set initialDir(base) $::env(HOME)
 set initialDir(pgn)  $::env(HOME)
@@ -750,7 +666,6 @@ set startup(crosstable) 0
 set startup(gamelist) 0
 set startup(stats) 0
 set startup(book) 0
-set startup(fics) 0
 
 # myPlayerNames:
 #   List of player name patterns for which the chessboard should be
@@ -1103,15 +1018,11 @@ proc createToplevel { w } {
          } else {
 	   focus -force .fdockmain
          }
-      }
-      if {$focus != $tl && ([lindex [wm stackorder .] end] == "." || $::macOS)} {
-        if {$tl == ".fics"} {
-          focus -force .fics.command.entry
-        } else {
-	  focus -force $tl
-        }
-      }
-    }
+	  }
+	  if {$focus != $tl && ([lindex [wm stackorder .] end] == "." || $::macOS)} {
+		focus -force $tl
+	  }
+	}
 
   } else  {
     toplevel $w
@@ -1199,11 +1110,6 @@ proc resizeMainBoard {} {
   ### calculate available width
 
   set width_used 12
-  if {[winfo exists .fics]} {
-    ### proc ::board::ficslabels
-    incr width_used [expr {$::fd_size * 2}]
-  }
-
   incr width_used [expr {$::fd_size * $::boardCoords}]
 
   if {$::board::_stm($bd)} {
@@ -1656,11 +1562,15 @@ if {[info tclversion] >= "8.6"} {
 
 set useGraphFigurine 1
 
+# Allow older options files to load their now-ignored FICS settings.
+namespace eval ::fics {}
 if {[catch {source $optionsFile} ]} {
   ::splash::add "Error loading options file \"$optionsFile\"" error
 } else {
   ::splash::add "Loaded options from \"$optionsFile\"."
 }
+namespace delete ::fics
+if {[info exists startup(fics)]} {unset startup(fics)}
 
 # Migrate Game History from options saved by versions that stored it with bookmarks.
 if {[info exists bookmarks(gamehistory)] && [llength $recentFiles(gamehistoryData)] == 0} {

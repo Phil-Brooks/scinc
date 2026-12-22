@@ -797,7 +797,7 @@ proc checkAllGames {} {
       unbusyCursor .
       .checkGames.f.progress delete time
       .checkGames.f.progress create text 295 10 -anchor e -font font_Regular -tags time \
-      -fill black -text "[tr FICSGames] Ok"
+      -fill black -text "[tr Games] Ok"
     }
     .checkGames.f.b.cancel configure -command {focus .main ; destroy .checkGames}
     .checkGames.f.b.cancel configure -textvar ::tr(Close)
