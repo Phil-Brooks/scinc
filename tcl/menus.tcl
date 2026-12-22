@@ -391,50 +391,6 @@ $m.training add command -label ToolsTrainOpening -command ::opening::config
 $m.training add command -label ToolsTrainCalvar -command ::calvar::config
 $m.training add command -label ToolsTrainFindBestMove -command ::tactics::findBestMove
 
-incr menuindex
-
-# Add support for Correspondence Chess by means of Xfcc and cmail
-menu $m.correspondence
-$m add cascade -label CorrespondenceChess -menu $m.correspondence
-set helpMessage($m,[incr menuindex]) CorrespondenceChess
-
-
-$m.correspondence add command -label CCConfigure   -command {::CorrespondenceChess::config}
-set helpMessage($m.correspondence,0) CCConfigure
-$m.correspondence add command -label CCConfigRelay   -command {::CorrespondenceChess::ConfigureRelay}
-set helpMessage($m.correspondence,1) CCConfigRelay
-
-$m.correspondence add separator
-$m.correspondence add command -label CCOpenDB      -command {::CorrespondenceChess::OpenCorrespondenceDB; ::CorrespondenceChess::ReadInbox}
-set helpMessage($m.correspondence,3) CCOpenDB
-
-$m.correspondence add separator
-$m.correspondence add command -label CCRetrieve    -command { ::CorrespondenceChess::FetchGames }
-set helpMessage($m.correspondence,5) CCRetrieve
-
-$m.correspondence add command -label CCInbox       -command { ::CorrespondenceChess::ReadInbox }
-set helpMessage($m.correspondence,6) CCInbox
-
-$m.correspondence add separator
-$m.correspondence add command -label CCSend        -command {::CorrespondenceChess::SendMove 0 0 0 0}
-set helpMessage($m.correspondence,8) CCSend
-$m.correspondence add command -label CCResign      -command {::CorrespondenceChess::SendMove 1 0 0 0}
-set helpMessage($m.correspondence,9) CCResign
-$m.correspondence add command -label CCClaimDraw   -command {::CorrespondenceChess::SendMove 0 1 0 0}
-set helpMessage($m.correspondence,10) CCClaimDraw
-$m.correspondence add command -label CCOfferDraw   -command {::CorrespondenceChess::SendMove 0 0 1 0}
-set helpMessage($m.correspondence,11) CCOfferDraw
-$m.correspondence add command -label CCAcceptDraw  -command {::CorrespondenceChess::SendMove 0 0 0 1}
-set helpMessage($m.correspondence,12) CCAcceptDraw
-$m.correspondence add command -label CCGamePage    -command {::CorrespondenceChess::CallWWWGame}
-set helpMessage($m.correspondence,13) CCGamePage
-$m.correspondence add separator
-$m.correspondence add command -label CCNewMailGame -command {::CorrespondenceChess::newEMailGame}
-set helpMessage($m.correspondence,15) CCNewMailGame
-$m.correspondence add command -label CCMailMove    -command {::CorrespondenceChess::eMailMove}
-set helpMessage($m.correspondence,16) CCMailMove
-
-
 ### Cloud menu (tools/cloud.tcl): a window for each source, and the Lichess things
 set menuindex -1
 set m .menu.cloud
@@ -512,8 +468,6 @@ set helpMessage($m,[incr menuindex]) WindowsBook
 
 $m add command -label WindowsCloud -command ::cloud::Open
 set helpMessage($m,[incr menuindex]) WindowsCloud
-
-$m add command -label WindowsCorrChess -command ::CorrespondenceChess::CCWindow
 
 ### Tools menu:
 
@@ -600,9 +554,6 @@ set helpMessage($m,[incr menuindex]) ToolsOpReport
 
 $m add command -label ToolsTracker -command ::ptrack::make
 set helpMessage($m,[incr menuindex]) ToolsTracker
-
-$m add command -label ToolsEmail -command ::tools::email
-set helpMessage($m,[incr menuindex]) ToolsEmail
 
 # External Hardware
 menu $m.hardware
@@ -974,8 +925,7 @@ $m add command -label OptionsSave -command {
     spellCheckFile ::splash::keepopen autoRaise autoIconify windowsDock autoLoadLayout
     exportFlags(comments) exportFlags(space) exportFlags(vars) exportFlags(indentc)
     exportFlags(indentv) exportFlags(newlines) exportFlags(column) exportFlags(htmldiag) exportFlags(utf8)
-    email(smtp) email(smproc) email(server)
-    email(from) email(bcc) ::windows::gamelist::findcase ::windows::gamelist::showButtons ::windows::gamelist::customFont ::windows::gamelist::currColor
+    ::windows::gamelist::findcase ::windows::gamelist::showButtons ::windows::gamelist::customFont ::windows::gamelist::currColor
     gameInfo(show) gameInfo(photos) gameInfo(wrap) gameInfo(showStatus)
     gameInfo(fullComment) gameInfo(showMarks) gameInfo(showMenu) gameInfo(showTool)
     gameInfo(showMaterial) gameInfo(showFEN) gameInfo(showButtons) gameInfo(showTB) gameInfo(showEval)
@@ -1789,18 +1739,12 @@ proc setLanguageMenus {{lang ""}} {
 
   if {$lang == ""} {set lang $::language}
 
-  foreach tag {CorrespondenceChess ToolsTraining ToolsSeriousGame} {
+  foreach tag {ToolsTraining ToolsSeriousGame} {
     configMenuText .menu.play [tr $tag $oldLang] $tag $lang
   }
 
   foreach tag {TrainOpening TrainCalvar TrainFindBestMove} {
     configMenuText .menu.play.training [tr Tools$tag $oldLang] Tools$tag $lang
-  }
-
-  foreach tag { CCConfigure CCConfigRelay CCOpenDB CCRetrieve CCInbox \
-        CCSend CCResign CCClaimDraw CCOfferDraw CCAcceptDraw   \
-        CCNewMailGame CCMailMove CCGamePage } {
-    configMenuText .menu.play.correspondence [tr $tag $oldLang] $tag $lang
   }
 
   foreach tag {File Edit Game Search Cloud Play Windows Tools Options Help} {
@@ -1835,11 +1779,11 @@ proc setLanguageMenus {{lang ""}} {
     configMenuText .menu.game [tr Game$tag $oldLang] Game$tag $lang
   }
 
-  foreach tag {Gameinfo Comment GList PGN Cross PList Tmt Maint ECO Stats Tree TB Book Cloud CorrChess } {
+  foreach tag {Gameinfo Comment GList PGN Cross PList Tmt Maint ECO Stats Tree TB Book Cloud} {
     configMenuText .menu.windows [tr Windows$tag $oldLang] Windows$tag $lang
   }
 
-  foreach tag {Analysis Maint Email FilterGraph AbsFilterGraph OpReport Tracker
+  foreach tag {Analysis Maint FilterGraph AbsFilterGraph OpReport Tracker
     Rating Score ExpCurrent ExpFilter ImportOne ImportFile StartEngine1 StartEngine2 BookTuning
     PlayerReport ConnectHardware Screenshot} {
     configMenuText .menu.tools [tr Tools$tag $oldLang] Tools$tag $lang

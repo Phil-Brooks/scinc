@@ -99,7 +99,7 @@ foreach ns {
   ::windows::gamelist ::windows::stats ::tree ::tree::mask ::windows::tree
   ::windows::switcher ::windows::eco ::crosstab ::pgn ::book
   ::tools
-  ::tools::analysis ::tools::email
+  ::tools::analysis
   ::tools::graphs
   ::tools::graphs::filter ::tools::graphs::absfilter ::tools::graphs::rating ::tools::graphs::score
   ::tb ::cloud ::optable
@@ -564,10 +564,6 @@ set winHeight(.playerInfoWin) 20
 # Default switcher window size:
 set winWidth(.baseWin) 310
 set winHeight(.baseWin) 110
-
-# Default Correspondence Chess window size:
-set winWidth(.ccWindow) 10
-set winHeight(.ccWindow) 20
 
 # Default stats window lines:
 array set ::windows::stats::display {
@@ -1214,15 +1210,6 @@ proc showGameInfo {} {
   update idletasks
 }
 
-# Email configuration
-
-set email(logfile) [file join $scidLogDir "scidmail.log"]
-set email(smtp) 1
-set email(smproc) "/usr/lib/sendmail"
-set email(server) localhost
-set email(from) ""
-set email(bcc) ""
-
 # Sound options
 
 set ::utils::sound::announceNew 0
@@ -1406,11 +1393,6 @@ if {$macOS} {
         return
       }
       set ext [file extension $file]
-      # Email File:
-      if {$ext == ".sem"} {
-        #::tools::email
-        continue
-      }
       # SearchOptions file:
       if {$ext == ".sso"} {
         set ::fName $file

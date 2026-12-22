@@ -652,7 +652,6 @@ proc ::docking::add_tab {path args} {
 
 proc ::docking::setMenuMark { nb tab} {
   if { $tab == ".fdockpgnWin" || \
-       $tab == ".fdockccWindow" || \
        $tab == ".fdockcrosstabWin" || \
        $tab == ".fdocksgraph" || \
        $tab == ".fdockrgraph" || \
@@ -826,7 +825,6 @@ proc ::docking::layout_restore_nb { pw name tabs} {
     if {$d == ".fdocktbWin"}         {::tb::Open ; continue}
     if {$d == ".fdockcommentWin"}    {set ::commentWin 1 ; ::commenteditor::Open ; continue}
     if {$d == ".fdockglistWin"}      {::windows::gamelist::Open ; continue}
-    if {$d == ".fdockccWindow"}      {::CorrespondenceChess::CCWindow ; continue}
     if {$d == ".fdockplayerInfoWin"} {::playerInfo ; continue}
     if {$d == ".fdockcrosstabWin"}   {::crosstab::Open ; continue}
     if {$d == ".fdockbookWin"}       {::book::Open ; continue}
