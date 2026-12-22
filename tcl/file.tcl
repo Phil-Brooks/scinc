@@ -164,10 +164,10 @@ proc ::file::Open {{fName ""} {parent .} {update 1}} {
     }
   }
   if {$fName == ""} {
-    if {! [file isdirectory $::file::finder::data(dir)] } {
-      set ::file::finder::data(dir) $::env(HOME)
+    if {! [file isdirectory $::initialDir(base)] } {
+      set ::initialDir(base) $::env(HOME)
     }
-    set fName [tk_getOpenFile -initialdir $::file::finder::data(dir) -filetypes $ftype \
+    set fName [tk_getOpenFile -initialdir $::initialDir(base) -filetypes $ftype \
                  -title "Open a Scid file" -parent $parent]
     if {$fName == ""} { return }
   }
@@ -227,7 +227,7 @@ proc ::file::Open {{fName ""} {parent .} {update 1}} {
     if {[::epd::newEpdWin open $fName]} {
       ::recentFiles::add $fName
       unbusyCursor .
-      ::bookmarks::AddCurrentGame
+      ::recentFiles::AddCurrentGame
       refreshWindows
       return
     } else {
@@ -289,10 +289,9 @@ proc ::file::Open {{fName ""} {parent .} {update 1}} {
   if {$update} {
     refreshWindows all
     refreshSearchDBs
-    ::bookmarks::AddCurrentGame
+    ::recentFiles::AddCurrentGame
     updateBoard -pgn -switch
   }
-  # else bookmarks will call refreshWindows after correct game loaded
 }
 
 proc refreshWindows {{all no}} {

@@ -67,8 +67,8 @@ proc ::recentFiles::add {fname {delete 0}} {
   set recentFiles(data) $list
   # ::recentFiles::save
 
-  # The finder and ::file::Open will now use this dir as their initial one
-  set ::file::finder::data(dir) [file dirname $fname]
+  # The Open dialog will now use this directory as its initial one.
+  set ::initialDir(base) [file dirname $fname]
 }
 
 ###  Load the selected recent file, or switch to its database slot if already open.
@@ -154,6 +154,113 @@ proc ::recentFiles::show {menu} {
   return [expr {$menuLength + 1} ]
 }
 
+proc ::recentFiles::RefreshGameHistoryMenu {menu} {
+  global recentFiles
+
+  $menu delete 21 end
+  set recentFiles(gamehistoryData) [lrange $recentFiles(gamehistoryData) 0 [expr {$recentFiles(gamehistory) - 1}]]
+  if {[llength $recentFiles(gamehistoryData)] == 0} { return }
+
+  $menu add separator
+  foreach entry $recentFiles(gamehistoryData) {
+    set text [lindex $entry 1]
+    set comma [string first , $text]
+    if {$comma > 0} {
+      set text [string range $text 0 $comma-1]
+    }
+    $menu add command -label $text -command [list ::recentFiles::LoadGameHistoryEntry $entry]
+  }
+}
+
+proc ::recentFiles::AddCurrentGame {} {
+  global recentFiles
+
+  if {! [sc_base inUse] || [sc_base current] == 9} { return }
+  set entry [::recentFiles::NewGameHistoryEntry]
+  lset entry 4 1
+  set i [lsearch $recentFiles(gamehistoryData) $entry]
+  if {$i > -1} {
+    set recentFiles(gamehistoryData) [lreplace $recentFiles(gamehistoryData) $i $i]
+  }
+  set recentFiles(gamehistoryData) [lrange [linsert $recentFiles(gamehistoryData) 0 $entry] 0 [expr {$recentFiles(gamehistory) - 1}]]
+  ::recentFiles::RefreshGameHistoryMenu .menu.game
+}
+
+proc ::recentFiles::NewGameHistoryEntry {} {
+  set text "[file tail [sc_base filename]]:  "
+  append text "[::utils::string::Surname [sc_game info white]] - "
+  append text "[::utils::string::Surname [sc_game info black]], "
+  append text "[sc_game info result],  [::utils::string::CityName [sc_game info site]] "
+  set round [sc_game info round]
+  if {$round != "" && $round != "?"} { append text "($round) " }
+  append text "[sc_game info year]"
+  set entry [list "g" $text]
+  sc_game pgn
+  lappend entry [sc_base filename] [sc_game number] [sc_pos pgnOffset]
+  lappend entry [sc_game info white] [sc_game info black]
+  lappend entry [sc_game info year] [sc_game info site]
+  lappend entry [sc_game info round] [sc_game info result]
+  return $entry
+}
+
+proc ::recentFiles::LoadGameHistoryEntry {entry} {
+  set fname [lindex $entry 2]
+  set gnum [lindex $entry 3]
+  set ply [lindex $entry 4]
+  set slot [sc_base slot $fname]
+  if {$slot != 0} {
+    if {[sc_base current] != $slot} {
+      sc_base switch $slot
+      ::plist::refresh
+      ::tourney::refresh
+    }
+  } else {
+    busyCursor .
+    if {[catch {set success [::file::Open $fname . 0]} result]} {
+      unbusyCursor .
+      tk_messageBox -icon warning -type ok -parent . \
+        -title Scid -message "Unable to load the database:\n$fname\n\n$result"
+      return
+    }
+    unbusyCursor .
+    if {$success == -1} { return }
+    ::plist::refresh
+    ::tourney::refresh
+    if {[string compare -nocase [string range $fname end-3 end] .pgn] == 0} {
+      ::recentFiles::add $fname
+    } else {
+      ::recentFiles::add "[file rootname $fname].si4"
+    }
+  }
+
+  set white [lindex $entry 5]
+  set black [lindex $entry 6]
+  set year [lindex $entry 7]
+  set site [lindex $entry 8]
+  set round [lindex $entry 9]
+  set result [lindex $entry 10]
+  set best [sc_game find $gnum $white $black $site $round $year $result]
+  if {[sc_game number] != $best} {
+    if {[catch {set success [::game::Load $best 0]}]} {
+      tk_messageBox -icon warning -type ok -parent . -title Scid -message "Unable to load game number: $best"
+      return
+    }
+    if {$success == -1} { return }
+    sc_move pgn $ply
+    flipBoardForPlayerNames
+    set ::glstart $best
+    set ::glistStart([sc_base current]) $best
+  } else {
+    sc_move pgn $ply
+    set ::glstart $best
+    set ::glistStart([sc_base current]) $best
+    refreshWindows
+  }
+  refreshSearchDBs
+  ::recentFiles::AddCurrentGame
+  updateBoard -pgn -switch
+}
+
 ### Configure the number of recent files to display in a few history menus
 
 proc ::recentFiles::configure {} {
@@ -208,7 +315,7 @@ proc ::recentFiles::configure {} {
     destroy .recentFilesDlg
     ::recentFiles::save
     updateMenuStates
-    ::bookmarks::RefreshMenuGame .menu.game
+    ::recentFiles::RefreshGameHistoryMenu .menu.game
   }
 
   dialogbutton $w.b.cancel -text $::tr(Cancel) -command "destroy $w"

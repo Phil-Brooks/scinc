@@ -92,23 +92,9 @@ $m add command -label FileOpen -acc "control-o" -command ::file::Open
 bind .main <Control-o> ::file::Open
 set helpMessage($m,[incr menuindex]) FileOpen
 
-$m add command -label FileSavePgn  -command {::pgn::savePgn .}
-set helpMessage($m,[incr menuindex]) FileSavePgn
-
 $m add command -label FileClose -acc "control-w" -command ::file::Close
 bind .main <Control-w> ::file::Close
 set helpMessage($m,[incr menuindex]) FileClose
-
-$m add command -label FileReadOnly -command makeBaseReadOnly
-set helpMessage($m,[incr menuindex]) FileReadOnly
-
-$m add command -label FileFinder -acc "control-/" -command ::file::finder::Open
-bind .main <Control-slash> ::file::finder::Open
-set helpMessage($m,[incr menuindex]) FileFinder
-
-$m add cascade -label FileBookmarks -menu $m.bookmarks
-set helpMessage($m,[incr menuindex]) FileBookmarks
-menu $m.bookmarks
 
 $m add separator
 incr menuindex
@@ -1027,16 +1013,13 @@ $m add command -label OptionsSave -command {
     ::sergame::winc ::sergame::wtime ::sergame::binc ::sergame::btime
     ::sergame::timeMode ::sergame::movetime ::sergame::current ::sergame::chosenOpening ::sergame::isOpening
     ::commenteditor::showBoard ::commenteditor::State(markColor) ::commenteditor::State(markType) boardfile_lite boardfile_dark
-    ::file::finder::data(dir) ::file::finder::data(sort)
-    ::file::finder::data(Scid) ::file::finder::data(PGN)
-    ::file::finder::data(EPD) ::file::finder::data(Old)
     FilterMaxMoves FilterMinMoves FilterStepMoves FilterMaxElo FilterMinElo FilterStepElo
     FilterMaxYear FilterMinYear FilterStepYear FilterGuessELO lookTheme autoResizeBoard
     comp(timecontrol) comp(seconds) comp(base) comp(incr) comp(timeout) comp(name) comp(usebook) comp(book)
     comp(rounds) comp(showclock) comp(debug) comp(animate) comp(type) comp(ponder) comp(scoreType)
     ::tools::graphs::filter::type  ::tools::graphs::absfilter::type ::tools::graphs::showpoints ::tools::graphs::spelling
     ::tools::graphs::showbar ::tools::graphs::showline ::tools::graphs::type ::tools::graphs::rating::elo ::tools::graphs::rating::year
-    maintFlag useGraphFigurine photosMinimized bookmarks(gamehistory) playerInfoHistory defaultDBs tbOnline
+    maintFlag useGraphFigurine photosMinimized recentFiles(gamehistoryData) playerInfoHistory defaultDBs tbOnline
     glistSize glexport glistColOrder glistColWidth glistColAnchor addRatings(overwrite) addRatings(filter)
     ::board::arrowWidth ::board::arrowLength ::board::enableMPVTls ::engineArrowMode ::engineArrowLabels ::engineArrowThick
     blistColOrder blistColWidth blistColAnchor macWheelMouse epdAnnotateMode epdDelay evalTime evalScale evalUseLog evalTicks
@@ -1646,7 +1629,6 @@ menu $m -tearoff 1
 $m add checkbutton -label HelpTip -variable startup(tip)
 $m add checkbutton -label HelpStartup -variable ::splash::keepopen
 $m add checkbutton -label WindowsCross -variable startup(crosstable)
-$m add checkbutton -label FileFinder -variable startup(finder)
 $m add checkbutton -label WindowsGList -variable startup(gamelist)
 $m add checkbutton -label WindowsPGN -variable startup(pgn)
 $m add checkbutton -label WindowsStats -variable startup(stats)
@@ -1734,14 +1716,12 @@ proc updateMenuStates {} {
     $m.tools.utils entryconfig [tr ToolsMaintName$i] -state disabled
   }
 
-  $m.file entryconfig [tr FileReadOnly] -state disabled
-
   # Recent Tree list (open base as Tree)
   ::recentFiles::treeshow .menu.file.recenttrees
 
   # Remove and reinsert the Recent files list and Exit command
   $m.file add separator
-  set idx 12
+  set idx 8
   $m.file delete $idx end
   if {[::recentFiles::show $m.file] > 0} {
     $m.file add separator
@@ -1763,7 +1743,6 @@ proc updateMenuStates {} {
         $m.tools.utils entryconfig [tr ToolsMaintName$i] -state normal
       }
 
-      $m.file entryconfig [tr FileReadOnly] -state normal
       $m.game entryconfig [tr GameInfo] -state normal
     } else {
       $m.game entryconfig [tr GameInfo] -state disabled
@@ -1840,7 +1819,7 @@ proc updateMenuStates {} {
   $m.tools.utils entryconfig [tr ToolsMaintCompact] -state $state
 
   ::search::Config
-  ::bookmarks::Refresh
+  ::recentFiles::RefreshGameHistoryMenu .menu.game
 }
 
 
@@ -1890,7 +1869,7 @@ proc setLanguageMenus {{lang ""}} {
     configMenuText .menu.cloud [tr CloudMenu$tag $oldLang] CloudMenu$tag $lang
   }
 
-  foreach tag {New Open SavePgn OpenBaseAsTree OpenRecentBaseAsTree Close Finder Bookmarks ReadOnly Switch Exit} {
+  foreach tag {New Open OpenBaseAsTree OpenRecentBaseAsTree Close Switch Exit} {
     configMenuText .menu.file [tr File$tag $oldLang] File$tag $lang
   }
 
@@ -2000,7 +1979,7 @@ proc setLanguageMenus {{lang ""}} {
   foreach tag { Color Width Display } {
     configMenuText .menu.options.entry.highlightlastmove [tr OptionsMovesHighlightLastMove$tag $oldLang] OptionsMovesHighlightLastMove$tag $lang
   }
-  foreach tag {HelpTip HelpStartup WindowsPGN WindowsTree FileFinder \
+  foreach tag {HelpTip HelpStartup WindowsPGN WindowsTree \
         WindowsCross WindowsGList WindowsStats WindowsBook} {
     configMenuText .menu.options.startup [tr $tag $oldLang] $tag $lang
   }

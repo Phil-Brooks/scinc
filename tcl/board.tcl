@@ -532,13 +532,6 @@ R0lGODlhEAAQAIABAIsAAP///yH5BAEKAAEALAAAAAAQABAAAAIljI9pAIq8
 oGMt1icPxZdbZ21gOGriSJ2KqJpd2wZn/MndepdGAQA7
 }
 
-image create photo tb_finder -data {
-R0lGODlhEQARAMIFAAAAAKmpqb6+vrDE3tnZ2f///////////yH5BAEKAAcA
-LAAAAAARABEAAANSeLrcDTBG4Q4oOF9AX9YY4FxfITFR+UUKxwlwLJiBKEmC
-FNSWag7AAYB3keUGmCCnZwQgg0JFriBzQqMtasz6xB6mux1XGEDdbjVRpcJa
-NwiQBAA7
-}
-
 image create photo tb_bkm -data {
 R0lGODlhEAARAMIFAAAAAIsAAHiJoKmpqbDE3v///////////yH5BAEKAAcA
 LAAAAAAQABEAAANOeLrcHtA1AGCgGDBQiu0gMCiZlRUiSazWSnDpAbjtCo8y
@@ -745,7 +738,7 @@ EA8wLA4JKjAXHlMUH1iDYWKxsly0tbC4trpVYLxRUEEAOw==
 } ; # initToolbarIcons
 
 # Should match above tb_
-set toolbarButtons {new open save close finder bkm newgame copy paste gprev gnext gfirst glast rfilter hsearch bsearch msearch ginfo glist pgn comment maint eco tree book crosst tmt engine}
+set toolbarButtons {new open save close newgame copy paste gprev gnext gfirst glast rfilter hsearch bsearch msearch ginfo glist pgn comment maint eco tree book crosst tmt engine}
 
 initToolbarIcons
 
@@ -823,10 +816,6 @@ bind $tb.save <Button-3> {
 }
 
 button $tb.close -image tb_close -command ::file::Close
-button $tb.finder -image tb_finder -command ::file::finder::Open
-menubutton $tb.bkm -image tb_bkm -menu $tb.bkm.menu
-menu $tb.bkm.menu
-bind $tb.bkm <ButtonPress-1> "+$tb.bkm configure -relief flat"
 
 frame  $tb.space1  -width 12
 button $tb.newgame -image tb_newgame -command ::game::Clear
@@ -857,8 +846,8 @@ button $tb.engine  -image tb_engine  -command {makeAnalysisWin -1}
 
 # Set toolbar help status messages:
 foreach {b m} {
-  new FileNew open FileOpen finder FileFinder
-  save GameReplace close FileClose bkm FileBookmarks
+  new FileNew open FileOpen
+  save GameReplace close FileClose
   gfirst GameFirst gprev GamePrev gnext GameNext glast GameLast
   newgame GameNew copy EditCopy paste EditPaste
   hsearch SearchHeader bsearch SearchCurrent msearch SearchMaterial rfilter SearchReset
@@ -913,7 +902,7 @@ proc configToolbar {} {
   set pack_options {-side left -ipadx 1 -padx 3 -ipady 1}
 
   pack [frame $w.f1] -side top -fill x
-  foreach i {new open save close finder bkm} {
+  foreach i {new open save close} {
     eval checkbutton $w.f1.$i -image tb_$i -variable toolbar_temp($i) $button_options
     eval pack $w.f1.$i $pack_options
     bindToolbarRadio f1 $i
@@ -1002,7 +991,7 @@ proc redrawToolbar {} {
   global toolbar
   foreach i [winfo children .main.tb] { pack forget $i }
   set seen 0
-  foreach i {new open save close finder bkm} {
+  foreach i {new open save close} {
     if {$toolbar($i)} {
       set seen 1
       pack .main.tb.$i -side left -pady 1 -padx 0 -ipadx 0 -pady 0 -ipady 0

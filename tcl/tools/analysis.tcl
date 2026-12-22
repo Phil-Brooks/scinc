@@ -404,9 +404,8 @@ proc ::enginelist::choose {} {
     ::enginelist::edit [lindex [.enginelist.list.list curselection] 0] copy
   }
 
-  # arrow images defined in bookmark.tcl
-  button $w.buttons.up   -image bookmark_up   -command {::enginelist::move -1}
-  button $w.buttons.down -image bookmark_down -command {::enginelist::move 1}
+  button $w.buttons.up   -image arrow_up   -command {::enginelist::move -1}
+  button $w.buttons.down -image arrow_down -command {::enginelist::move 1}
   button $w.buttons.uci  -image uci           -command {
     ::uci::uciConfigN [lindex [.enginelist.list.list curselection] 0] .enginelist
   }

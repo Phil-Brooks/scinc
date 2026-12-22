@@ -158,8 +158,8 @@ databases.</i></p>
 
 <h3>Editing Games</h3>
 
-<p>Changes made to a single game PGN file may be saved back to PGN via <run
-::pgn::savePgn .><green>File--<gt>Save PGN</green></run>. 
+<p>Changes made to a single-game PGN file can be saved from the PGN window using its
+<b>Save Game as</b> command.
 
 But If you wish to change a file with multiple games, it must first be
 converted to a <a Scid>Scid Database</a>. The easiest way to do this is by
@@ -201,7 +201,6 @@ set helpText(Scid) {<h1>Databases and General Use</h1>
   <li><a Cloud><b>Cloud Database</b> Window</a></li>
   <li><a Comment><b>Comment Editor</b></a></li>
   <li><a Crosstable>The <b>Crosstable</b></a></li>
-  <li><a Finder>The <b>File Finder</b></a></li>
   <li><a GameList><b>Game List</b> Window</a></li>
   <li><a PGN><b>PGN (Moves)</b> Window</a></li>
   <li><a PList><b>Player Finder</b> Window</a></li>
@@ -214,7 +213,6 @@ set helpText(Scid) {<h1>Databases and General Use</h1>
   <h4>Other Utilities and Information</h4>
   <ul>
   <li><a Analysis Annotating>Annotating games</a> automatically</li>
-  <li><a Bookmarks><b>Bookmarks</b></a></li>
   <li><a CalVar><b>Calculation of Variations</b> training</a></li>
   <li><a Cmdline><b>Command-line</b> options</a></li>
   <li><a Compact><b>Compacting</b> a database</a></li>
@@ -258,7 +256,6 @@ append helpText(Index) {
 
   <h3><name B>B</name></h3>
   <ul>
-  <li><a Finder>Backups</a></li>
   <li><a Tree Best>Best games</a> window</li>
   <li><a MainWindow>Board setup</a></li>
   <li><a Board>Board textures and pieces</a></li>
@@ -266,7 +263,6 @@ append helpText(Index) {
   <li><a Book>Book</a> window</li>
   <li><a BookTuning>Book tuning</a></li>
   <li>Making <a Book Polyglot>Polyglot Books</a></li>
-  <li><a Bookmarks>Bookmarks</a></li>
   <li><a GameList Browsing>Browsing games</a></li>
   <li><a MainWindow>Button Bar</a></li>
   </ul>
@@ -341,14 +337,12 @@ append helpText(Index) {
   <li><a Cmdline>Fast mode</a>
   <li>EPD and <a Export EPD>FEN</a> exports</li>
   <li><a FICS>FICS</a> (Free Internet Chess Server)</li>
-  <li><a Finder>File Finder</a></li>
   <li><a Formats>File formats</a></li>
   <li><a Menus File>File menu</a></li>
   <li><a Filter>Filter</a></li>
   <li><a Export>Filter, exporting</a></li>
   <li><a Graphs Filter>Filter graph</a></li>
   <li><a FindBestMove>Find Best Move</a> training</li>
-  <li><a Finder>Finder</a></li>
   <li><a Flags>Flags</a></li>
   <li><a Options Fonts>Fonts</a></li>
   </ul>
@@ -670,11 +664,7 @@ append helpText(Menus) {
   <ul>
   <li><b>New</b>  Creates a new empty Scid database.</li>
   <li><b>Open</b>  Opens an existing database/file.</li>
-  <li><b>Save Pgn</b>  Save this game as a PGN file.</li>
   <li><b>Close</b>  Closes the current database/file.</li>
-  <li><b>Read-Only</b>  Makes the current database read-only.</li>
-  <li><b>Finder</b>  Opens the <a Finder>File Finder</a>.</li>
-  <li><b>Bookmarks</b>  Show and edit <a Bookmarks>Bookmarks</a>.</li>
   <br>
   <li><b>Switch to Base</b>  Switch between the nine available databases (including the <a Clipbase>Clipbase</a>).</li>
   <li><b>Open Base as Tree</b></li>
@@ -1390,7 +1380,7 @@ set helpText(Comment) {<h1>The Comment Editor</h1>
   <p>
   The <run ::commenteditor::Open><green>Comment Editor</green></run> lets you add
   comments and <a NAGs>annotations</a>, and also includes a small board for drawing arrows (etc).
-  <i>These three sections can be shown/hidden by pressing the <img bookmark_down> button, though if sections are missing, try resizing the window. If the comment window is not receiving focus, click on the upper left corner.</i></p>
+  <i>These three sections can be shown/hidden by pressing the <img arrow_down> button, though if sections are missing, try resizing the window. If the comment window is not receiving focus, click on the upper left corner.</i></p>
 
   <h3>Comments</h3>
   <p>
@@ -1432,7 +1422,7 @@ set helpText(Comment) {<h1>The Comment Editor</h1>
   <p>
   In addition to text comments, Scid can also draw colour symbols and arrows on the board.
   These can be drawn straight onto the main board, or more detailed drawings can be made 
-  in the Comment Editor by pressing <img bookmark_down> to show/hide a small board and diagrams.
+  in the Comment Editor by pressing <img arrow_down> to show/hide a small board and diagrams.
   </p>
 
   <h4>Drawing Arrows</h4>
@@ -1519,7 +1509,7 @@ set helpText(Switcher) {<h1>The Database Switcher</h1>
   gives visual feedback on open databases. 
   The name, <a Filter>filter</a> state, and icon
   of each database is displayed, and the active database is highlighted
-  with a coloured background. At the left most is a <a Bookmarks>bookmark</a> button.
+  with a coloured background.
   </p>
   <p>
   Right-clicking a database produces a popup menu. From this, one can perform <a Filter>filter</a> ops, mark base as Read-Only or
@@ -1540,54 +1530,6 @@ set helpText(Switcher) {<h1>The Database Switcher</h1>
   <p><footer>Updated: Scid vs. PC 4.16, January 2016</footer></p>
 }
 
-
-set helpTitle(Finder) "File Finder Window"
-set helpText(Finder) {<h1>File Finder Window</h1>
-  <p>
-  With the <run ::file::finder::Open><green>File--<gt>Finder</green></run>
-  you can browse the filesystem for Scid files, perform backups and other file
-operations.
-  </p>
-
-  <p>
-  Double clicking a file will open it, while right-click will
-  show a context menu from which you can perform
-  various file operations:
-
-  <ul>
-  <li><term>Open</term>	Open the file.
-  <li><term>Backup</term>	Makes a copy of the file with the current date and time appended to its name.</li>
-  <li><term>Copy</term>	Copy the selected database to a new location.</li>
-  <li><term>Move</term>	Move the selected database to a new location.</li>
-  <li><term>Rename</term>	Rename the selected database.</li>
-  <li><term>Delete</term>	Delete the selected database.</li>
-   </ul>
-  <p>
-   These functions are especially useful for si4 databases, which consist of three files.
-  </p>
-
-  <h3>Look in Subdirectories</h3>
-  <p>
-  This checkbox makes Scid recursively examine subdirectories for compatible
-  files.  This, however, can take a long time, so you may not
-  want to do it for large directory trees.  The process can be
-  interrupted by pressing the <b>Stop</b> button.
-  </p>
-
-  <h3>Games Field</h3>
-  <p>
-  The meaning of this field depends on the file type.
-  For Databases and PGN files, it is the number of games, and for EPD files the number of
-  positions.
-  </p>
-  <p>
-  For all file types except Scid Databases, the games field is only
-  an estimate (represented by '~'), read from the first 64 Kilobytes.
-  </p>
-
-
-  <p><footer>Updated: Scid vs. PC 4.8, April 2012</footer></p>
-}
 
 set helpTitle(Tmt) "Tournament Finder window"
 set helpText(Tmt) {<h1>The Tournament Finder window</h1>
@@ -1673,9 +1615,8 @@ is done from the Maintenance window.</i></p>
 
 <h3>Buttons</h3>
 <ul>
-<li><img tb_save> - replace current game</li>
-<li><img tb_bkm> - show bookmarks</li>
-<li><img tb_gfirst> - load first filter game</li>
+ <li><img tb_save> - replace current game</li>
+ <li><img tb_gfirst> - load first filter game</li>
 <li><img tb_gprev> - load previous filter game</li>
 <li><img tb_gnext> - load next filter game</li>
 <li><img tb_glast> - load last filter game</li>
@@ -2360,7 +2301,6 @@ set helpText(TreeMasks) {<h1>Tree Masks</h1>
      <li> <img ::rep::_tb_include> Include line in repertoire</li>
      <li> <img ::rep::_tb_exclude> Exclude line from repertoire</li>
      <li> <img ::tree::mask::imageMainLine> Main Line</li>
-     <li> <img tb_bkm> Bookmark</li>
      <li> <img ::tree::mask::imageWhite> White</li>
      <li> <img ::tree::mask::imageBlack> Black</li>
      <li> <img tb_new> New line</li>
@@ -3830,50 +3770,6 @@ The <b>Shredder</b> and <b>K4it Nalimov</b> tablebases gives the true value of a
   <p><footer>Updated: Scid vs. PC 4.23, Oct 2021</footer></p>
 }
 
-set helpTitle(Bookmarks) "Bookmarks"
-set helpText(Bookmarks) {<h1>Bookmarks</h1>
-  <p>
-  Scid allows you to bookmark important games for easy
-  future reference. The bookmarks menu is found in
-  <green>File-<gt>Bookmarks</green>, or from the toolbar bookmark icon.
-  </p>
-  <p>
-  When you open a bookmark Scid will automatically
-  load the appropriate database, game and position.
-  But if the database has been sorted or compacted, the bookmark
-  details may be out of date. In this case Scid will search 
-  for the best matching game (comparing player names, site, etc),
-  but it is possible that a different game will match the criteria,
-  and be incorrectly loaded.</p>
-  <p><i>
-  It is a good idea to re-bookmark a game if you edit its Players, Site, Result, Round or Year.
-  </i></p>
-  <p><i>
-  Games in a PGN file or the Clipbase cannot be bookmarked.
-  </i></p>
-
-  <h3>Editing and Arranging Bookmarks</h3>
-  <p>
-  With the bookmark editor you can change the label for
-  each bookmark, and add folders for better organization.
-  Double clicking entries will load the game, and the 'Delete', 'Control+Up' and 'Control+Down' keys
-  can be used to delete a bookmark, or reorder it in the list.
-  </p>
-
-  <h3>Hints</h3>
-  <p>
-  You can use bookmarks for fast access to common databases
-  by bookmarking a game from each database. 
-  </p>
-  <p>
-  The bookmark editor contains a checkbox for controlling the display of
-  folders. They can be shown as submenus (useful when there are
-  many games), or as a single list.
-  </p>
-
-  <p><footer>Updated: Scid vs. PC 4.10, July 2013</footer></p>
-}
-
 set helpTitle(Cmdline) "Command Line Options"
 set helpText(Cmdline) {<h1>Command Line Options</h1>
   <p>
@@ -4010,7 +3906,7 @@ set helpText(Options) {<h1>Options and Preferences</h1>
   The colours and themes for the Main Board are set in the <run ::chooseBoardColors><green>Options-<gt>Chessboard</green></run>,
   but a few other colour settings are available in <b>Options-<gt>Colours</b>.
 </p><p>
-  The <b>Rows</b> colour is for the highlighted row in the Tree, Books, Finder, PlayerFinder and TournamentFinder windows.
+  The <b>Rows</b> colour is for the highlighted row in the Tree, Books, PlayerFinder and TournamentFinder windows.
   The Board arrows and drawables' colours are set in the <a Comment Diagrams>Comment Editor</a>.
   </p>
   <p> The <b>Highlight</b> colour is for a few Name, Game and PGN window mouse-over highlights.
@@ -4341,7 +4237,7 @@ set helpText(ECO) {<h1>ECO Codes</h1>
   and illustrates at a glance an openings characteristics - whether
   draws are common or White or Black is winning.
   </p>
-  To go to a deeper ECO level click on a bar in the graph. To go higher press the <button bookmark_up> button.
+  To go to a deeper ECO level click on a bar in the graph. To go higher press the <button arrow_up> button.
   You can also browse ECO codes and Opening names by typing them into the bottom entry box and pressing 'Enter'.
   </p>
   <p>
@@ -7534,7 +7430,6 @@ The window manager may interfere with some shortcuts.
 <li></li>
 <li><b>control-o</b> - Open database</li>
 <li><b>control-w</b> - Close database</li>
-<li><b>control-/</b> - Finder</li>
 <li></li>
 <li><b>control-1</b> - Switch to first open base</li>
 <li><b>control-2</b> - Switch to second open base</li>
@@ -7598,7 +7493,6 @@ The window manager may interfere with some shortcuts.
 <li><b>control-X</b> - Crosstable</li>
 <li></li>
 
-<li><b>control-/</b> - Finder</li>
 <li><b>control-?</b> - Load random game</li>
 <li><b>control-space</b> - Toggle trial mode</li>
 <li><b>control-delete</b> - Delete current game</li>

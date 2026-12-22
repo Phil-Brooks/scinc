@@ -1769,7 +1769,8 @@ namespace eval ::tree::mask {
   set displayMask_showComment 1
 
   ### These image names are stored in mask files (stm), so we must handle image creation (elsewhere)
-  # incase of SCID generated masks, and tb_help_small was previously tb_help (which image we still have somewhere)
+  # Keep the legacy Bookmark image mapping to render previously saved masks.
+  # tb_help_small was previously tb_help (which image we still have somewhere)
   array set marker2image {
     Include	::rep::_tb_include
     Exclude	::rep::_tb_exclude
@@ -2000,7 +2001,7 @@ proc ::tree::mask::contextMenu {control win move x y xc yc} {
   foreach j { 0 1 } {
     menu $mctxt.image$j
     $mctxt add cascade -label "[tr Marker] [expr $j +1]" -menu $mctxt.image$j
-    foreach e { Include Exclude MainLine Bookmark White Black NewLine ToBeVerified ToTrain Dubious ToRemove } {
+    foreach e { Include Exclude MainLine White Black NewLine ToBeVerified ToTrain Dubious ToRemove } {
       set i  $::tree::mask::marker2image($e)
 
       $mctxt.image$j add command -label [ tr $e ] -image $i -compound left -command [list ::tree::mask::op setImage 1 $move $i $j]
@@ -2742,7 +2743,7 @@ proc ::tree::mask::searchMask {baseNumber} {
     menu $w.f1.menum$j
     ttk::menubutton $w.f1.m$j -image $::tree::mask::marker2image(Include) -menu $w.f1.menum$j
     set ::tree::mask::searchMask_m$j $::tree::mask::marker2image(Include)
-    foreach e { Include Exclude MainLine Bookmark White Black NewLine ToBeVerified ToTrain Dubious ToRemove } {
+    foreach e { Include Exclude MainLine White Black NewLine ToBeVerified ToTrain Dubious ToRemove } {
       set i $::tree::mask::marker2image($e)
       $w.f1.menum$j add command -label [ tr $e ] -image $i -compound left -command "
          set ::tree::mask::searchMask_m$j $i

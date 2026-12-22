@@ -12,6 +12,18 @@
 
 set boardStyles {}
 
+image create photo arrow_up -data {
+R0lGODdhGAAYAMIAALu7uwAAAMzM/5mZ/2ZmzP///zMzZgAAACwAAAAAGAAYAAADRgi63P4w
+ykmrvTirEPQKwtBpYChmpUmMVVAI5kCsbfGqMy25dpzPLAfvNij+gBCDUokjLJUUQ9OAkRpn
+1Mvz6el6v+AwOAEAOw==
+}
+
+image create photo arrow_down -data {
+R0lGODdhGAAYAMIAALu7uzMzZv///8zM/5mZ/2ZmzAAAAAAAACwAAAAAGAAYAAADSQi63P4w
+ykmrvRiHzbcWw0AQRfCFY0l1ATiSLGQINCiSRZ4b0UyjOB1PMgvddIXhxABEKinM1C5jkD4v
+1WSGYbhuv+CweExeJAAAOw==
+}
+
 # Size 20 is only used in Material search window, not for boards.
 # It has two special extra images, wm20 and bm20, which contain a
 # bishop and knight, for indicating a minor piece.

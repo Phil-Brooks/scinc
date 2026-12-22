@@ -1480,7 +1480,7 @@ proc gsave { gnum } {
     } else {
       if {$gnum == 0} {
 	# add new game to history
-	::bookmarks::AddCurrentGame
+	::recentFiles::AddCurrentGame
       }
     }
   }
@@ -1689,7 +1689,6 @@ bindWheeltoFont .splash.t
 proc standardShortcuts {w} {
   bind $w <Control-o> ::file::Open
   bind $w <Control-w> ::file::Close
-  bind $w <Control-slash> ::file::finder::Open
   bind $w <Control-m> ::maint::Open
   bind $w <Control-q> ::file::Exit
   bind $w <Control-g> ::game::GotoMoveNumber
@@ -2395,7 +2394,6 @@ if { $::docking::USE_DOCKING } {
   set startup_windows {
     stats      ::windows::stats::Open
     crosstable ::crosstab::Open
-    finder     ::file::finder::Open
     book       ::book::Open
     fics       ::fics::config
     tip		::tip::show
@@ -2408,7 +2406,6 @@ if { $::docking::USE_DOCKING } {
     tree       ::tree::Open
     stats      ::windows::stats::Open
     crosstable ::crosstab::Open
-    finder     ::file::finder::Open
     book       ::book::Open
     tip		::tip::show
   }

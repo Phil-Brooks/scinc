@@ -53,7 +53,7 @@ proc ::windows::eco::Refresh {{code "x"}} {
       }
     }
 
-    button $w.b.up -image bookmark_up -command { ::windows::eco::Up }
+    button $w.b.up -image arrow_up -command { ::windows::eco::Up }
     dialogbutton $w.b.refresh -textvar ::tr(Update) -command "::windows::eco::Refresh"
     dialogbutton $w.b.help -textvar ::tr(Help) -command {helpWindow ECO Browser}
     dialogbutton $w.b.close -textvar ::tr(Close) -command "destroy $w"

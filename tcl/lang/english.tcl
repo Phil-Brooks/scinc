@@ -38,21 +38,8 @@ menuText E File "File" 0
 menuText E FileNew "New" 0 {Create a new Scid database}
 menuText E FileOpen "Open" 0 {Open an existing Scid database}
 menuText E FileClose "Close" 0 {Close the active Scid database}
-menuText E FileFinder "Finder" 0 {Open the File Finder window}
-menuText E FileSavePgn "Save PGN" 0 {Save this game to file}
 menuText E FileOpenBaseAsTree "Open Base as Tree" 13   {Open a base and use it in Tree window}
 menuText E FileOpenRecentBaseAsTree "Open Recent as Tree" 0   {Open a recent base and use it in Tree window}
-menuText E FileBookmarks "Bookmarks" 0 {Bookmarks menu}
-menuText E FileBookmarksAdd "Add Bookmark" 0 \
-  {Bookmark the current database game and position}
-menuText E FileBookmarksFile "File Bookmark" 0 \
-  {File a bookmark for the current game and position}
-menuText E FileBookmarksEdit "Edit Bookmarks" 0 \
-  {Edit the bookmarks menus}
-menuText E FileBookmarksList "Display Folders as Single List" 0 \
-  {Display bookmark folders as a single list, not submenus}
-menuText E FileBookmarksSub "Display Folders as Submenus" 0 \
-  {Display bookmark folders as submenus, not a single list}
 
 menuText E FileReadOnly "Read-Only" 0 \
   {Treat the current database as read-only, preventing changes}
@@ -621,7 +608,6 @@ translate E Marker {Marker}
 translate E Include {Include}
 translate E Exclude {Exclude}
 translate E MainLine {Main line}
-translate E Bookmark {Bookmark}
 translate E NewLine {New line}
 translate E ToBeVerified {To be verified}
 translate E ToTrain {To train}
@@ -641,36 +627,8 @@ translate E OpenAMaskFileFirst {Open a mask file first}
 translate E positions {positions}
 translate E Moves {Moves}
 
-# Finder window:
-menuText E FinderFile "Finder" 0
-menuText E FinderFileSubdirs "Look in Subdirectories" 0
-menuText E FinderFileClose "Close" 0
-menuText E FinderSort "Sort By" 0
-menuText E FinderSortType "Type" 0
-menuText E FinderSortSize "Games" 0
-menuText E FinderSortMod "Modified" 0
-menuText E FinderSortName "Name" 0
-menuText E FinderSortPath "Path" 0
-menuText E FinderTypes "Types" 0
-menuText E FinderTypesScid "Scid Databases" 0
-menuText E FinderTypesOld "Old-Format Scid Databases" 0
-menuText E FinderTypesPGN "PGN Files" 0
-menuText E FinderTypesEPD "EPD Files" 0
-menuText E FinderHelp "Help" 0
-menuText E FinderHelpFinder "Finder Help" 0
-menuText E FinderHelpIndex "Index" 0
-translate E FileFinder {File Finder}
-translate E FinderDir {Directory}
-translate E FinderDirs {Directories}
-translate E FinderFiles {Files}
-translate E FinderUpDir {up}
-translate E FinderCtxOpen {Open}
-translate E FinderCtxBackup {Backup}
+# Shared copy label used by other dialogs.
 translate E FinderCtxCopy {Copy}
-translate E FinderCtxMove {Move}
-translate E FinderCtxDelete {Delete}
-translate E FinderCtxRename {Rename}
-translate E FinderDirOpen {Open Directory}
 
 # Player finder:
 menuText E PListFile "Player Finder" 0
@@ -1044,9 +1002,6 @@ translate E AllocRatingDescription "Add Player Elo Ratings to relevant games, us
 translate E RatingOverride "Overwrite existing ratings?"
 translate E AddRatings "Add ratings to"
 translate E AddedRatings {Scid added $r Elo ratings in $g games.}
-
-#Bookmark editor
-translate E NewSubmenu "Add Menu"
 
 # Comment editor:
 translate E AnnotationSymbols  {Annotations}
@@ -1992,8 +1947,6 @@ translate E TextAtStart {Text at start of %s file}
 translate E TextAtEnd {Text at end of %s file}
 # tcl/file.tcl
 translate E OpeningReadOnly {Opening %s read-only\n}
-# tcl/file/bookmark.tcl
-translate E NestFolders {Nest Folders}
 # tcl/file/epd.tcl
 translate E EPDFile {EPD file: %s}
 translate E EPDFileHasBeen {This EPD file has been altered.\nDo you wish to save it?}
@@ -2002,9 +1955,6 @@ translate E AnalyzingWithSecsMove {Analyzing with %s (%s secs/move)}
 translate E StripEPDOpcode {Strip EPD Opcode}
 translate E EPDOpcodeRemovedFrom {EPD opcode to be removed from %s}
 translate E StripEPDField {Strip EPD field}
-# tcl/file/finder.tcl
-translate E ScidRename {Scid: Rename}
-translate E NewName {New name}
 # tcl/file/maint.tcl
 translate E AllocateRatings {Allocate Ratings}
 translate E StrippingCannotUndone {Stripping %s cannot be undone.}

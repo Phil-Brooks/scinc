@@ -207,7 +207,7 @@ proc ::game::LoadNumber {} {
     flipBoardForPlayerNames
     updateBoard -pgn
     refreshWindows
-    ::bookmarks::AddCurrentGame
+    ::recentFiles::AddCurrentGame
   }
   dialogbutton $b.cancel -text $::tr(Cancel) -command {
     destroy .glnumDialog
@@ -256,12 +256,11 @@ proc ::game::Load { selection {update 1} {raise 1}} {
       ![winfo exists .twinchecker] && \
       ![winfo exists .sb] && \
       ![winfo exists .sh] && \
-      ![winfo exists .bmedit] && \
       ![winfo exists .sm] } {
     raiseWin .
   }
   refreshWindows
-  ::bookmarks::AddCurrentGame
+  ::recentFiles::AddCurrentGame
 }
 
 ### Replaces numerous 'sc_game save [sc_game number]' around the place.
@@ -272,7 +271,7 @@ proc ::game::Save {} {
     sc_game save $n
     if {$n == 0} {
       # add new game to history
-      ::bookmarks::AddCurrentGame
+      ::recentFiles::AddCurrentGame
       updateMenuStates
     }
 }

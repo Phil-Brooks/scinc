@@ -397,7 +397,7 @@ namespace eval fics {
       break
     "
     button $w.command.next -textvar tr(Next) -font font_Small -command {::fics::writechan next echo}
-    button $w.command.hide -image bookmark_down -command ::fics::togglebuttons
+    button $w.command.hide -image arrow_down -command ::fics::togglebuttons
 
     bind $w <Control-p> ::pgn::Open
     bind $w <Prior> "$w.console.text yview scroll -1 page"
@@ -2861,10 +2861,10 @@ set seek 0"
     set ::fics::show_buttons [expr {1 - $::fics::show_buttons}]
     if {$::fics::show_buttons} {
       pack $w.bottom  -side bottom -before $w.command
-      $w.command.hide configure -image bookmark_down
+      $w.command.hide configure -image arrow_down
     } else {
       pack forget $w.bottom
-      $w.command.hide configure -image bookmark_up
+      $w.command.hide configure -image arrow_up
     }
   }
 

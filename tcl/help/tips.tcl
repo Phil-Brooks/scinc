@@ -103,7 +103,7 @@ set tips(E) {
     sorting the whole base.
   }
   {
-    Single-game PGN files can be saved via <b>File--<gt>Save PGN</b>.
+    A single game can be saved as PGN from the PGN window using <b>Save Game as</b>.
     But larger PGN files are always opened read-only.
     <br><br>
     For more information, see <a BrowsingPGN>PGN and Scid</a>
@@ -203,10 +203,6 @@ set tips(E) {
     If you have an ECO classification file loaded, you can go to the
     deepest classified position in the current game with
     <b>Identify Opening</b> in the <b>Game</b> menu.
-  }
-  {
-    If you want to check the size of a file or its date of last modification
-    before opening it, open the <a Finder>File Finder</a> with <b>Control-/</b>.
   }
   {
     An <a OpReport>Opening Report</a> is great for learning more about

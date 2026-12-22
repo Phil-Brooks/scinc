@@ -181,7 +181,7 @@ proc ::commenteditor::Open {} {
   # todo: make this frame more persistant than others
   pack $w.b -side top -padx 2 -pady 3 -fill x
 
-  button $w.b.hide -image bookmark_down -command {
+  button $w.b.hide -image arrow_down -command {
     set ::commenteditor::showBoard [expr {($::commenteditor::showBoard + 1) % 3}]
     ::commenteditor::toggleBoard
   }

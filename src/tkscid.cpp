@@ -6849,10 +6849,8 @@ sc_game_crosstable (ClientData cd, Tcl_Interp * ti, int argc, const char ** argv
 // sc_game_find:
 //    Returns the game number of the game in that current database
 //    that best matches the specified number, player names, site,
-//    round, year and result.
-//    This command is used primarily to locate a bookmarked game in
-//    a database where the number may be inaccurate due to database
-//    sorting or compaction.
+//    round, year and result, such as a game-history entry whose game
+//    number may be inaccurate due to database sorting or compaction.
 int
 sc_game_find (ClientData cd, Tcl_Interp * ti, int argc, const char ** argv)
 {

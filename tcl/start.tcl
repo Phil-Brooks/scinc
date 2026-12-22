@@ -89,8 +89,7 @@ foreach ns {
   ::utils::date ::utils::font ::utils::history ::utils::pane ::utils::string
   ::utils::sound ::utils::validate ::utils::win
   ::file
-  ::file::finder ::file::maint ::maint
-  ::bookmarks
+  ::file::maint ::maint
   ::edit
   ::game
   ::gbrowser
@@ -144,13 +143,6 @@ set ::windows::gamelist::customFont 0
 set ::windows::gamelist::currColor blue2
 set ::windows::switcher::icons 1
 set ::windows::switcher::confirmCopy 1
-set ::file::finder::data(dir) $::env(HOME)
-set ::file::finder::data(sort) name
-set ::file::finder::data(recurse) 0
-set ::file::finder::data(Scid) 1
-set ::file::finder::data(PGN) 1
-set ::file::finder::data(EPD) 1
-set ::file::finder::data(Old) 1
 set ::tools::graphs::absfilter::type year
 set ::tools::graphs::filter::type year
 set ::tools::graphs::showpoints 1
@@ -196,7 +188,7 @@ set comp(book) {}
 set comp(scoreType) No ; # add engine scores as comments
 set comp(start) Normal
 set photosMinimized 0
-set bookmarks(gamehistory) {}
+set recentFiles(gamehistoryData) {}
 set playerInfoHistory {}
 set epdAnnotateMode 0
 set epdDelay 3
@@ -353,7 +345,7 @@ set oldLang X
 set bigToolbar 0
 foreach {tbicon status}  {
   new 0 open 0 save 1 close 0
-  finder 0 bkm 1 gfirst 1 gprev 1 gnext 1 glast 1
+  gfirst 1 gprev 1 gnext 1 glast 1
   newgame 0 copy 0 paste 0
   rfilter 0 bsearch 0 hsearch 0 msearch 0
   ginfo 1 glist 1 pgn 1 tmt 1 comment 0 maint 1 eco 0 tree 1 crosst 1 engine 1 book 1
@@ -609,7 +601,7 @@ set glexport $glexportDefault
 
 # Default window locations:
 foreach i {. .main .pgnWin .helpWin .crosstabWin .treeWin .commentWin .glist \
-      .playerInfoWin .baseWin .treeBest .tourney .finder \
+      .playerInfoWin .baseWin .treeBest .tourney \
       .ecograph .statsWin .glistWin .maintWin .nedit} {
   set winX($i) -1
   set winY($i) -1
@@ -754,7 +746,6 @@ set startup(pgn) 0
 set startup(switcher) 0
 set startup(tip) 0
 set startup(tree) 0
-set startup(finder) 0
 set startup(crosstable) 0
 set startup(gamelist) 0
 set startup(stats) 0
@@ -1595,7 +1586,6 @@ set scidConfigFiles(engines)     engines.dat
 set scidConfigFiles(engines.bak) engines.dat
 set scidConfigFiles(recentfiles) recent.dat
 set scidConfigFiles(history)     history.dat
-set scidConfigFiles(bookmarks)   bookmarks.dat
 set scidConfigFiles(reports)     reports.dat
 set scidConfigFiles(optrainer)   optrainer.dat
 set scidConfigFiles(tactics)     tactics.dat
@@ -1670,6 +1660,12 @@ if {[catch {source $optionsFile} ]} {
   ::splash::add "Error loading options file \"$optionsFile\"" error
 } else {
   ::splash::add "Loaded options from \"$optionsFile\"."
+}
+
+# Migrate Game History from options saved by versions that stored it with bookmarks.
+if {[info exists bookmarks(gamehistory)] && [llength $recentFiles(gamehistoryData)] == 0} {
+  set recentFiles(gamehistoryData) $bookmarks(gamehistory)
+  unset bookmarks(gamehistory)
 }
 
 # Hack to unset previous exportStartFile(Latex)
