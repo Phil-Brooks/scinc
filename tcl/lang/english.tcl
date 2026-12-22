@@ -151,11 +151,8 @@ menuText E ToolsFilterGraph "Rel. Filter Graph" 12 {Open/close the filter graph 
 menuText E ToolsAbsFilterGraph "Abs. Filter Graph" 7 {Open/close the filter graph window for absolute values}
 menuText E ToolsOpReport "Opening Report" 0 {Generate an opening report for the current position}
 menuText E ToolsTracker "Piece Tracker"  6 {Open the Piece Tracker window}
-menuText E ToolsTraining "Training"  7 {Training tools (tactics, openings,...) }
 menuText E ToolsSeriousGame "Computer - UCI Engine"  11 {Play against an UCI engine}
 menuText E ToolsTrainOpening "Opening Trainer" 0 {Rep training}
-menuText E ToolsTrainCalvar "Calculation of Variations"  0 {Stoyko Exercise}
-menuText E ToolsTrainFindBestMove "Find Best Move"  0 {Find best move}
 menuText E ToolsBookTuning "Book tuning" 0 {Book tuning}
 
 menuText E ToolsMaint "Maintenance" 0 {Scid database maintenance tools}
@@ -1597,7 +1594,6 @@ translate E MoveOutOfBook {Move out of book}
 translate E LastBookMove {Last book move}
 translate E AnnotateSeveralGames {Batch annotate}
 translate E FindOpeningErrors {Opening errors only}
-translate E MarkTacticalExercises {Mark tactical exercises}
 translate E UseBook {Use book}
 translate E MultiPV {Multiple variations}
 translate E Hash {Hash memory}
@@ -1697,8 +1693,6 @@ translate E IESending {Moves sent for}
 translate E IESynchronise {Synchronise}
 translate E IERotate  {Rotate}
 translate E IEUnableToStart {Unable to start Input Engine:}
-# Calculation of Variations
-translate E DoneWithPosition {Done with position}
 
 translate E Board {Board}
 translate E showGameInfo {Show game info}
@@ -1825,9 +1819,6 @@ translate E BoardArrows {Arrows}
 translate E BoardSequential {Sequential}
 translate E BoardPosition {Position}
 translate E EngineLogTitle {%s log}
-# tcl/tools/calvar.tcl
-translate E InitialThinkingTime {Initial thinking time}
-translate E VariationThinkingTime {Variation thinking time}
 # tcl/tools/graphs.tcl
 translate E StartYear {Start Year}
 translate E SinceS {Since %s}

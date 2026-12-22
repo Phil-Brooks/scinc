@@ -24,7 +24,6 @@ set mainEngine -1
 # Todo: these should be in analysis array
 
 set annotate(isBatch) 0
-set annotate(markExercises) 0
 set annotate(accuracyTags) 0
 set annotate(game) {}
 set isOpeningOnly 0
@@ -1086,11 +1085,7 @@ proc initAnnotation {n} {
   checkbutton $w.cbAnnotateVar -textvar tr(AnnotateVariations) -variable annotate(isVar) -anchor w
   pack $w.cbAnnotateVar -anchor w
 
-  checkbutton $w.cbMarkTactics -textvar tr(MarkTacticalExercises) -variable annotate(markExercises)
-  pack $w.cbMarkTactics -anchor w
   if {!$analysis(uci$n)} {
-    set annotate(markExercises) 0
-    $w.cbMarkTactics configure -state disabled
     $w.missedmates configure -state disabled
   }
 
@@ -1250,14 +1245,6 @@ proc okAnnotation {n} {
   set ::book::lastBook1 $::useAnalysisBookName
   set ::prevNag {}
 
-  # tactical positions is selected, must be in multipv mode
-  if {$annotate(markExercises)} {
-    if { $analysis(multiPVCount$n) < 2} {
-      set analysis(multiPVCount$n) 4
-      changePVSize $n
-    }
-  }
-
   if {$tempdelay < 0.1} { set tempdelay 0.1 }
   set autoplayDelay [expr {int($tempdelay * 1000)}]
   bind .configAnnotation <Destroy> {}
@@ -1371,97 +1358,6 @@ proc bookAnnotation { {n 1} } {
   set analysis(prevmate$n)  $analysis(scoremate$n)
   set analysis(prevmoves$n) $analysis(moves$n)
   # updateBoard -pgn
-}
-
-### Only available for UCI engines
-#
-# Add a special comment (eg "****D1 0.1->2.9  +2.85 / +0.11") to any position considered as a tactical shot
-# Used to generate exercises for "Find best move".
-# Move criteria is below, but basically they are non-obvious, unique, winning moves.
-
-proc markExercise { prevscore score } {
-  global analysis annotate informant
-
-  set n $annotate(Engine)
-
-  if {! $annotate(markExercises) || ! $analysis(uci$n)} {
-    return
-  }
-
-  # Check at which depth the tactical shot is found
-  # this assumes analysis by an UCI engine
-
-  set deltamove [expr {$score - $prevscore}]
-  # filter tactics so only those with high gains are kept
-  if { [expr abs($deltamove)] < $informant("+/-") } {
-    return
-  }
-  # dismiss games where the result is already clear (high score,and we continue in the same way)
-  if { [expr $prevscore * $score] >= 0} {
-    if { [expr abs($prevscore) ] > $informant("++-") } { return }
-    if { [expr abs($prevscore)] > $informant("+-") && [expr abs($score) ] < [expr 2 * abs($prevscore)]} { return }
-  }
-
-  # The best move is much better than others.
-  if { [llength $analysis(multiPV$n)] < 2 } {
-    puts "markExercise: error, not enough PV"
-    return
-  }
-  set sc2 [lindex [ lindex $analysis(multiPV$n) 1 ] 1]
-  if { [expr abs( $score - $sc2 )] < 1.5 } {
-    puts "markExercise: < 1.5"
-    return
-  }
-
-  # There is no other winning moves (the best move may not win, of course, but
-  # I reject exercises when there are e.g. moves leading to +9, +7 and +5 scores)
-  if { [expr $score * $sc2] > 0.0 && [expr abs($score)] > $informant("+-") && [expr abs($sc2)] > $informant("+-") } {
-    return
-  }
-
-  # The best move does not lose position.
-  if {$analysis(side$n) == {white} && $score < [expr 0.0 - $informant("+/-")] } { return }
-  if {$analysis(side$n) == {black} && $score > $informant("+/-") } { return }
-
-  # Move is not obvious: check that it is not the first move guessed at low depths
-  set pv [ lindex [ lindex $analysis(multiPV$n) 0 ] 2 ]
-  set bm0 [lindex $pv 0]
-  foreach depth {1 2 3} {
-    set res [ sc_pos analyze -time 1000 -hashkb 32 -pawnkb 1 -searchdepth $depth ]
-    set bm$depth [lindex $res 1]
-  }
-  if { $bm0 == $bm1 && $bm0 == $bm2 && $bm0 == $bm3 } {
-    puts "markExercise: obvious move"
-    return
-  }
-
-  # find what time is needed to get the solution (use internal analyze function)
-  set timer {1 2 5 10 50 100 200 1000}
-  # set scorelist {}
-  set movelist {}
-  for {set t 0} {$t < [llength $timer]} { incr t} {
-    set res [sc_pos analyze -time [lindex $timer $t] -hashkb 1 -pawnkb 1 -mindepth 0]
-    # set score_analyze [lindex $res 0]
-    set move_analyze [lindex $res 1]
-    # if {[sc_pos side] == "black"} { set score_analyze [expr 0.0 - $score_analyze] }
-    # lappend scorelist $score_analyze
-    lappend movelist $move_analyze
-  }
-
-  # find at what timing the right move was reliably found
-  # only the move is checked, not if the score is close to the expected one
-  for {set t [expr [llength $timer] -1]} {$t >= 0} { incr t -1} {
-    if { [lindex $movelist $t] != $bm0 } {
-      break
-    }
-  }
-
-  set difficulty [expr $t +2]
-
-  puts "markExercise: flag T pour [sc_game number] difficulty $difficulty"
-  sc_game flag T [sc_game number] 1
-  sc_pos setComment "****D${difficulty} [format %.1f $prevscore]->[format %.1f $score] [sc_pos getComment]"
-  updateBoard
 }
 
 ### Accuracy of White and Black as lichess computes it (lila AccuracyPercent.scala): the mean
@@ -1758,18 +1654,16 @@ if {0} {
     set absdeltamove [expr { abs($deltamove) } ]
     if { $deltamove < [expr {0.0 - $annotate(blunder)}] && $tomove == {black} || \
 	  $deltamove > $annotate(blunder) && $tomove == {white} } {
-      if {$absdeltamove > $::informant("?!") && $absdeltamove <= $::informant("?")} {
-	sc_pos addNag "?!"
-      } elseif {$absdeltamove > $::informant("?") && $absdeltamove <= $::informant("??")} {
-	sc_pos addNag "?"
-	markExercise $prevscore $score
-      } elseif {$absdeltamove > $::informant("??") } {
-	sc_pos addNag "??"
-	markExercise $prevscore $score
-      }
-    }
+	  if {$absdeltamove > $::informant("?!") && $absdeltamove <= $::informant("?")} {
+		sc_pos addNag "?!"
+	  } elseif {$absdeltamove > $::informant("?") && $absdeltamove <= $::informant("??")} {
+		sc_pos addNag "?"
+	  } elseif {$absdeltamove > $::informant("??") } {
+		sc_pos addNag "??"
+	  }
+	}
 
-    ### Only show common nags if not the same as previous nag!
+	### Only show common nags if not the same as previous nag!
     # but this is broke for variations , which arent tested/coded for
     set nag [ scoreToNag $score ]
     if {$nag != {} && $nag != $prevNag} {
@@ -1807,10 +1701,8 @@ if {0} {
         sc_pos addNag "?!"
       } elseif {$absdeltamove > $::informant("?") && $absdeltamove <= $::informant("??")} {
         sc_pos addNag "?"
-        markExercise $prevscore $score
       } elseif {$absdeltamove > $::informant("??") } {
         sc_pos addNag "??"
-        markExercise $prevscore $score
       }
 
       addScore $n both

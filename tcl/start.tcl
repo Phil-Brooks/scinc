@@ -104,7 +104,7 @@ foreach ns {
   ::tools::graphs::filter ::tools::graphs::absfilter ::tools::graphs::rating ::tools::graphs::score
   ::tb ::cloud ::optable
   ::board ::move
-  ::tacgame ::sergame ::opening ::tactics ::calvar ::uci
+  ::tacgame ::sergame ::opening ::uci
   ::config ::docking
   ::commenteditor
 } {

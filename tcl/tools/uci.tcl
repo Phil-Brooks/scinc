@@ -938,7 +938,7 @@ namespace eval uci {
   }
 
   ### Start an engine silently (for playing, not analysis)
-  ### Called by calvar.tcl, sergame.tcl, and tactics.tcl
+  ### Called by sergame.tcl
   ### Logging not currently used.
 
   proc startSilentEngine {n} {
@@ -996,7 +996,7 @@ namespace eval uci {
   }
 
   ### ::uci::sendToEngine
-  ### Called by calvar.tcl, sergame.tcl, and tactics.tcl
+  ### Used by serious games and analysis engines.
   ### ::sendToEngine is used by all windowed engines.
 
   proc sendToEngine {n text} {
@@ -1095,8 +1095,6 @@ namespace eval uci {
   #make UCI output more readable (b1c3 -> Nc3)
   ################################################################################
 
-  # uci.tcl calls this for "none". calvar.tcl cals this for "$fen" or ""
-
   proc formatPv {n moves {fen none}} {
     global analysis
 
@@ -1124,22 +1122,6 @@ namespace eval uci {
     sc_game pop
 
     return $tmp
-  }
-
-  ### Format a line starting at current position where <moves> were played (in San notation)
-  ### only used by calvar.tcl
-
-  proc formatPvAfterMoves { played_moves moves } {
-      sc_game push copyfast
-      sc_move addSan $played_moves
-
-      catch {sc_move addUCI $moves} tmp
-      set tmp [string trim $tmp]
-
-      # Pop the temporary game:
-      sc_game pop
-
-      return $tmp
   }
 
 }

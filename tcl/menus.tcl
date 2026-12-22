@@ -383,13 +383,8 @@ set helpMessage($m,[incr menuindex]) ToolsSeriousGame
 $m add separator
 incr menuindex
 
-# sub-menu for training
-menu $m.training
-$m add cascade -label ToolsTraining -menu $m.training
-set helpMessage($m,[incr menuindex]) ToolsTraining
-$m.training add command -label ToolsTrainOpening -command ::opening::config
-$m.training add command -label ToolsTrainCalvar -command ::calvar::config
-$m.training add command -label ToolsTrainFindBestMove -command ::tactics::findBestMove
+$m add command -label ToolsTrainOpening -command ::opening::config
+set helpMessage($m,[incr menuindex]) ToolsTrainOpening
 
 ### Cloud menu (tools/cloud.tcl): a window for each source, and the Lichess things
 set menuindex -1
@@ -1739,12 +1734,8 @@ proc setLanguageMenus {{lang ""}} {
 
   if {$lang == ""} {set lang $::language}
 
-  foreach tag {ToolsTraining ToolsSeriousGame} {
-    configMenuText .menu.play [tr $tag $oldLang] $tag $lang
-  }
-
-  foreach tag {TrainOpening TrainCalvar TrainFindBestMove} {
-    configMenuText .menu.play.training [tr Tools$tag $oldLang] Tools$tag $lang
+  foreach tag {SeriousGame TrainOpening} {
+    configMenuText .menu.play [tr Tools$tag $oldLang] Tools$tag $lang
   }
 
   foreach tag {File Edit Game Search Cloud Play Windows Tools Options Help} {

@@ -174,7 +174,6 @@ set helpText(Scid) {<h1>Databases and General Use</h1>
   <h4>Other Utilities and Information</h4>
   <ul>
   <li><a Analysis Annotating>Annotating games</a> automatically</li>
-  <li><a CalVar><b>Calculation of Variations</b> training</a></li>
   <li><a Cmdline><b>Command-line</b> options</a></li>
   <li><a Compact><b>Compacting</b> a database</a></li>
   <li><a Maintenance><b>Database maintenance</b> tools</a></li>
@@ -296,7 +295,6 @@ append helpText(Index) {
   <li><a Filter>Filter</a></li>
   <li><a Export>Filter, exporting</a></li>
   <li><a Graphs Filter>Filter graph</a></li>
-  <li><a FindBestMove>Find Best Move</a> training</li>
   <li><a Flags>Flags</a></li>
   <li><a Options Fonts>Fonts</a></li>
   </ul>
@@ -430,7 +428,6 @@ append helpText(Index) {
   <li>Editing Name <a Maintenance Editing>Spelling</a></li>
   <li><a Console>Startup</a> / Splash Window</li>
   <li><a MainWindow Status>Status bar</a></li>
-  <li><a CalVar>Stoyko Exercise</a></li>
   <li><a Switcher>Switcher</a> window</li>
   </ul>
 
@@ -444,8 +441,6 @@ append helpText(Index) {
   <li>The <a MainWindow Toolbar>Toolbar</a></li>
   <li><a Menus Tools>Tools menu</a></li>
   <li><a Tmt>Tournament finder</a></li>
-  <li><a FindBestMove>Training: Find best move</a></li>
-  <li><a CalVar>Training: Calculation of Variations</a></li>
   <li><a Cloud Training>Training: Cloud Database</a></li>
   <li><a OpeningTrainer>Opening Trainer</a> feature</li>
   <li><a Tree>Tree window</a></li>
@@ -2686,18 +2681,11 @@ set helpText(Flags) {<h1>Game Flags</h1>
   or use flags as part of more complex searches.
   </p>
   <p>
-  Since all the user flags (except Delete and Tactics) have
-  no special significance, one may use them for any purpose.
-  For example, you could use the Kingside (K)
+  Since all the user flags (except Delete) have no special significance,
+  one may use them for any purpose. For example, you could use the Kingside (K)
   flag for kingside pawn storms, or kingside heavy piece attacks,
   or even for endgames with all pawns on the kingside.
   </p>
-  <p>
-  More information about use of the <b>Tactics</b> flag can be found in
-  <ul>
-     <li><a Analysis Annotating>Mark tactical exercise</a> (sets the T flag)
-     <li><a FindBestMove>Training-<gt>Find best move</a> (evaluates the T flag)
-  </ul>
 
   <p><footer>Updated: Scid vs. PC 4.27, dec 2025</footer></p>
 }
@@ -2880,11 +2868,8 @@ These moves are navigable with the wheel mouse, thus allowing an easy way to per
      <li><b>Add accuracy tags</b> Store each side's accuracy (as lichess computes it) as "WhiteAccuracy" and "BlackAccuracy"
      tags in the PGN header. This needs scores for nearly all moves. The quick pass shows the accuracy next to the depth,
      and Control-p in the <a Graphs Score>Score Graph</a> adds the tags too.</li>
-     <li><b>Process variations</b> Recursively process variations.</li>
-     <li><b>Mark tactical exercises</b> This can be used to
-     generate exercises for the training function <a FindBestMove>Find
-     Best Move</a>. (UCI only).</li>
-  </ul>
+        <li><b>Process variations</b> Recursively process variations.</li>
+     </ul>
 
   <p>
   There is also a new option to add <b>Missed Mates</b>. This adds all missed
@@ -2985,43 +2970,6 @@ The <b>Log Size</b> is the max number of lines in the log. Setting it to zero di
 </p>
 
   <p><footer>Updated: Scid vs. PC 5.0, Oct 2026</footer></p>
-}
-
-set helpTitle(CalVar) "Calculation of variation"
-set helpText(CalVar) {<h1>Calculation of Variations</h1>
-  <p>
-   The <run ::calvar::config><green>Calculation of Variations</green></run> excercise (also known as the <b>Stoyko Exercise</b>)
-   involves analysing a complex position, to find and evaluate as many sound
-   lines as possible.
-  </p> 
-  <p>
-  Configuration is fairly straight-forward, and involves
-  <ul>
-     <li>* The UCI engine to use</li>
-     <li>* <b>Initial thinking time</b> - seconds for the engine to analyse the position</li>
-     <li>* <b>Variation thinking time</b> - seconds for the engine to analyse each variation entered by the user</li>
-  </ul>
-  Clicking Start begins the exercise.
-  </p>
-
-  <p>
-  After the engine's initial thinking time, the "Done with Position" button will become active,
-  and the player should click on the board to enter a variation.
-  <i>The board is not responsive, but moves are instead entered into the text widget.</i>
-  </p>
-
-  <p>
-  To finalise the move, one should click one of the NAG codes buttons.
-  The engine will evaluate the move, after which the user may enter more good moves.
-  When the user has finished entering their best moves, click
-  <b>Done with position</b>. The engine will append (any) missed lines to the game PGN.
-  </p>
-  <h4>Bugs</h4>
-  <p>This feature does not work from within an existing variation, of at the end of a game.
-  Program flow probably needs refining too.
-  </p>
-
-  <p><footer>Updated: Scid vs. PC 4.7, January 2012</footer></p>
 }
 
 set helpTitle(EPD) "EPD Files"
@@ -4338,7 +4286,7 @@ set helpText(OpeningTrainer) {<h1>Opening Trainer</h1>
   </p>
   <h2>General Use</h2>
   <p>
-  Open the trainer via Play-<gt>Training-<gt>Opening Trainer.
+  Open the trainer via Play-<gt>Opening Trainer.
   The setup dialogue offers some choices about the next training session.
   <ul>
       <li><b>White / Black / Both</b> is used to select the side of the opening to train</li>
@@ -4408,40 +4356,6 @@ set helpText(OpeningTrainer) {<h1>Opening Trainer</h1>
   </ul>
   </p> 
   <p><footer>(Updated: Scid vs. PC 4.27 January 2026)</footer></p>
-}
-
-set helpTitle(FindBestMove) "Find best move"
-set helpText(FindBestMove) {<h1>Find Best Move</h1>
-  <p>
-  The Play-<gt>Training-<gt>Find Best Move feature uses specially prepared databases
-  to help you train to find tactical shots (non-obvious and unique winning moves).
-  </p>
-  <p>
-  Scid will initially jump to the first relevant position in the current database,
-  allowing the player to study for the tactical shot. The PGN window will close, and Hide Next Move is enabled.
-  </p>
-  <p>
-  Re-selecting the Play--<gt>Training--<gt>FindBestMove menu, or double clicking to the left of the board, 
-  will search for the next position/game.
-  </p>
-  <h2>Compatible Databases</h2>
-  <p>
-  All relevant games must be flagged with the tactics <b>T</b> flag.
-  Thereafter, there are two ways a game can be marked.
- </p><p>
-  Traditionally, databases are prepared by <a Analysis Annotating>annotating games</a> with a UCI engine and enabling
-  "Mark tactical exercises".
-<br><br>
-  <i>This marks relevant moves a special comment (beginning with <b>****D-<gt></b> and commented in the analysis.tcl source file).
-<br>
-  For a move to be regarded as a Tactical Shot, it must be a unique winning move, that is not obvious - ie found at depth <lt>= 3.</i>
- </p><p>
-  But ScidvsPC will now also assume the game is a tactical exercise, if it has a non-standard start.
-  A good example is the <url http://gorgonian.weebly.com/uploads/1/7/2/2/17221082/auerswald.pgn>Auerswald Collection</url>
-<br>
-(Note - games must first be copied to si4 database and flagged with the tactics <b>T</b> flag from the maintenance window).</p>
-
-  <p><footer>Updated: Scid vs. PC 4.17 Feb 2016</footer></p>
 }
 
 set helpTitle(Cloud) "Cloud Database"

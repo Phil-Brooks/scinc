@@ -1469,12 +1469,6 @@ proc pressSquare {square confirm} {
 
   set ::addVariationWithoutAsking $confirm
 
-  # if training with calculations of var is on, just log the event
-  if { [winfo exists .calvarWin] } {
-    ::calvar::pressSquare $square
-    return
-  }
-
   if {$selectedSq == -1} {
     set selectedSq $square
     ::board::highlightSquare .main.board $square $highcolor

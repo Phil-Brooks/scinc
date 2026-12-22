@@ -5,11 +5,10 @@
 # Try to keep compatablity with Scid as best as can.
 # Order of ~some~ icons (such as tactics, clipbase and pgn) is important
 
-# Leave Tactics as number 16 icon
+# Leave Tactics as number 16 icon for database compatibility.
 # 10decimal is not related to 16decimal
 # index.cpp:    case 'T': flag = IDX_FLAG_TACTICS;    break;
 # index.h:      define  IDX_FLAG_TACTICS      10   // Tactics flag.
-# tactics.tcl:  if {[sc_game flag T [sc_game number]]}
 
 set icons {
 {Unknown}
