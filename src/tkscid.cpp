@@ -28,6 +28,7 @@
 #include <utility>
 #include <vector>
 #include <set>
+#include <string>
 #include <unordered_set>
 #ifndef SCID_NO_THREADS
 #include <chrono>
@@ -465,9 +466,41 @@ extern void Tk_Selection_Init (Tcl_Interp*);
 int
 scid_InitTclTk (Tcl_Interp * ti)
 {
+#ifdef _WIN32
+    const char * executablePath = Tcl_GetNameOfExecutable();
+    if (executablePath == NULL) {
+        Tcl_SetObjResult (ti, Tcl_NewStringObj (
+            "Unable to determine the SCINC executable path for Tcl/Tk startup.", -1));
+        return TCL_ERROR;
+    }
+
+    std::string executableDir (executablePath);
+    const std::string::size_type separator = executableDir.find_last_of ("\\/");
+    if (separator == std::string::npos) {
+        Tcl_SetObjResult (ti, Tcl_NewStringObj (
+            "Unable to determine the SCINC executable directory for Tcl/Tk startup.", -1));
+        return TCL_ERROR;
+    }
+    executableDir.resize (separator);
+
+    const std::string tclLibrary = executableDir + "\\lib\\tcl" + TCL_VERSION;
+    if (Tcl_SetVar (ti, "tcl_library", tclLibrary.c_str (), TCL_GLOBAL_ONLY) == NULL) {
+        Tcl_SetObjResult (ti, Tcl_ObjPrintf ("Unable to set Tcl library path to %s",
+                                             tclLibrary.c_str ()));
+        return TCL_ERROR;
+    }
+#endif
 
     if (Tcl_Init (ti) == TCL_ERROR) { return TCL_ERROR; }
 #ifndef TCL_ONLY
+#ifdef _WIN32
+    const std::string tkLibrary = executableDir + "\\lib\\tk" + TK_VERSION;
+    if (Tcl_SetVar (ti, "tk_library", tkLibrary.c_str (), TCL_GLOBAL_ONLY) == NULL) {
+        Tcl_SetObjResult (ti, Tcl_ObjPrintf ("Unable to set Tk library path to %s",
+                                             tkLibrary.c_str ()));
+        return TCL_ERROR;
+    }
+#endif
     if (Tk_Init (ti) == TCL_ERROR) { return TCL_ERROR; }
 #endif
 

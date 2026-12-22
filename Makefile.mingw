@@ -91,6 +91,19 @@ endif
 CQL_INCLUDE = -Isrc/cql -Isrc -I$(TCL_DIR)/include
 
 BIN_DIR=bin
+TCL_DLLS=$(BIN_DIR)/tcl86.dll $(BIN_DIR)/tk86.dll
+
+ifeq ($(WINMODE),1)
+COPY_FILE=copy /Y
+COPY_DIR=xcopy /E /I /Y /Q "$(1)\*" "$(2)"
+COPY_PATH=$(subst /,\,$(1))
+REMOVE_DIR=rmdir /S /Q "$(1)"
+else
+COPY_FILE=cp
+COPY_DIR=mkdir -p "$(2)" && cp -R "$(1)/." "$(2)/"
+COPY_PATH=$(1)
+REMOVE_DIR=rm -rf "$(1)"
+endif
 
 ### EXECS: all the evecutable programs compiled from C++ files.
 EXECS= $(BIN_DIR)/pgnscid.exe $(BIN_DIR)/scidt.exe $(BIN_DIR)/scid.exe \
@@ -279,15 +292,26 @@ TCLS= \
 
 ########################################
 
-.PHONY: all scid.exe scid.gui
-all: $(EXECS) $(BIN_DIR)/scid.gui
+.PHONY: all scid.exe scid.gui tcl-libraries
+all: $(EXECS) $(BIN_DIR)/scid.gui $(TCL_DLLS) tcl-libraries
 
-scid.exe: $(BIN_DIR)/scid.exe $(BIN_DIR)/scid.gui
+scid.exe: $(BIN_DIR)/scid.exe $(BIN_DIR)/scid.gui $(TCL_DLLS) tcl-libraries
 
 scid.gui: $(BIN_DIR)/scid.gui
 
 $(BIN_DIR):
 	-mkdir $(BIN_DIR)
+
+$(BIN_DIR)/tcl86.dll: $(TCL_DIR)/bin/tcl86.dll | $(BIN_DIR)
+	$(COPY_FILE) "$(call COPY_PATH,$<)" "$(call COPY_PATH,$@)"
+
+$(BIN_DIR)/tk86.dll: $(TCL_DIR)/bin/tk86.dll | $(BIN_DIR)
+	$(COPY_FILE) "$(call COPY_PATH,$<)" "$(call COPY_PATH,$@)"
+
+tcl-libraries: | $(BIN_DIR)
+	$(call COPY_DIR,$(call COPY_PATH,$(TCL_DIR)/lib/tcl8.6),$(call COPY_PATH,$(BIN_DIR)/lib/tcl8.6))
+	$(call COPY_DIR,$(call COPY_PATH,$(TCL_DIR)/lib/tk8.6),$(call COPY_PATH,$(BIN_DIR)/lib/tk8.6))
+	$(call COPY_DIR,$(call COPY_PATH,$(TCL_DIR)/lib/tcl8),$(call COPY_PATH,$(BIN_DIR)/lib/tcl8))
 
 $(BIN_DIR)/scid.gui: $(TCLS) | $(BIN_DIR)
 	-$(call UNLINK,$@)
@@ -327,6 +351,10 @@ clean:
 	-$(call UNLINK,src/cql/*.o)
 	-$(call UNLINK,$(BIN_DIR)/scid.res)
 	-$(call UNLINK,$(BIN_DIR)/scid.gui)
+	-$(call UNLINK,$(TCL_DLLS))
+	-$(call REMOVE_DIR,$(call COPY_PATH,$(BIN_DIR)/lib/tcl8.6))
+	-$(call REMOVE_DIR,$(call COPY_PATH,$(BIN_DIR)/lib/tk8.6))
+	-$(call REMOVE_DIR,$(call COPY_PATH,$(BIN_DIR)/lib/tcl8))
 	-$(call UNLINK,$(EXECS))
 	-$(call UNLINK,$(notdir $(EXECS)))
 	-$(call UNLINK,scid.res)
