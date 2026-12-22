@@ -447,20 +447,14 @@ main (int argc, char * argv[])
 #  endif  // ifdef SOURCE_TCL_FILE
 #endif  // ifdef _WIN32
 
-#ifdef TCL_ONLY
-    Tcl_Main (newArgc, newArgv, scid_InitTclTk);
-#else
     Tk_Main (newArgc, newArgv, scid_InitTclTk);
-#endif
     exit(0);
     return 0;
 }
 
-#ifndef TCL_ONLY
 #ifndef __APPLE__
 extern "C" int Tkdnd_Init (Tcl_Interp*);
 extern void Tk_Selection_Init (Tcl_Interp*);
-#endif
 #endif
 
 int
@@ -492,7 +486,6 @@ scid_InitTclTk (Tcl_Interp * ti)
 #endif
 
     if (Tcl_Init (ti) == TCL_ERROR) { return TCL_ERROR; }
-#ifndef TCL_ONLY
 #ifdef _WIN32
     const std::string tkLibrary = executableDir + "\\lib\\tk" + TK_VERSION;
     if (Tcl_SetVar (ti, "tk_library", tkLibrary.c_str (), TCL_GLOBAL_ONLY) == NULL) {
@@ -502,7 +495,6 @@ scid_InitTclTk (Tcl_Interp * ti)
     }
 #endif
     if (Tk_Init (ti) == TCL_ERROR) { return TCL_ERROR; }
-#endif
 
     // Register Scid application-specific commands:
     // CREATE_CMD() is a macro to reduce the clutter of the final two args
@@ -611,12 +603,10 @@ scid_InitTclTk (Tcl_Interp * ti)
     db = &(dbList[currentBase]);
 
     srandom32 (time(NULL)); // Seed rand num gen. Only used by tree training ? - S.A.
-#ifndef TCL_ONLY
 #ifndef __APPLE__
     // Drag and Drop init
     Tkdnd_Init (ti);
     Tk_Selection_Init (ti);
-#endif
 #endif
 
     return TCL_OK;
@@ -1149,7 +1139,7 @@ sc_base_open (ClientData cd, Tcl_Interp * ti, int argc, const char ** argv)
 
     if (db->idx->VerifyFile (db->nb) != OK) {
         db->idx->CloseIndexFile();
-        return errorResult (ti, "Error: name corruption in index file.\nRun \"scidt -N\" on this database to fix it.");
+        return errorResult (ti, "Error: name corruption in index file.\nUse Tools > Maintenance > Repair base to repair this database.");
     }
 
     db->numGames = db->idx->GetNumGames();
@@ -1491,11 +1481,9 @@ exportGame (Game * g, FILE * exportFile, gameFormatT format, uint pgnStyle, Char
     g->WriteToPGN (db->tbuf);
     db->tbuf->NewLine();
 
-#ifndef TCL_ONLY
     if (converter) {
         converter->doConversion(*db->tbuf);
     }
-#endif
 
     db->tbuf->DumpToFile (exportFile);
     language = old_language;

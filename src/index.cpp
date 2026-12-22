@@ -365,8 +365,7 @@ IndexEntry::GetFlagStr (char * str, const char * flags)
 // IndexEntry::PrintGameInfo():
 //
 //      Prints the info for a single game to a string, according to the
-//      format string provided. Called by by sc_game_list() and sc_tree_best() in tkscid.cpp
-//      and from scidt.cpp for its game listing (-l) option.
+//      format string provided. Called by sc_game_list() and sc_tree_best() in tkscid.cpp.
 //
 //      The format string is better documented in gamelist.tcl
 //      'O' Opening is replaced by "const char * moveStr" if supplied 

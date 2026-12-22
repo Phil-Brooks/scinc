@@ -106,8 +106,7 @@ REMOVE_DIR=rm -rf "$(1)"
 endif
 
 ### EXECS: all the evecutable programs compiled from C++ files.
-EXECS= $(BIN_DIR)/pgnscid.exe $(BIN_DIR)/scidt.exe $(BIN_DIR)/scid.exe \
-       $(BIN_DIR)/tcscid.exe $(BIN_DIR)/scmerge.exe $(BIN_DIR)/eco2epd.exe
+EXECS= $(BIN_DIR)/scid.exe
 
 ### SCIDOBJS: not all the .o files that make up scid, just the standard
 ###   files that most of the scid programs use.
@@ -317,28 +316,12 @@ $(BIN_DIR)/scid.gui: $(TCLS) | $(BIN_DIR)
 	-$(call UNLINK,$@)
 	$(call CAT,$(TCLS)) > $@
 
-$(BIN_DIR)/scmerge.exe: src/scmerge.o $(OBJS) | $(BIN_DIR)
-	$(LINK) $(LDFLAGS) -o $@ src/scmerge.o $(OBJS) $(CHARSETCONVOBJS) -L$(TCL_DIR)/lib -ltcl$(TCL_VERSION_NODOT)
-
-$(BIN_DIR)/pgnscid.exe: src/pgnscid.o $(OBJS) $(CHARSETCONVOBJS) | $(BIN_DIR)
-	$(LINK) $(LDFLAGS) -o $@ src/pgnscid.o $(OBJS) $(CHARSETCONVOBJS) -L$(TCL_DIR)/lib -ltcl$(TCL_VERSION_NODOT)
-
-$(BIN_DIR)/scidt.exe: src/scidt.o $(OBJS) $(CHARSETCONVOBJS) | $(BIN_DIR)
-	$(LINK) $(LDFLAGS) -o $@ src/scidt.o $(OBJS) $(CHARSETCONVOBJS) -L$(TCL_DIR)/lib -ltcl$(TCL_VERSION_NODOT)
-
 $(BIN_DIR)/scid.exe: src/scid.o $(OBJS) $(CQLOBJS_I) $(CHARSETCONVOBJS) $(SCID_XOBJS) $(SCID_TK_OBJS) $(BIN_DIR)/scid.res | $(BIN_DIR)
 	$(LINK) $(LDFLAGS) -o $@ src/scid.o $(OBJS) $(CQLOBJS_I) $(CHARSETCONVOBJS) $(SCID_XOBJS) $(SCID_TK_OBJS) $(BIN_DIR)/scid.res \
 		-mwindows -lole32 -luuid -L$(TCL_DIR)/lib -ltk$(TCL_VERSION_NODOT) -ltcl$(TCL_VERSION_NODOT)
 
-$(BIN_DIR)/tcscid.exe: src/tcscid.o $(OBJS) $(CQLOBJS_I) $(SCID_XOBJS) $(CHARSETCONVOBJS) | $(BIN_DIR)
-	$(LINK) $(LDFLAGS) -o $@ src/tcscid.o $(OBJS) $(CQLOBJS_I) $(CHARSETCONVOBJS) $(SCID_XOBJS) \
-		-ltcl$(TCL_VERSION_NODOT) -L$(TCL_DIR)/lib -ltcl$(TCL_VERSION_NODOT)
-
 $(BIN_DIR)/scql.exe: $(CQLOBJS_S) $(CHARSETCONVOBJS) $(ZLIBOBJS) | $(BIN_DIR)
 	$(LINK) $(LDFLAGS) -o $@ $(CQLOBJS_S) $(CHARSETCONVOBJS) $(ZLIBOBJS) -L$(TCL_DIR)/lib -ltcl$(TCL_VERSION_NODOT)
-
-$(BIN_DIR)/eco2epd.exe: src/eco2epd.o src/pbook.o $(OBJS) $(CHARSETCONVOBJS) | $(BIN_DIR)
-	$(LINK) $(LDFLAGS) -o $@ src/eco2epd.o src/pbook.o $(OBJS) $(CHARSETCONVOBJS) -L$(TCL_DIR)/lib -ltcl$(TCL_VERSION_NODOT)
 
 $(BIN_DIR)/scid.res: scid.rc icons/scinc.ico | $(BIN_DIR)
 	$(RC) $(RCFLAGS) -o $@ scid.rc
@@ -363,10 +346,6 @@ clean:
 strip:
 	$(STRIP) $(EXECS)
 
-
-src/tcscid.o: src/tkscid.cpp
-	$(CXX) $(CXXFLAGS) -I$(TCL_DIR)/include -DTCL_ONLY -c src/tkscid.cpp \
-	  -o src/tcscid.o
 
 src/tkscid.o: src/tkscid.cpp
 	$(CXX) $(CXXFLAGS) -I$(TCL_DIR)/include -c src/tkscid.cpp \

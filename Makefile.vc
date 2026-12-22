@@ -143,11 +143,7 @@ SCID_TB		= -DSCID_USE_TB -DT41_INCLUDE -Zm101
 #	Note: only "scid.exe" is compiled by default.
 
 SCID_EXECS = \
-	pgnscid.exe \
-	scid.exe \
-	scidt.exe \
-	scmerge.exe \
-	tcscid.exe
+	scid.exe
 #	tkscid.exe (unused)
 
 ##	ZLIB_OBJS: obj. files in the zlib compression library.
@@ -498,32 +494,12 @@ setup:
 scid.gui: setup $(SCID_TCLS)
 	@type $(SCID_TCLS) > $(OUT_DIR)\scid.gui
 
-scmerge.exe: $(TMP_DIR)\scmerge.obj $(SCID_OBJS) $(CHARSETCONVOBJS)
-	@echo *** scmerge.exe
-	$(LD) $(LDFLAGS) $(TMP_DIR)\scmerge.obj $(SCID_OBJS) $(CHARSETCONVOBJS) $(TCL_LIB) \
-		/out:$(OUT_DIR)\scmerge.exe
-
-pgnscid.exe: $(TMP_DIR)\pgnscid.obj $(SCID_OBJS) $(CHARSETCONVOBJS)
-	@echo *** pgnscid.exe
-	$(LD) $(LDFLAGS) $(TMP_DIR)\pgnscid.obj $(SCID_OBJS) $(CHARSETCONVOBJS) $(TCL_LIB) \
-		/out:$(OUT_DIR)\pgnscid.exe
-
-scidt.exe: $(TMP_DIR)\scidt.obj $(SCID_OBJS) $(CHARSETCONVOBJS)
-	@echo *** scidt.exe
-	$(LD) $(LDFLAGS) $(TMP_DIR)\scidt.obj $(SCID_OBJS) $(CHARSETCONVOBJS) $(TCL_LIB) \
-		/out:$(OUT_DIR)\scidt.exe
-
 scid.exe: setup $(TMP_DIR)\scid.obj $(SCID_XOBJS) $(CHARSETCONVOBJS) $(SCID_TK_OBJS) $(SCID_RES)
 	@echo *** scid.exe
 	$(LD) $(LDFLAGS) $(TMP_DIR)\scid.obj $(SCID_XOBJS) $(CHARSETCONVOBJS) $(SCID_TK_OBJS) $(SCID_RES) \
 		$(TK_LIB) $(DND_LIBS) \
 		/out:$(OUT_DIR)\scid.exe \
 		/subsystem:windows /entry:mainCRTStartup
-
-tcscid.exe: $(TMP_DIR)\tcscid.obj $(SCID_XOBJS) $(CQLOBJS_I) $(CHARSETCONVOBJS)
-	@echo *** tcscid.exe
-	$(LD) $(LDFLAGS) $(TMP_DIR)\tcscid.obj $(SCID_XOBJS) $(CQLOBJS_I) $(CHARSETCONVOBJS) $(TCL_LIB) \
-		/out:$(OUT_DIR)\tcscid.exe
 
 ## Currently unused ? (surely not! - S.A.)
 
@@ -532,17 +508,9 @@ tkscid.exe: $(TMP_DIR)\tkscid.obj $(SCID_XOBJS) $(CQLOBJS_I) $(CHARSETCONVOBJS) 
 	$(LD) $(LDFLAGS) $(TMP_DIR)\tkscid.obj $(SCID_XOBJS) $(CQLOBJS_I) $(CHARSETCONVOBJS) $(SCID_TK_OBJS) $(TK_LIB) $(DND_LIBS) \
 		/out:$(OUT_DIR)\tkscid.exe
 
-eco2epd.exe: $(TMP_DIR)\eco2epd.obj $(TMP_DIR)\pbook.obj $(SCID_OBJS) $(CHARSETCONVOBJS)
-	@echo *** eco2epd.exe
-	$(LD) $(LDFLAGS) $(TMP_DIR)\eco2epd.obj $(TMP_DIR)\pbook.obj \
-		$(SCID_OBJS) $(CHARSETCONVOBJS) /out:$(OUT_DIR)\eco2epd.exe
-
 #--------------------------------------------------------------------
 # Special case object file targets
 #--------------------------------------------------------------------
-
-$(TMP_DIR)\tcscid.obj: src\tkscid.cpp
-	$(CC) $(CFLAGS) -DTCL_ONLY /Fo$@ $?
 
 $(TMP_DIR)\tkscid.obj: src\tkscid.cpp
 	$(CC) $(CFLAGS) /Fo$@ $?

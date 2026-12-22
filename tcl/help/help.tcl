@@ -3900,66 +3900,6 @@ set helpText(Cmdline) {<h1>Command Line Options</h1>
   <p><footer>Updated: Scid vs. PC 4.19 Feb 2018</footer></p>
 }
 
-set helpTitle(Pgnscid) "Pgnscid"
-set helpText(Pgnscid) {<h1>Pgnscid</h1>
-  <p>
-  Pgnscid is a command line utility (included with Scid) to convert PGN files to si4 databases.
-  It's main advantage over Scid Imports is that it is <b>more reliable</b> for large PGN imports.
-  </p>
-  <p>
-  To convert a file named "myfile.pgn", simply type:
-  <ul>
-  <li> <b>pgnscid myfile.pgn</b> </li>
-  </ul>
-  and a Scid database (consisting of "myfile.si4", "myfile.sg4"
-  and "myfile.sn4") is created, with errors and warnings written to "myfile.err".
-  </p>
-  <p>
-  To create the database in a different directory, or with a different name,
-  one may add the database name to the command line. For eg:
-  <ul>
-  <li> <b>pgnscid myfile.pgn mybase</b> </li>
-  </ul>
-  creates a database consisting of the files "mybase.si4",
-  "mybase.sg4" and "mybase.sn4".
-  </p>
-  <p>
-  Scid and Pgnscid can also read <b>gzipped</b> PGN files directly.
-  So large files compressed with gzip (such as "mybase.pgn.gz"),
-  do not have to be gunzipped first.
-  </p>
-
-  <h3>Options</h3>
-  <p>
-  There are two options that may occur before the filename:
-  </p>
-  <p>
-  <b>-f</b> forces overwriting of an existing database.
-  (By default, pgnscid will not overwrite a database that already exist).
-  </p>
-  <p>
-  <b>-x</b> causes pgnscid to ignore all comments/text <b>between games</b>.
-  (By default, text between games is stored as a pre-game comment).
-  </p>
-
-  <h3>Player Name Formatting</h3>
-  <p>
-  Some commonsense formatting of Player Names is done automatically.
-  These include: the number of spaces following a comma is standardized to one.
-  Spaces at the start and end of names, and trailing dots, are removed.
-  And Dutch prefixes such as "van den" and "Van Der" are normalized to have
-  a capital "V" and small "d".
-  </p>
-  <p>
-  Of course, one may manually <a Maintenance Editing>edit and spellcheck</a>
-Player, Event, Site and Round Names via the Scid Maintenance Window once games
-are imported.
-  </p>
-
-  <p><footer>Updated: Scid vs. PC 4.8 May 2012</footer></p>
-}
-
-
 set helpTitle(Formats) "File Formats"
 set helpText(Formats) {<h1>Scid File Formats</h1>
   <p>
@@ -6951,7 +6891,6 @@ Game move/reorder feature:
 <li>Show Tux in the comment editor, and update the gifs</li>
 <li>Update chess 960 patch</li>
 <li>New flip board button</li>
-<li>scidt reverse sort feature. Also - don't accept empty sort criteria, and accept 'si4' filenames</li>
 <li>Don't ask to 'Save Game' if the game length is zero, and try to stop ECO window clobbering (any) game changes (New 'sc_game info halfmoves' command)</li>
 </ul><br>
 
@@ -7018,7 +6957,6 @@ Game move/reorder feature:
 <li>Tweak progress bar update frequencies (base export, game copy)</li>
 <li>OS X has a faster build</li>
 <li>New Windows build system from Oz</li>
-<li>A new script, 'sc_filter_pgn', which filters multiple PGN files for games matching a certain position</li>
 <li>FICS - Offers Graph is disabled while playing a game. Change the censor button a little, and control+censor censors person chatting to you</li>
 <li>Escape key in main board cancels piece dragging/move</li>
 <li>Input engine fixes (DGT board). Widget now resizes ok, and bitmaps display properly on OS X. Thanks to Davy De Roeck for debugging it on OS X</li>

@@ -8,7 +8,7 @@ namespace eval ::maint {}
 ### TODO: Make sub-namespaces (sort, compact, cleaner, etc)
 
 ################################################################################
-# Equivalent to running scidt -N
+# Repair a corrupted database using the built-in maintenance command.
 ################################################################################
 proc ::maint::fixCorruptedBase {} {
   set ftype {
