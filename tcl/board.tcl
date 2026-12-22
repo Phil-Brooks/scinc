@@ -738,7 +738,7 @@ EA8wLA4JKjAXHlMUH1iDYWKxsly0tbC4trpVYLxRUEEAOw==
 } ; # initToolbarIcons
 
 # Should match above tb_
-set toolbarButtons {new open save close newgame copy paste gprev gnext gfirst glast rfilter hsearch bsearch msearch ginfo glist pgn comment maint eco tree book crosst tmt engine}
+set toolbarButtons {new open save close newgame copy paste gprev gnext gfirst glast rfilter hsearch bsearch ginfo glist pgn comment maint eco tree book crosst tmt engine}
 
 initToolbarIcons
 
@@ -830,7 +830,6 @@ frame  $tb.space3  -width 12
 button $tb.rfilter -image tb_rfilter -command ::search::filter::reset
 button $tb.bsearch -image tb_bsearch -command ::search::board
 button $tb.hsearch -image tb_hsearch -command ::search::header
-button $tb.msearch -image tb_msearch -command ::search::material
 frame  $tb.space4  -width 12
 button $tb.ginfo   -image tb_ginfo   -command toggleGameInfo
 button $tb.glist   -image tb_glist   -command ::windows::gamelist::Open
@@ -850,7 +849,7 @@ foreach {b m} {
   save GameReplace close FileClose
   gfirst GameFirst gprev GamePrev gnext GameNext glast GameLast
   newgame GameNew copy EditCopy paste EditPaste
-  hsearch SearchHeader bsearch SearchCurrent msearch SearchMaterial rfilter SearchReset
+  hsearch SearchHeader bsearch SearchCurrent rfilter SearchReset
   ginfo WindowsGameinfo glist WindowsGList pgn WindowsPGN comment WindowsComment
   maint WindowsMaint eco WindowsECO tree WindowsTree book WindowsBook crosst WindowsCross tmt WindowsTmt
   engine ToolsAnalysis
@@ -923,7 +922,7 @@ proc configToolbar {} {
   }
 
   pack [frame $w.f4] -side top -fill x
-  foreach i {hsearch bsearch msearch rfilter} {
+  foreach i {hsearch bsearch rfilter} {
     eval checkbutton $w.f4.$i -image tb_$i -variable toolbar_temp($i) $button_options
     eval pack $w.f4.$i $pack_options
     bindToolbarRadio f4 $i
@@ -1015,7 +1014,7 @@ proc redrawToolbar {} {
   }
   if {$seen} { pack .main.tb.space3 -side left }
   set seen 0
-  foreach i {hsearch bsearch msearch rfilter } {
+  foreach i {hsearch bsearch rfilter} {
     if {$toolbar($i)} {
       set seen 1
       pack .main.tb.$i -side left -pady 1 -padx 0 -ipadx 0 -pady 0 -ipady 0

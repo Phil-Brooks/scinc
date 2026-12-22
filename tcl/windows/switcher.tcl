@@ -1265,7 +1265,6 @@ return
                 -message "Unable to open or read SearchOptions file: $fName"
   } else {
     switch -- $::searchType {
-      "Material" { ::search::material }
       "Header"   { ::search::header }
       default    { return }
     }

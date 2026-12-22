@@ -104,7 +104,6 @@ menuText E GameList "List all Games" 0
 menuText E GameDelete "Delete Game" 0
 menuText E GameDeepest "Identify Opening" 0 {Goto the deepest game position listed in the ECO book}
 menuText E GameGotoMove "Goto Move Number" 5 {Go to a specified move number in the current game}
-menuText E GameNovelty "Find Novelty" 7 {Find the first move of this game that has not played before}
 
 # Search Menu:
 menuText E Search "Search" 0
@@ -113,7 +112,6 @@ menuText E SearchNegate "Negate Filter" 0 {Negate the filter to only include exc
 menuText E SearchEnd "Filter to Last Move" 15 {All filter games load at the end position}
 menuText E SearchCurrent "Current Board" 0 {Search for the current board position}
 menuText E SearchHeader "General" 0 {Search by Header (player, event, etc) information}
-menuText E SearchMaterial "Material/Pattern" 0 {Search for material or board patterns}
 menuText E SearchMoves "Moves" 0 {}
 menuText E SearchUsing "Load Search File" 0 {Search using a SearchOptions file}
 
@@ -1150,54 +1148,7 @@ translate E CQLMinorEnding {Minor piece ending}
 translate E CQLOppBishops {Opposite bishops}
 translate E CQLRookVsMinor {Rook v minor piece}
 
-# Material search:
-translate E MaterialSearch {Material Search}
-translate E Material {Material}
-translate E Patterns {Patterns}
-translate E Zero {Zero}
-translate E Any {Any}
-translate E CurrentBoard {Current Board}
-translate E CommonEndings {Common Endings}
-translate E CommonPatterns {Common Patterns}
-translate E MaterialDiff {Material difference}
-translate E squares {squares}
-translate E SameColor {Same color}
-translate E OppColor {Opposite color}
-translate E Either {Either}
-translate E MoveNumberRange {Move number range}
-translate E MatchForAtLeast {Match for at least}
 translate E HalfMoves {Half moves}
-
-# Common endings in material search:
-translate E EndingPawns {Pawn endings}
-translate E EndingRookVsPawns {Rook vs. Pawn(s)}
-translate E EndingRookPawnVsRook {Rook and 1 Pawn vs. Rook}
-translate E EndingRookPawnsVsRook {Rook and Pawn(s) vs. Rook}
-translate E EndingRooks {Rook vs. Rook endings}
-translate E EndingRooksPassedA {Rook vs. Rook endings with a passed a-pawn}
-translate E EndingRooksDouble {Double Rook endings}
-translate E EndingBishops {Bishop vs. Bishop endings}
-translate E EndingBishopVsKnight {Bishop vs. Knight endings}
-translate E EndingKnights {Knight vs. Knight endings}
-translate E EndingQueens {Queen vs. Queen endings}
-translate E EndingQueenPawnVsQueen {Queen and 1 Pawn vs. Queen}
-translate E BishopPairVsKnightPair {Two Bishops vs. Two Knights middlegame}
-
-# Common patterns in material search:
-translate E PatternWhiteIQP {White IQP}
-translate E PatternWhiteIQPBreakE6 {White IQP: d4-d5 break vs. e6}
-translate E PatternWhiteIQPBreakC6 {White IQP: d4-d5 break vs. c6}
-translate E PatternBlackIQP {Black IQP}
-translate E PatternWhiteBlackIQP {White IQP vs. Black IQP}
-translate E PatternCoupleC3D4 {White c3+d4 Isolated Pawn Couple}
-translate E PatternHangingC5D5 {Black Hanging Pawns on c5 and d5}
-translate E PatternMaroczy {Maroczy Center (with Pawns on c4 and e4)}
-translate E PatternRookSacC3 {Rook Sacrifice on c3}
-translate E PatternKc1Kg8 {O-O-O vs. O-O (Kc1 vs. Kg8)}
-translate E PatternKg1Kc8 {O-O vs. O-O-O (Kg1 vs. Kc8)}
-translate E PatternLightFian {Light-Square Fianchettos (Bishop-g2 vs. Bishop-b7)}
-translate E PatternDarkFian {Dark-Square Fianchettos (Bishop-b2 vs. Bishop-g7)}
-translate E PatternFourFian {Four Fianchettos (Bishops on b2,g2,b7,g7)}
 
 # Game saving:
 translate E Today {Today}
@@ -1467,13 +1418,6 @@ translate E BlackBorder {Black border}
 translate E ArrowMain   {Arrow}
 translate E ArrowVar    {Var Arrows}
 translate E ShowArrows  {Show Arrows}
-
-# Novelty window:
-translate E FindNovelty {Find Novelty}
-translate E Novelty {Novelty}
-translate E NoveltyInterrupt {Novelty search interrupted}
-translate E NoveltyNone {No novelty was found for this game}
-translate E NoveltyHelp {Find the first unique move in the selected base}
 
 # Sounds configuration:
 translate E SoundsFolder {Sounds Folder}

@@ -317,9 +317,6 @@ $m add command -label GameGotoMove -accelerator "control-g" \
 set helpMessage($m,[incr menuindex]) GameGotoMove
 bind .main <Control-g> ::game::GotoMoveNumber
 
-$m add command -label GameNovelty -command findNovelty
-set helpMessage($m,[incr menuindex]) GameNovelty
-
 
 ### Search menu:
 set menuindex -1
@@ -346,11 +343,6 @@ set helpMessage($m,[incr menuindex]) SearchHeader
 
 $m  add command -label SearchCurrent -command ::search::board
 set helpMessage($m,[incr menuindex]) SearchCurrent
-
-$m  add command -label SearchMaterial \
-    -command ::search::material -accelerator "control-M"
-bind .main <Control-M> ::search::material
-set helpMessage($m,[incr menuindex]) SearchMaterial
 
 $m add command -label SearchMoves -command ::search::moves
 set helpMessage($m,[incr menuindex]) SearchMoves
@@ -1757,7 +1749,7 @@ proc setLanguageMenus {{lang ""}} {
     configMenuText .menu.edit.strip [tr EditStrip$tag $oldLang] \
         EditStrip$tag $lang
   }
-  foreach tag {Reset Negate End Material Moves Current Header Using} {
+  foreach tag {Reset Negate End Moves Current Header Using} {
     configMenuText .menu.search [tr Search$tag $oldLang] Search$tag $lang
   }
 
@@ -1766,7 +1758,7 @@ proc setLanguageMenus {{lang ""}} {
   configMenuText .menu.search [tr WindowsTmt $oldLang] WindowsTmt $lang
 
   foreach tag {Replace Add New First Prev Reload Next Last Random Number Info Browse List Delete
-    Deepest GotoMove Novelty} {
+    Deepest GotoMove} {
     configMenuText .menu.game [tr Game$tag $oldLang] Game$tag $lang
   }
 

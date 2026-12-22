@@ -4,103 +4,6 @@
 #
 # Copyright (C) 2000-2003 Shane Hudson.
 
-# findNovelty:
-#   Searches the for first position in the current game not
-#   found in the selected database.
-
-set noveltyOlder 0
-
-proc findNovelty {} {
-  global refDatabase noveltyOlder
-# set refDatabase [sc_base current]
-  set w .noveltyWin
-  if {[winfo exists $w]} {
-    destroy $w
-  }
-
-  toplevel $w
-  wm withdraw $w
-  wm title $w "$::tr(FindNovelty)"
-
-  label $w.help -text [string trim $::tr(NoveltyHelp)]
-  pack $w.help -side top
-
-  label $w.title -text $::tr(Database)
-  pack $w.title -side top
-
-  set ::listbases {}
-  for {set i 1} {$i <= [sc_base count total]} {incr i} {
-    if {[sc_base inUse $i]} {
-      set basename [file tail [sc_base filename $i]]
-      if {[sc_base current] == $i} {
-	set current $basename
-      }
-      lappend ::listbases $basename
-    }
-  }
-  ttk::combobox $w.refdb -textvariable refDatabase -values $::listbases
-  $w.refdb set $current
-  pack $w.refdb -side top -pady 2
-
-  addHorizontalRule $w
-
-  label $w.which -text $::tr(TwinsWhich)
-  pack $w.which -side top
-  radiobutton $w.all -text $::tr(SelectAllGames) \
-      -variable noveltyOlder -value 0
-  radiobutton $w.older -text "$::tr(SelectOlderGames) (< [sc_game info date])" \
-      -variable noveltyOlder -value 1
-  pack $w.all $w.older -side top -anchor w -padx 10
-
-  addHorizontalRule $w
-
-  label $w.status -text "" -width 1 -font font_Small -relief sunken -anchor w
-  pack $w.status -side bottom -fill x
-  pack [frame $w.b] -side top -fill x
-  dialogbutton $w.b.stop -textvar ::tr(Stop) -state disabled -command sc_progressBar
-  dialogbutton $w.b.go -text $::tr(FindNovelty) -command {
-    .noveltyWin.b.stop configure -state normal
-    .noveltyWin.b.go configure -state disabled
-    .noveltyWin.b.close configure -state disabled
-    busyCursor .
-    .noveltyWin.status configure -text " ... "
-    update
-    grab .noveltyWin.b.stop
-
-    if {$refDatabase == {[clipbase]}} {
-      set noveltyBase 9
-    } else {
-      set noveltyBase [expr {[.noveltyWin.refdb current] + 1}]
-    }
-
-    if {$noveltyOlder} {
-      set err [catch {sc_game novelty -older -updatelabel .noveltyWin.status $noveltyBase} result]
-    } else {
-      set err [catch {sc_game novelty -updatelabel .noveltyWin.status $noveltyBase} result]
-    }
-    grab release .noveltyWin.b.stop
-
-    if {! $err} { set result "$::tr(Novelty): $result" }
-    unbusyCursor .
-    .noveltyWin.b.stop configure -state disabled
-    .noveltyWin.b.go configure -state normal
-    .noveltyWin.b.close configure -state normal
-    .noveltyWin.status configure -text $result
-    updateBoard
-  }
-  dialogbutton $w.b.close -textvar ::tr(Close) -command {
-    catch {destroy .noveltyWin}
-  }
-  packbuttons right $w.b.close $w.b.go $w.b.stop
-  wm resizable $w 0 0
-  focus $w.b.go
-
-  update
-  placeWinOverParent $w .
-  wm deiconify $w
-}
-
-
 set merge(ply) 40
 
 ### Merge game config widget. Merges any game into the current game.
@@ -1694,7 +1597,6 @@ proc standardShortcuts {w} {
   bind $w <Control-g> ::game::GotoMoveNumber
   bind $w <Control-u> ::game::LoadNumber
   bind $w <Control-G> ::search::header
-  bind $w <Control-M> ::search::material
   bind $w <Control-e> ::commenteditor::Open
   bind $w <Control-B> ::setupBoard
   bind $w <Control-b> ::book::Open
@@ -2212,7 +2114,7 @@ proc raiseAllWindows {{force 0}} {
 #   .baseWin .glistWin .pgnWin .tourney .maintWin \
 #   .ecograph .crosstabWin .treeWin .analysisWin1 .anslysisWin2 \
 #   .playerInfoWin .commentWin .repWin .statsWin .tbWin \
-#   .sb .sh .sm .noveltyWin .emailWin .oprepWin .plist \
+#   .sb .sh .sm .emailWin .oprepWin .plist \
 #   .rgraph .sgraph .importWin .helpWin .tipsWin
 
 ### Return a list of all toplevels, except some utilities

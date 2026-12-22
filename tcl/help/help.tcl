@@ -348,7 +348,6 @@ append helpText(Index) {
   <li><a MainWindow>Main window</a></li>
   <li><a Maintenance>Maintenance tools</a></li>
   <li>Tree <a TreeMasks>Masks</a></li>
-  <li><a Searches Material>Material/pattern searches</a></li>
   <li><a Formats>Maximum</a> number of games</li>
   <li><a Menus>Menus</a></li>
   <li><a GameList Browsing>Merging games</a></li>
@@ -678,7 +677,6 @@ append helpText(Menus) {
   <br>
   <li><b>General</b>  Searches by <a Searches Header>header</a> information such as player names.</li>
   <li><b>Current board</b>  Searches for the <a Searches Board>current board</a> position.</li>
-  <li><b>Material/Pattern</b>  Searches by <a Searches Material>material</a> or chessboard patterns.</li>
   <li><b>Move</b> Find a certain move or <a Searches Move>move combination</a>.</li>
   <li><b>CQL</b> Show the (technical) CQL game search window.</li>
   <br>
@@ -920,7 +918,6 @@ set helpText(Searches) {<h1>Searches in Scid</h1>
   <ul>
   <li><a Searches Header>General</a> (or Header) searches - such as Players, Result or Date</li>
   <li><a Searches Board>Game Positions</a> - matching the Current Board</li>
-  <li><a Searches Material>Material and Piece Pattern</a> searches.</li>
   <li><a Searches Move>Move Sequence</a> searches.</li>
   <li><a CQL>Chess Query Language</a> searches.</li>
   </p>
@@ -930,7 +927,7 @@ set helpText(Searches) {<h1>Searches in Scid</h1>
   <b>Add to</b>, or <b>Restrict</b> the Filter, allowing complex searches to be built up.
   </p>
   <p>
-  With Position, Tree, and Material/Pattern searches, when you load a matching game
+  With Position and Tree searches, when you load a matching game
   it will automatically show the relevant game position, (except
   - in the unlikely event - that the position occurred after move 255 which causes a byte overflow).
   </p>
@@ -996,8 +993,7 @@ set helpText(Searches) {<h1>Searches in Scid</h1>
   would appear in comments, set the <b>Comments</b> flag to Yes.  If
   you are searching for the moves <b>Bxh7+</b> and <b>Kxh7</b>, you
   may want to restrict the search to games with a 1-0 result and at
-  least 40 half-moves, for example, or do a material/pattern search
-  first to find games where a white bishop moves to h7.
+  least 40 half-moves, for example.
   </p>
   <p>
   <i>Note - if a search by <a ECO>ECO</a> code is performed, games
@@ -1039,28 +1035,6 @@ set helpText(Searches) {<h1>Searches in Scid</h1>
   is large with many games and variations.
   </p>
 
-  <h3><name Material>Material / Pattern Searches</name></h3>
-  <p>
-  This powerful feature is useful for finding end-game or middle-game themes.
-  You can specify minimum and maximum amounts of each type of material,
-  and patterns such as a bishop on f7, or a pawn on the f-file.
-  </p>
-  <p>
-  A number of common material and pattern settings are provided, such
-  as Rook vs. Pawn endings, or isolated Queens pawns.
-  </p>
-  <p>
-  Scid vs. PC allows one to perform material searches that match the end position only;
-  though these searches do not match games with non-standard starts and <i>zero length</i>.
-  </p>
-  <p>
-  <i>Hint -
-  The speed of pattern searches can vary widely, and be reduced 
-  by setting restrictions intelligently. For example,
-  if you set the minimum move number to 20 for an ending, all games that
-  end in under 20 moves can be skipped</i>.
-  </p>
-
   <h3><name Move>Move Searches</name></h3>
   <p>
   Move Searches allow one to search for particular moves and combinations.
@@ -1074,8 +1048,7 @@ set helpText(Searches) {<h1>Searches in Scid</h1>
 
   <h3><name Settings>Saving Search Settings</name></h3>
   <p>
-  The Material/Pattern and Header Search windows provide a
-  <b>Save</b> button, enabling one to save the current
+  The Header Search window provides a <b>Save</b> button, enabling one to save the current
   search settings to a SearchOptions file (<b>.sso</b>).
   Loading this file is done from <green>Search--<gt>Load Search File</green> menu.
   </p>
@@ -1114,7 +1087,7 @@ set helpText(CQL) {<h1>Chess Query Language</h1>
   </p>
   <p>
   It's worth noting that for many simple CQL searches,
-  the equivalent native Scid search (header, material, pattern, etc) will be much faster.
+  the equivalent native Scid search (header or current board, for example) will be much faster.
   CQL is not optimized for trivial queries - though it is more powerful of course -
   and as a result complex searches can be very slow.
   </p>
@@ -1775,7 +1748,7 @@ PGN, perform some text editing on the file (for example), and then reload the ga
   <h3><name EPD>EPD / FEN</name></h3>
   <p>
   This feature runs through the filter, and exports select games to a basic EPD file.
-  Only games with non-standard start positions, or those that load into ply (for example, after a material search, or after Search-<gt>Filter to last move), will be saved.
+  Only games with non-standard start positions, or those that load into ply (for example, after a position search, or after Search-<gt>Filter to last move), will be saved.
   Note - subsequent loading of this file may show fewer positions than (non-standard) games, as EPD files discard duplicate positions.
 </p><p><i>
   Todo: support EPD halfmove and fullmove counters (hmvc and fmvn) with save and load... but this would break FEN only usages.
@@ -2020,8 +1993,7 @@ set helpText(PTracker) {<h1>The Piece Tracker Window</h1>
   <p>
   For middlegame themes, the piece tracker can be useful when the filter
   has been set to contain a certain ECO range (using a
-  <a Searches Header>Header search</a>) or perhaps a pattern such as a
-  White IQP (using a <a Searches Material>Material/pattern search</a>).
+  <a Searches Header>Header search</a>).
   Set the move range to something suitable (such as 20-40), and track
   pieces to see pawn pushes in the late middlegame or early endgame,
   for example.
@@ -2624,7 +2596,7 @@ set helpText(Sorting) {<h1>Sorting Databases</h1>
   <p>
   When a database is sorted the Index File is altered but the Game File
   is not (leaving the game file records out of order relative to the Index File).
-  This can result in slow <a Tree>tree</a>, position and material/pattern
+  This can result in slow <a Tree>tree</a> and position
   <a Searches>searches</a>. After sorting, one should reorder the game file by
   <a Compact>compacting</a> it to maintain good search performance.
   </p>
@@ -3606,8 +3578,7 @@ Additionally, maximum size for a single game is 131,072 bytes.
   </p>
   <p>
   A SearchOptions (<b>.sso</b>) file contains Scid
-  <a Searches Header>header</a> or
-  <a Searches Material>material/pattern</a> search settings.
+  <a Searches Header>header</a> search settings.
   </p>
 
   <h3><name Fast>Fast Searches in Scid</name></h3>
@@ -5844,7 +5815,6 @@ The window manager may interfere with some shortcuts.
 <h4>Search / Filter</h4>
 <ul>
 <li><b>control-G</b> - General (header) search</li>
-<li><b>control-M</b> - Material search</li>
 <li></li>
 <li><b>control-r</b> - Reset filter</li>
 <li><b>control-n</b> - Negate Filter</li>
@@ -5879,7 +5849,6 @@ The window manager may interfere with some shortcuts.
 <li><b>control-I</b> - Import PGN</li>
 <li><b>control-l</b> - Gamelist window</li>
 <li><b>control-m</b> - Maintenance window</li>
-<li><b>control-M</b> - Material search</li>
 <li><b>control-n</b> - Negate Filter</li>
 <li><b>control-N</b> - New game</li>
 <li><b>control-o</b> - Open database</li>
