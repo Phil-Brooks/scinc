@@ -8,10 +8,6 @@ if {![info exists scidBooksDir] || ![file isdirectory $scidBooksDir]} {
   set scidBooksDir [file nativename [file join $scidShareDir "books"]]
 }
 
-if {![info exists scidBasesDir] || ![file isdirectory $scidBasesDir]} {
-  set scidBasesDir [file nativename [file join $scidShareDir "bases"]]
-}
-
 # ecoFile: the ECO file for opening classification. Scid will try to load
 # this first, and if that fails, it will try to load  "scid.eco" in the
 # current directory.
@@ -35,12 +31,6 @@ if {![info exists spellCheckFile] || ![file exists $spellCheckFile]} {
 ### Display directories
 
 ::splash::add "scidShareDir is $scidShareDir"
-
-if {[file isdirectory $::scidBasesDir]} {
-  ::splash::add "scidBasesDir is $scidBasesDir"
-} else {
-  ::splash::add "scidBasesDir $scidBasesDir not found!" error
-}
 
 if {[file isdirectory $::scidBooksDir]} {
   ::splash::add "scidBooksDir is $scidBooksDir"

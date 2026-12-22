@@ -6,7 +6,6 @@
 # Order of ~some~ icons (such as tactics, clipbase and pgn) is important
 
 # Leave Tactics as number 16 icon
-# This is the database type for mate in N puzzles
 # 10decimal is not related to 16decimal
 # index.cpp:    case 'T': flag = IDX_FLAG_TACTICS;    break;
 # index.h:      define  IDX_FLAG_TACTICS      10   // Tactics flag.

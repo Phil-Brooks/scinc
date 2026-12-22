@@ -10,7 +10,6 @@ set helpText(Contents) "<h1>$::scidName</h1>
   <ht><a Analysis>Running Chess Engines</a></ht>
   <ht><a Scid>Databases and General Use</a></ht>
   <ht><a ComputerGame>Playing against the Computer</a></ht>
-  <ht><a TacticsTrainer>Puzzles</a></ht>
   <ht><a Related>Links</a></ht>
   <ht><a Author>About</a></ht>
   <br>
@@ -356,7 +355,6 @@ append helpText(Index) {
   <li><a MainWindow>Main window</a></li>
   <li><a Maintenance>Maintenance tools</a></li>
   <li>Tree <a TreeMasks>Masks</a></li>
-  <li><a TacticsTrainer>Mate</a> in N ...</li>
   <li><a Searches Material>Material/pattern searches</a></li>
   <li><a Formats>Maximum</a> number of games</li>
   <li><a Menus>Menus</a></li>
@@ -404,7 +402,6 @@ append helpText(Index) {
   <li><a Reports Player>Player Reports</a></li>
   <li><a ComputerGame>Play against the Computer</a></li>
   <li><a Book Polyglot>Polyglot</a></li>
-  <li><a TacticsTrainer>Puzzles</a> - Mate in ... </li>
   </ul>
 
   <h3><name Q>Q</name></h3>
@@ -5311,79 +5308,6 @@ are lost, the old setup stays in place.
 </p>
 
 <p><footer>Updated: Scid vs. PC 4.21 Nov 2019</footer></p>
-}
-
-# Tactics Trainer
-# Renamed to Puzzles S.A
-set helpTitle(TacticsTrainer) "Puzzles"
-set helpText(TacticsTrainer) {<h1>Puzzles</h1>
-  <p>
-  Scid's <run ::tactics::config><green>Tactics Puzzles</green></run> window
-  is a handy way to improve your chess skills.
-  The feature is fairly straight forward, though not especially polished,
-  and is implemented using special databases containing the puzzles
-  , installed in Scid's default <run setTacticsBasesDir><green>Bases Directory</green></run>.
-</p>
-<p><i>When Puzzles starts, ScidvsPC scans all databases in this directory, so do not keep any
-  personal databases here as this will cause the feature to hang or run slowly at start-up.</i></p>
-
-  <h3>Configuration</h3>
-  <p>
-  The <b>Engine analysis time</b> slider limits the configured UCI engine's time to solve the puzzle (which are generated on-the-fly).
-  Five seconds should generally be enough as most puzzles contain forced continuations.
-  ... It does not describe how long one has to solve any puzzle.
-  </p>
-  New puzzles are selected per the Players assessed rating. Select Easier or Harder (etc) if so desired.
-  </p>
-<p>
-  Scid stores the solved puzzles in the file <b>tactics.dat</b> in the user's config directory.
-  Clicking the <b>Reset scores</b> button marks all puzzles of a specifc type as unsolved.
-  </p>
-
-  <h3><name Lichess>Lichess Puzzles</name></h3>
-  <p>
-  ScidvsPC now includes about 60,000 puzzles from the free <url https://database.lichess.org/#puzzles>Lichess puzzle database</url>.
-  A single theme (Fork, Pin, Mate in 2), or group of themes (using control+click/shift+click) can be selected to play.
-  These puzzles start with the opponent's move and are checked against their stored solution (any mate is accepted),
-  so they need no engine. Scid keeps tally of <b>Your rating</b>, according to a puzzle's difficulty,
-  and chooses new puzzles of similar difficulty. Select <b>Easier</b> or <b>Harder</b> to play puzzles
-  300 points below or above.
-</p><p>
-  <b>History</b> shows the puzzles played, with theme, Lichess puzzle id, rating,
-  time, date and number of tries. Click any puzzle to try it again.
-  </p>
-
-  <h3>Playing</h3>
-  <p>
-  If you get stuck, select <b>Show Solution</b> to see the solution.
-  Unclicking the checkbox will reset the puzzle for another try.
-  </p>
-  <p>
-  Clicking the <b>Next</b> button allows the user to skip any
-  puzzle, and individual exercises can be opened via the
-<run ::windows::gamelist::Open><green>Game List</green></run> widget.
-  </p>
-  <p>
-  Some exercises do not end in a mate, with the
-  solution only giving a clear advantage. If one wants to play out these
-  scenarios and only count the exercise solved in case of a win, just
-  check the <b>Playout exercises</b> option. This option has no
-  meaning in case of a clear mate solution.
-  </p>
-  <p>
-  The clock is only for the user to check how long he thought about the
-  position at hand. No evaluation is done on the time required to solve a problem.
-  </p>
-
-  <h3>Notes</h3>
-  <p>
-  Unlike other bases, puzzle bases do not contain full games; only starting positions.
-  Any puzzle book can be converted to a trainings base by setting up the
-  positions and storing the new database into the <b>Bases</b> directory. 
-  In the <a Maintenance>Maintenance</a> window, set the new base type to <b>Tactics</b>,
-  and edit the <b>Description</b> to give the database a name.
-  </p>
-  <p><footer>Updated: Scid vs. PC 5.0, Nov 2026</footer></p>
 }
 
 set helpTitle(FindBestMove) "Find best move"

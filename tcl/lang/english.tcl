@@ -155,7 +155,6 @@ menuText E ToolsOpReport "Opening Report" 0 {Generate an opening report for the 
 menuText E ToolsTracker "Piece Tracker"  6 {Open the Piece Tracker window}
 menuText E ToolsTraining "Training"  7 {Training tools (tactics, openings,...) }
 menuText E ToolsSeriousGame "Computer - UCI Engine"  11 {Play against an UCI engine}
-menuText E ToolsTrainTactics "Puzzles"  0 {Solve tactics puzzles (Lichess and mate puzzles)}
 menuText E ToolsTrainOpening "Opening Trainer" 0 {Rep training}
 menuText E ToolsTrainCalvar "Calculation of Variations"  0 {Stoyko Exercise}
 menuText E ToolsTrainFindBestMove "Find Best Move"  0 {Find best move}
@@ -330,7 +329,6 @@ menuText E OptionsTable "Tablebase Directory" 10 \
   {Select a tablebase file; all tablebases in its directory will be used}
 menuText E OptionsRecent "Recent Entries" 0 {Change the number of entries shown in the File/Game-History menus}
 menuText E OptionsBooksDir "Books Directory" 0 {Sets the opening books directory}
-menuText E OptionsTacticsBasesDir "Bases Directory" 0 {Sets the tactics (training) bases directory}
 menuText E OptionsInformant "Configure Informant Values" 0
 menuText E OptionsSave "Save Options" 0 "Save all settable options to the file $::optionsFile"
 menuText E OptionsSaveBases "Save Bases as Default" 0 
@@ -1583,33 +1581,9 @@ translate E Movenotinrepertoire {Move not in repertoire}
 translate E PositionsInRepertoire {Positions in Repertoire}
 translate E OutOfRepertoire {Out of Repertoire}
 translate E NextGame {Next Game}
-translate E ResetScores {Reset scores}
-translate E YourRating {Your rating}
-translate E LichessPuzzles {Lichess puzzles}
-translate E PuzzleEasier {Easier}
-translate E PuzzleNormal {Normal}
-translate E PuzzleHarder {Harder}
-translate E PuzzleHistory {History}
-translate E PuzzleTheme {Theme}
-translate E PuzzleTries {Tries}
-translate E PuzzleSolved {Puzzle solved}
-translate E WrongMove {Wrong move, try again}
-translate E LoadingBase {Loading base}
 translate E Tactics {Tactics}
-translate E ShowSolution {Show solution}
 translate E Next {Next}
-translate E ResettingScore {Resetting score}
-translate E LoadingGame {Loading game}
-translate E MateFound {Mate found}
-translate E BestSolutionNotFound {Best solution not found.}
-translate E MateNotFound {Mate not found}
-translate E ShorterMateExists {Shorter mate exists}
-translate E ScorePlayed {Score played}
-translate E Expected {expected}
-translate E ChooseTrainingBase {Choose Training Base}
 translate E Thinking {Thinking}
-translate E AnalyzeDone {Analyze done}
-translate E WinWonGame {Playout exercises}
 translate E Lines {Lines}
 translate E ConfigureUCIengine {Configure Engine}
 translate E SpecificOpening {Specific opening}

@@ -462,7 +462,6 @@ if {$unixOS} {
   # option add *Menu*selectColor $buttoncolor
 }
 
-set ::tactics::analysisTime 3
 set ::opening::DisplayCMValue 0
 set ::opening::displayCM 0
 set ::opening::displayOpeningStats 1
@@ -1494,7 +1493,6 @@ set scidConfigFiles(recentfiles) recent.dat
 set scidConfigFiles(history)     history.dat
 set scidConfigFiles(reports)     reports.dat
 set scidConfigFiles(optrainer)   optrainer.dat
-set scidConfigFiles(tactics)     tactics.dat
 set scidConfigFiles(cloud)       cloud.dat
 
 set ecoFile {}

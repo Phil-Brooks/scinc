@@ -380,9 +380,6 @@ set m .menu.play
 $m add command -label ToolsSeriousGame -command ::sergame::config
 set helpMessage($m,[incr menuindex]) ToolsSeriousGame
 
-$m add command -label ToolsTrainTactics -command ::tactics::config
-set helpMessage($m,[incr menuindex]) ToolsTrainTactics
-
 $m add separator
 incr menuindex
 
@@ -910,9 +907,6 @@ set helpMessage($m,[incr menuindex]) OptionsSounds
 $m add command -label OptionsBooksDir -command setBooksDir
 set helpMessage($m,[incr menuindex]) OptionsBooksDir
 
-$m add command -label OptionsTacticsBasesDir -command setTacticsBasesDir
-set helpMessage($m,[incr menuindex]) OptionsTacticsBasesDir
-
 $m add command -label OptionsInformant -command configInformant
 set helpMessage($m,[incr menuindex]) OptionsInformant
 
@@ -923,14 +917,6 @@ proc setBooksDir {} {
     return
   } else {
     set scidBooksDir $dir
-  }
-}
-
-proc setTacticsBasesDir {} {
-  global scidBasesDir
-  set dir [tk_chooseDirectory -initialdir $scidBasesDir -mustexist 1 -title "Bases [tr Directory]"]
-  if {$dir != ""} {
-    set scidBasesDir $dir
   }
 }
 
@@ -995,7 +981,7 @@ $m add command -label OptionsSave -command {
     gameInfo(showMaterial) gameInfo(showFEN) gameInfo(showButtons) gameInfo(showTB) gameInfo(showEval)
     engines(F2) engines(F3) engines(F4) analysis(logMax) analysis(logName) analysis(maxPly) analysis(lowPriority) analysis(mainboardArrows) analysis(boardSize) analysis(boardType) analysis(showBoard) analysis(showEngineInfo) analysis(wrapPV) analysis(boardSeqNumColor) analysis(boardSeqCount) analysis(finishTime)
 
-    scidBooksDir scidBasesDir
+    scidBooksDir
     ::book::lastBook1 ::book::lastBook2 ::book::lastTuning ::book::sortAlpha
     ::book::showTwo ::book::oppMovesVisible ::cloud::cacheSize ::cloud::sources ::cloud::online ::cloud::arrow ::cloud::arrowColor ::cloud::maxAge ::cloud::lichessToken ::cloud::trainingRandom ::cloud::filters ::cloud::lichessUser ::cloud::downloadMax ::gbrowser::size ::gbrowser::showEval
     crosstab(type) crosstab(ages) crosstab(countries) crosstab(ratings) crosstab(titles) crosstab(breaks) crosstab(colorrows)
@@ -1015,7 +1001,7 @@ $m add command -label OptionsSave -command {
     glistSize glexport glistColOrder glistColWidth glistColAnchor addRatings(overwrite) addRatings(filter)
     ::board::arrowWidth ::board::arrowLength ::board::enableMPVTls ::engineArrowMode ::engineArrowLabels ::engineArrowThick
     blistColOrder blistColWidth blistColAnchor macWheelMouse epdAnnotateMode epdDelay evalTime evalScale evalUseLog evalTicks
-    ::tactics::analysisTime ::opening::DisplayCMValue ::opening::displayCM ::opening::displayOpeningStats ::opening::maxDepth ::opening::removeGames} {
+    ::opening::DisplayCMValue ::opening::displayCM ::opening::displayOpeningStats ::opening::maxDepth ::opening::removeGames} {
 
       puts $optionF "set $i [list [set $i]]"
 
@@ -1803,7 +1789,7 @@ proc setLanguageMenus {{lang ""}} {
 
   if {$lang == ""} {set lang $::language}
 
-  foreach tag {CorrespondenceChess ToolsTraining ToolsSeriousGame ToolsTrainTactics} {
+  foreach tag {CorrespondenceChess ToolsTraining ToolsSeriousGame} {
     configMenuText .menu.play [tr $tag $oldLang] $tag $lang
   }
 
@@ -1878,7 +1864,7 @@ proc setLanguageMenus {{lang ""}} {
   .menu.tools.exportfilter entryconfig 4 -label "[tr ToolsExpFilterLaTeX] ([tr OprepViewLaTeX])"
 
   foreach tag {Board Colour Toolbar Names Recent Fonts Arrows Evalbar GInfo Moves Startup Language
-    Numbers Windows Theme Export ECO Spell Table BooksDir TacticsBasesDir Informant Sounds SaveBases Save AutoSave} {
+    Numbers Windows Theme Export ECO Spell Table BooksDir Informant Sounds SaveBases Save AutoSave} {
     configMenuText .menu.options [tr Options$tag $oldLang] Options$tag $lang
   }
   foreach tag {Main Browser Log Time Scale Ticks} {

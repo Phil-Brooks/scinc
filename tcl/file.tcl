@@ -63,10 +63,6 @@ proc ::file::Exit {}  {
     }
   }
   if {$::optionsAutoSave} {
-    # restore askToReplaceMoves if necessary
-    if {[winfo exists .tacticsWin]} {
-      ::tactics::restoreAskToReplaceMoves
-    }
     .menu.options invoke [tr OptionsSave]
   }
   ::recentFiles::save
@@ -77,10 +73,6 @@ proc ::file::Exit {}  {
 proc ::file::ExitFast {} {
   wm protocol . WM_DELETE_WINDOW {}
   if {$::optionsAutoSave} {
-    # restore askToReplaceMoves if necessary
-    if {[winfo exists .tacticsWin]} {
-      ::tactics::restoreAskToReplaceMoves
-    }
     .menu.options invoke [tr OptionsSave]
   }
   ::recentFiles::save
