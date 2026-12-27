@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <!-- Unified skink silhouette (body + tail + 4 legs) -->
+    <g id="skink-shape">
+      <!-- Body and tapering tail -->
+      <path d="M 56,54
+               C 46,64 50,88 64,104
+               C 74,114 88,118 98,130
+               C 114,150 132,174 156,188
+               C 178,200 184,226 190,248
+               C 196,268 226,272 246,252
+               C 256,242 262,226 264,214
+               C 254,230 238,246 222,244
+               C 208,242 204,220 202,196
+               C 200,174 190,152 172,134
+               C 154,116 132,108 118,96
+               C 108,86 108,70 96,58
+               C 84,46 66,44 56,54 Z" />
+
+      <!-- Front-right leg -->
+      <rect x="110" y="92" width="38" height="14" rx="7" transform="rotate(-4 112 100)" />
+      <rect x="135" y="72" width="14" height="32" rx="7" transform="rotate(-12 142 98)" />
+      <rect x="134" y="57" width="6" height="20" rx="3" transform="rotate(-55 137 76)" />
+      <rect x="134" y="55" width="6" height="22" rx="3" transform="rotate(-22 137 76)" />
+      <rect x="134" y="55" width="6" height="22" rx="3" transform="rotate(12 137 76)" />
+      <rect x="134" y="57" width="6" height="20" rx="3" transform="rotate(48 137 76)" />
+
+      <!-- Front-left leg -->
+      <rect x="93" y="120" width="14" height="30" rx="7" transform="rotate(14 100 122)" />
+      <rect x="68" y="137" width="30" height="14" rx="7" transform="rotate(12 93 145)" />
+      <rect x="54" y="138" width="20" height="6" rx="3" transform="rotate(-45 73 141)" />
+      <rect x="52" y="138" width="22" height="6" rx="3" transform="rotate(-15 73 141)" />
+      <rect x="52" y="138" width="22" height="6" rx="3" transform="rotate(15 73 141)" />
+      <rect x="54" y="138" width="20" height="6" rx="3" transform="rotate(45 73 141)" />
+
+      <!-- Back-right leg -->
+      <rect x="168" y="144" width="34" height="15" rx="7.5" transform="rotate(-36 170 152)" />
+      <rect x="188" y="132" width="28" height="14" rx="7" transform="rotate(28 193 135)" />
+      <rect x="208" y="144" width="20" height="6" rx="3" transform="rotate(-45 209 147)" />
+      <rect x="208" y="144" width="22" height="6" rx="3" transform="rotate(-15 209 147)" />
+      <rect x="208" y="144" width="22" height="6" rx="3" transform="rotate(15 209 147)" />
+      <rect x="208" y="144" width="20" height="6" rx="3" transform="rotate(45 209 147)" />
+
+      <!-- Back-left leg -->
+      <rect x="132" y="170" width="32" height="15" rx="7.5" transform="rotate(-34 158 176)" />
+      <rect x="130" y="188" width="14" height="28" rx="7" transform="rotate(-26 136 191)" />
+      <rect x="144" y="210" width="6" height="20" rx="3" transform="rotate(-35 147 211)" />
+      <rect x="144" y="210" width="6" height="22" rx="3" transform="rotate(-5 147 211)" />
+      <rect x="144" y="210" width="6" height="22" rx="3" transform="rotate(25 147 211)" />
+      <rect x="144" y="210" width="6" height="20" rx="3" transform="rotate(55 147 211)" />
+    </g>
+  </defs>
+
+  <!-- 1. Square high-contrast 3x3 chessboard -->
+  <rect x="0" y="0" width="300" height="300" fill="#FFFFFF" />
+  <g fill="#161B22">
+    <rect x="0" y="0" width="100" height="100" />
+    <rect x="200" y="0" width="100" height="100" />
+    <rect x="100" y="100" width="100" height="100" />
+    <rect x="0" y="200" width="100" height="100" />
+    <rect x="200" y="200" width="100" height="100" />
+  </g>
+
+  <!-- 2. Bigger, centered high-contrast lizard -->
+  <g transform="translate(150, 150) scale(1.22) translate(-158, -161)">
+    <!-- Thick white outer sticker rim -->
+    <use href="#skink-shape" fill="none" stroke="#FFFFFF" stroke-width="16"
+         stroke-linejoin="round" stroke-linecap="round" />
+
+    <!-- Bold near-black outline + vivid electric lime-green fill -->
+    <use href="#skink-shape" fill="#051B0B" stroke="#051B0B" stroke-width="8"
+         stroke-linejoin="round" stroke-linecap="round" />
+    <use href="#skink-shape" fill="#25F047" stroke="none" />
+
+    <!-- High-contrast golden-yellow dorsal stripe & cheek/flank highlights -->
+    <path d="M 96,98 C 124,126 154,152 178,180 C 194,198 198,228 210,248"
+          fill="none" stroke="#FFE600" stroke-width="8" stroke-linecap="round" />
+    <path d="M 55,75 C 58,88 66,98 76,104"
+          fill="none" stroke="#C8FF57" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M 104,132 C 120,152 138,172 158,184"
+          fill="none" stroke="#A6FF6E" stroke-width="5.5" stroke-linecap="round" />
+
+    <!-- Larger expressive eyes -->
+    <ellipse cx="66" cy="84" rx="7.5" ry="10" transform="rotate(-25 66 84)" fill="#031207" />
+    <circle cx="65" cy="80.5" r="3.2" fill="#FFFFFF" />
+    <ellipse cx="90" cy="64" rx="7.5" ry="10" transform="rotate(-55 90 64)" fill="#031207" />
+    <circle cx="88" cy="61.5" r="3.2" fill="#FFFFFF" />
+
+    <!-- Nostrils -->
+    <circle cx="60" cy="57" r="1.5" fill="#031207" />
+    <circle cx="66" cy="53" r="1.5" fill="#031207" />
+  </g>
+</svg>
